@@ -298,26 +298,41 @@ export function ArogyaMela() {
           <CardHeader><CardTitle>Patient attendance by date</CardTitle></CardHeader>
           <CardContent><div className="h-[300px]">
             <ResponsiveContainer width="100%" height="100%">
-              <LineChart data={byDate} margin={{ top: 8, right: 12, left: 0, bottom: 8 }}>
-                <CartesianGrid strokeDasharray="3 3" vertical={false} />
-                <XAxis dataKey="day" tick={{ fontSize: 10 }} interval="preserveStartEnd" />
-                <YAxis tick={{ fontSize: 11 }} />
-                <Tooltip />
-                <Line
-  type="monotone"
-  dataKey="patients"
-  name="Patients"
-  stroke="#2563eb"
-  strokeWidth={2.5}
-  dot={{ r: 3 }}
+              <LineChart
+  data={byDate}
+  margin={{ top: 30, right: 25, left: 5, bottom: 8 }}
 >
-  <LabelList
-    dataKey="patients"
-    position="top"
-    style={{ fontSize: 11, fill: "#333", fontWeight: 600 }}
+  <CartesianGrid strokeDasharray="3 3" vertical={false} />
+
+  <XAxis
+    dataKey="day"
+    tick={{ fontSize: 10 }}
+    interval="preserveStartEnd"
   />
-</Line>
-              </LineChart>
+
+  <YAxis
+    tick={{ fontSize: 11 }}
+    domain={[0, "dataMax + 150"]}
+  />
+
+  <Tooltip />
+
+  <Line
+    type="monotone"
+    dataKey="patients"
+    name="Patients"
+    stroke="#2563eb"
+    strokeWidth={2.5}
+    dot={{ r: 3 }}
+  >
+    <LabelList
+      dataKey="patients"
+      position="top"
+      offset={8}
+      style={{ fontSize: 11, fill: "#333", fontWeight: 600 }}
+    />
+  </Line>
+</LineChart>
             </ResponsiveContainer>
           </div></CardContent>
         </Card>
@@ -325,24 +340,42 @@ export function ArogyaMela() {
           <CardHeader><CardTitle>Top 10 units by patients</CardTitle></CardHeader>
           <CardContent><div className="h-[300px]">
             <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={byUnit} layout="vertical" margin={{ top: 4, right: 12, left: 30, bottom: 4 }}>
-                <CartesianGrid strokeDasharray="3 3" horizontal={false} />
-                <XAxis type="number" tick={{ fontSize: 11 }} />
-                <YAxis type="category" dataKey="name" width={100} tick={{ fontSize: 11 }} />
-                <Tooltip />
-                <Bar
-  dataKey="patients"
-  name="Patients"
-  fill="#0d9488"
-  radius={[0, 5, 5, 0]}
+              <BarChart
+  data={byUnit}
+  layout="vertical"
+  margin={{ top: 8, right: 40, left: 30, bottom: 8 }}
 >
-  <LabelList
-    dataKey="patients"
-    position="right"
-    style={{ fontSize: 11, fill: "#333", fontWeight: 600 }}
+  <CartesianGrid strokeDasharray="3 3" horizontal={false} />
+
+  <XAxis
+    type="number"
+    tick={{ fontSize: 11 }}
+    domain={[0, "dataMax + 25"]}
   />
-</Bar>
-              </BarChart>
+
+  <YAxis
+    type="category"
+    dataKey="name"
+    width={100}
+    tick={{ fontSize: 11 }}
+  />
+
+  <Tooltip />
+
+  <Bar
+    dataKey="patients"
+    name="Patients"
+    fill="#0d9488"
+    radius={[0, 5, 5, 0]}
+  >
+    <LabelList
+      dataKey="patients"
+      position="right"
+      offset={5}
+      style={{ fontSize: 11, fill: "#333", fontWeight: 600 }}
+    />
+  </Bar>
+</BarChart>
             </ResponsiveContainer>
           </div></CardContent>
         </Card>
@@ -350,24 +383,42 @@ export function ArogyaMela() {
           <CardHeader><CardTitle>Chief complaints-wise counts</CardTitle></CardHeader>
           <CardContent><div className="h-[330px]">
             <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={byComplaint.slice(0, 10)} layout="vertical" margin={{ top: 4, right: 12, left: 20, bottom: 4 }}>
-                <CartesianGrid strokeDasharray="3 3" horizontal={false} />
-                <XAxis type="number" tick={{ fontSize: 11 }} />
-                <YAxis type="category" dataKey="name" width={170} tick={{ fontSize: 10 }} />
-                <Tooltip />
-                <Bar
-  dataKey="patients"
-  name="Patient count"
-  fill="#7c3aed"
-  radius={[0, 5, 5, 0]}
+              <BarChart
+  data={byComplaint.slice(0, 10)}
+  layout="vertical"
+  margin={{ top: 8, right: 40, left: 20, bottom: 8 }}
 >
-  <LabelList
-    dataKey="patients"
-    position="right"
-    style={{ fontSize: 11, fill: "#333", fontWeight: 600 }}
+  <CartesianGrid strokeDasharray="3 3" horizontal={false} />
+
+  <XAxis
+    type="number"
+    tick={{ fontSize: 11 }}
+    domain={[0, "dataMax + 25"]}
   />
-</Bar>
-              </BarChart>
+
+  <YAxis
+    type="category"
+    dataKey="name"
+    width={170}
+    tick={{ fontSize: 10 }}
+  />
+
+  <Tooltip />
+
+  <Bar
+    dataKey="patients"
+    name="Patient count"
+    fill="#7c3aed"
+    radius={[0, 5, 5, 0]}
+  >
+    <LabelList
+      dataKey="patients"
+      position="right"
+      offset={5}
+      style={{ fontSize: 11, fill: "#333", fontWeight: 600 }}
+    />
+  </Bar>
+</BarChart>
             </ResponsiveContainer>
           </div></CardContent>
         </Card>
