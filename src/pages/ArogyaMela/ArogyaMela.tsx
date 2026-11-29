@@ -323,35 +323,35 @@ export function ArogyaMela() {
             </ResponsiveContainer>
           </div></CardContent>
         </Card>
+        
         <Card>
-          <CardHeader><CardTitle>Top 10 units by patients</CardTitle></CardHeader>
-          <CardContent><div className="h-[300px]">
-            <ResponsiveContainer width="100%" height="100%">
-              <BarChart 
-                data={byUnit} 
-                layout="vertical" 
-                margin={{ top: 4, right: 12, left: 30, bottom: 4 }}
+          <CardHeader>
+            <CardTitle>Chief complaints-wise counts</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="h-[330px]">
+              <ResponsiveContainer width="100%" height="100%">
+                <BarChart
+                  data={byComplaint.slice(0, 10)}
+                  layout="vertical"
+                  margin={{ top: 4, right: 12, left: 20, bottom: 4 }}
                 >
-                <CartesianGrid strokeDasharray="3 3" horizontal={false} />
-                <XAxis type="number" tick={{ fontSize: 11 }} />
-                <YAxis type="category" dataKey="name" width={100} tick={{ fontSize: 11 }} />
-                <Tooltip />
-                <Bar 
-                  dataKey="patients" 
-                  name="Patients" 
-                  fill="#0d9488" 
-                  radius={[0, 5, 5, 0]} 
-                  >
-                  <LabelList 
-                    dataKey="patients" 
-                    position="right" 
-                    style={{ fontSize: 21, fill: "#333", fontWeight: 600 }}
+                  <CartesianGrid strokeDasharray="3 3" horizontal={false} />
+                  <XAxis type="number" tick={{ fontSize: 11 }} />
+                  <YAxis type="category" dataKey="name" width={170} tick={{ fontSize: 10 }} />
+                  <Tooltip />
+                  <Bar
+                    dataKey="patients"
+                    name="Patient count"
+                    fill="#7c3aed"
+                    radius={[0, 5, 5, 0]}
                   />
-                </Bar>
-              </BarChart>
-            </ResponsiveContainer>
-          </div></CardContent>
+                </BarChart>
+              </ResponsiveContainer>
+            </div>
+          </CardContent>
         </Card>
+
         <Card>
           <CardHeader><CardTitle>Chief complaints-wise counts</CardTitle></CardHeader>
           <CardContent><div className="h-[330px]">
