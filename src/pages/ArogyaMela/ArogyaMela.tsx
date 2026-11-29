@@ -4,7 +4,7 @@ import {
   BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip,
   LineChart, Line, LabelList,
 } from "recharts"
-import { Users, Building2, MapPin, Download, Search, RefreshCw } from "lucide-react"
+import { Users, Building2, MapPin, Search, RefreshCw, Printer } from "lucide-react"
 import { PageHeader } from "@/components/shared/PageHeader"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 
@@ -310,16 +310,8 @@ export function ArogyaMela() {
       .sort((a, b) => b.patients - a.patients)
   }, [filtered])
 
-  const exportCsv = () => {
-    const header = ["Meal Date", "Unit", "Facility Name", "Department", "Chief Complaint", "No of Patients"]
-    const lines = [header, ...filtered.map(r => [r.date, r.unit, r.facility, r.department, r.complaint, String(r.patients)])]
-    const csv = lines.map(row => row.map(v => `"${String(v).replaceAll('"', '""')}"`).join(",")).join("\n")
-    const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }))
-    const a = document.createElement("a")
-    a.href = url
-    a.download = "ArogyaMela_filtered_data.csv"
-    a.click()
-    URL.revokeObjectURL(url)
+  const printDashboard = () => {
+    window.print()
   }
 
   const resetFilters = () => {
@@ -327,22 +319,55 @@ export function ArogyaMela() {
   }
 
   return (
-    <div className="space-y-5">
+    <div className="arogya-mela-print space-y-5">
+      <style>{`
+        @media print {
+          @page { size: A4 landscape; margin: 10mm; }
+          body * { visibility: hidden !important; }
+          .arogya-mela-print,
+          .arogya-mela-print * { visibility: visible !important; }
+          .arogya-mela-print {
+            position: absolute !important;
+            left: 0 !important;
+            top: 0 !important;
+            width: 100% !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            background: white !important;
+            color: black !important;
+          }
+          .arogya-mela-print .print-hide { display: none !important; }
+          .arogya-mela-print [class*="shadow"] { box-shadow: none !important; }
+          .arogya-mela-print .recharts-responsive-container { page-break-inside: avoid; }
+          .arogya-mela-print tr,
+          .arogya-mela-print .rounded-xl,
+          .arogya-mela-print .rounded-lg {
+            break-inside: avoid;
+            page-break-inside: avoid;
+          }
+          .arogya-mela-print * {
+            print-color-adjust: exact;
+            -webkit-print-color-adjust: exact;
+          }
+        }
+      `}</style>
       {loading && <Card><CardContent className="p-6 text-sm text-muted-foreground">Loading ArogyaMela data from public/data/ArogyaMela.csv…</CardContent></Card>}
       {!loading && loadError && <Card><CardContent className="p-6 text-sm text-destructive">Unable to load ArogyaMela data: {loadError}. Check that public/data/ArogyaMela.csv exists and is deployed.</CardContent></Card>}
       <PageHeader
         crumbs={[{ label: "Health Programmes", href: "/" }, { label: "ArogyaMela" }]}
         title="ArogyaMela Dashboard"
         description="Patient attendance and service utilisation analysis from the ArogyaMela register."
-        actions={<div className="flex flex-wrap gap-2">
+        actions={<div className="print-hide flex flex-wrap gap-2">
           <button onClick={() => void loadCsv(true)} disabled={refreshing} className="inline-flex items-center gap-2 rounded-md border px-3 py-2 text-sm font-medium hover:bg-muted disabled:opacity-50">
             <RefreshCw className={`size-4 ${refreshing ? "animate-spin" : ""}`} /> {refreshing ? "Refreshing..." : "Refresh data"}
           </button>
-          <button onClick={exportCsv} className="inline-flex items-center gap-2 rounded-md border px-3 py-2 text-sm font-medium hover:bg-muted"><Download className="size-4" /> Export filtered data</button>
+          <button onClick={printDashboard} className="inline-flex items-center gap-2 rounded-md border px-3 py-2 text-sm font-medium hover:bg-muted">
+            <Printer className="size-4" /> Print PDF
+          </button>
         </div>} 
       />
 
-      <Card>
+      <Card className="print-hide">
         <CardHeader className="pb-3"><CardTitle className="text-base">Dashboard filters</CardTitle></CardHeader>
         <CardContent className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-6">
           <label className="grid gap-1 text-sm"><span className="text-muted-foreground">Unit / Block</span>
@@ -531,7 +556,7 @@ export function ArogyaMela() {
       <Card>
         <CardHeader className="gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div><CardTitle>Facility-wise performance</CardTitle><p className="mt-1 text-sm text-muted-foreground">Ranked by total patients in the selected filters.</p></div>
-          <div className="relative w-full sm:max-w-xs">
+          <div className="print-hide relative w-full sm:max-w-xs">
             <Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
             <input value={query} onChange={e => setQuery(e.target.value)} placeholder="Search facility, unit, department..." className="h-10 w-full rounded-md border bg-background pl-9 pr-3 text-sm" />
           </div>
