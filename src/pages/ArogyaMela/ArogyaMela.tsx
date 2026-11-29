@@ -611,11 +611,11 @@ export function ArogyaMela() {
               })}
             </div>
           )}
-          <p className="mt-4 text-xs text-muted-foreground">Showing up to 12 units, ranked by total HPV vaccinations. Department and complaint search do not apply because those fields are not present in MelaHPV.csv.</p>
+          <p className="mt-4 text-xs text-muted-foreground">ranked by total HPV vaccinations</p>
         </CardContent>
       </Card>
       </div>
-      <p className="text-xs text-muted-foreground">Sources: public/data/ArogyaMela.csv and public/data/MelaHPV.csv. Both datasets refresh every 5 minutes and when this tab becomes active. Total source records loaded: {numberFormat.format(data.length)}. No target-based achievement percentage is calculated because the source does not contain targets.</p>
+      <p className="text-xs text-muted-foreground"> Both datasets refresh every 5 minutes and when this tab becomes active. Total source records loaded: {numberFormat.format(data.length)}. No target-based achievement percentage is calculated because the source does not contain targets.</p>
     </div>
   )
 }
