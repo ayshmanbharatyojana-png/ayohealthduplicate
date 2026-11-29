@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from "react"
 import {
   ResponsiveContainer,
   BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip,
-  LineChart, Line,
+  LineChart, Line, LabelList,
 } from "recharts"
 import { Users, Building2, MapPin, Download, Search, RefreshCw } from "lucide-react"
 import { PageHeader } from "@/components/shared/PageHeader"
@@ -303,7 +303,20 @@ export function ArogyaMela() {
                 <XAxis dataKey="day" tick={{ fontSize: 10 }} interval="preserveStartEnd" />
                 <YAxis tick={{ fontSize: 11 }} />
                 <Tooltip />
-                <Line type="monotone" dataKey="patients" name="Patients" stroke="#2563eb" strokeWidth={2.5} dot={false} />
+                <Line
+  type="monotone"
+  dataKey="patients"
+  name="Patients"
+  stroke="#2563eb"
+  strokeWidth={2.5}
+  dot={{ r: 3 }}
+>
+  <LabelList
+    dataKey="patients"
+    position="top"
+    style={{ fontSize: 11, fill: "#333", fontWeight: 600 }}
+  />
+</Line>
               </LineChart>
             </ResponsiveContainer>
           </div></CardContent>
@@ -317,7 +330,18 @@ export function ArogyaMela() {
                 <XAxis type="number" tick={{ fontSize: 11 }} />
                 <YAxis type="category" dataKey="name" width={100} tick={{ fontSize: 11 }} />
                 <Tooltip />
-                <Bar dataKey="patients" name="Patients" fill="#0d9488" radius={[0, 5, 5, 0]} />
+                <Bar
+  dataKey="patients"
+  name="Patients"
+  fill="#0d9488"
+  radius={[0, 5, 5, 0]}
+>
+  <LabelList
+    dataKey="patients"
+    position="right"
+    style={{ fontSize: 11, fill: "#333", fontWeight: 600 }}
+  />
+</Bar>
               </BarChart>
             </ResponsiveContainer>
           </div></CardContent>
@@ -331,7 +355,18 @@ export function ArogyaMela() {
                 <XAxis type="number" tick={{ fontSize: 11 }} />
                 <YAxis type="category" dataKey="name" width={170} tick={{ fontSize: 10 }} />
                 <Tooltip />
-                <Bar dataKey="patients" name="Patient count" fill="#7c3aed" radius={[0, 5, 5, 0]} />
+                <Bar
+  dataKey="patients"
+  name="Patient count"
+  fill="#7c3aed"
+  radius={[0, 5, 5, 0]}
+>
+  <LabelList
+    dataKey="patients"
+    position="right"
+    style={{ fontSize: 11, fill: "#333", fontWeight: 600 }}
+  />
+</Bar>
               </BarChart>
             </ResponsiveContainer>
           </div></CardContent>
