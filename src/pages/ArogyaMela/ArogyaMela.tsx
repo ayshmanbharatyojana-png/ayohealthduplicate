@@ -382,12 +382,22 @@ export function ArogyaMela() {
         <CardContent>
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
-              <thead><tr className="border-b text-left text-muted-foreground">
-                <th className="px-3 py-3 font-medium">#</th><th className="px-3 py-3 font-medium">Facility</th><th className="px-3 py-3 font-medium">Unit</th><th className="px-3 py-3 text-right font-medium">Chief Complaints</th><th className="px-3 py-3 text-right font-medium">Patients</th>
-              </tr></thead>
-              <tbody>
+              <thead>
+                <tr className="border-b text-left text-muted-foreground">
+                    <th className="px-3 py-3 font-medium">#</th>
+                    <th className="px-3 py-3 font-medium">Unit</th>
+                    <th className="px-3 py-3 font-medium">Facility</th>
+                    <th className="px-3 py-3 text-right font-medium">Chief Complaints</th>
+                    <th className="px-3 py-3 text-right font-medium">Patients</th>
+                </tr>
+          </thead>
+             <tbody>
                 {byFacility.slice(0, 50).map((r, i) => <tr key={r.name} className="border-b last:border-0 hover:bg-muted/40">
-                  <td className="px-3 py-3 text-muted-foreground">{i + 1}</td><td className="px-3 py-3 font-medium">{r.name}</td><td className="px-3 py-3">{r.unit}</td><td className="px-3 py-3 text-right tabular-nums">{numberFormat.format(r.records)}</td><td className="px-3 py-3 text-right font-semibold tabular-nums">{numberFormat.format(r.patients)}</td>
+                  <td className="px-3 py-3 text-muted-foreground">{i + 1}</td>
+                  <td className="px-3 py-3">{r.unit}</td>
+                  <td className="px-3 py-3 font-medium">{r.name}</td>
+                  <td className="px-3 py-3 text-right tabular-nums">{numberFormat.format(r.records)}</td>
+                  <td className="px-3 py-3 text-right font-semibold tabular-nums">{numberFormat.format(r.patients)}</td>
                 </tr>)}
                 {byFacility.length === 0 && <tr><td colSpan={5} className="px-3 py-8 text-center text-muted-foreground">No records match the selected filters.</td></tr>}
               </tbody>
