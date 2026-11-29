@@ -7,26 +7,11 @@ import { cn } from "@/lib/utils"
 function Logo() {
   return (
     <div className="flex items-center gap-2 px-5 pt-5 pb-4">
-      <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
-        <path
-          d="M16 2 C22 2 27 7 27 13 C27 18 23 21 19 21 C22 21 24 23.5 24 27 C24 29.5 22 31 19.5 31 C16.5 31 15 28.5 15 26"
-          stroke="url(#g)"
-          strokeWidth="4"
-          strokeLinecap="round"
-          fill="none"
-        />
-        <circle cx="9" cy="24" r="4" fill="url(#g2)" />
-        <defs>
-          <linearGradient id="g" x1="0" y1="0" x2="32" y2="32">
-            <stop stopColor="#3B82F6" />
-            <stop offset="1" stopColor="#1D4ED8" />
-          </linearGradient>
-          <linearGradient id="g2" x1="0" y1="0" x2="16" y2="16">
-            <stop stopColor="#60A5FA" />
-            <stop offset="1" stopColor="#2563EB" />
-          </linearGradient>
-        </defs>
-      </svg>
+      <img
+        src={`${import.meta.env.BASE_URL}ayodhya-logo.svg`}
+        alt="Ayodhya Logo"
+        className="h-10 w-10 object-contain shrink-0"
+      />
 
       <span className="text-lg font-bold tracking-tight text-foreground">
         Ayodhya Health
