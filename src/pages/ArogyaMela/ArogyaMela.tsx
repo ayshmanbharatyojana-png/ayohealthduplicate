@@ -249,7 +249,27 @@ export function ArogyaMela() {
         crumbs={[{ label: "Health Programmes", href: "/" }, { label: "ArogyaMela" }]}
         title="ArogyaMela Dashboard"
         description="Patient attendance and service utilisation analysis from the ArogyaMela register."
-        actions={<div className="flex flex-wrap gap-2">
+        actions={<div className="flex flex-wrap gap-2"> {/* Refresh Data */}
+         <button
+           onClick={() => void loadCsv(true)} disabled={refreshing} className="inline-flex items-center gap-2 rounded-md border px-3 py-2 text-sm font-medium hover:bg-muted disabled:opacity-50" >
+          <RefreshCw className={`size-4 ${refreshing ? "animate-spin" : ""}`} />
+           {refreshing ? "Refreshing..." : "Refresh data"}
+         </button>
+
+          {/* Print / Save PDF */}
+         <button onClick={() => window.print()}
+           className="inline-flex items-center gap-2 rounded-md border px-3 py-2 text-sm font-medium hover:bg-muted" >
+         <Printer className="size-4" /> Print / Save PDF
+         </button>
+
+          {/* Export CSV */}
+         <button onClick={exportCsv}
+           className="inline-flex items-center gap-2 rounded-md border px-3 py-2 text-sm font-medium hover:bg-muted" >
+         <Download className="size-4" /> Export filtered data
+         </button>
+     </div>
+}
+/>
           <button onClick={() => void loadCsv(true)} disabled={refreshing} className="inline-flex items-center gap-2 rounded-md border px-3 py-2 text-sm font-medium hover:bg-muted disabled:opacity-50">
             <RefreshCw className={`size-4 ${refreshing ? "animate-spin" : ""}`} /> {refreshing ? "Refreshing..." : "Refresh data"}
           </button>
