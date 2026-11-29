@@ -590,8 +590,8 @@ export function ArogyaMela() {
           ) : hpvByUnit.length === 0 ? (
             <p className="py-6 text-center text-sm text-muted-foreground">No HPV records match the selected Unit, Facility and Date filters.</p>
           ) : (
-            <div className="max-h-[440px] space-y-4 overflow-y-auto pr-1">
-              {hpvByUnit.slice(0, 12).map((item, index) => {
+            <div className="space-y-4">
+              {hpvByUnit.map((item, index) => {
                 const maxVaccinated = hpvByUnit[0]?.vaccinated || 1
                 const percentage = (item.vaccinated / maxVaccinated) * 100
                 return (
