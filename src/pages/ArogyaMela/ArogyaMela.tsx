@@ -317,7 +317,7 @@ export function ArogyaMela() {
                 <YAxis tick={{ fontSize: 11 }} />
                 <Tooltip />
                 <Line type="monotone" dataKey="patients" name="Patients" stroke="#2563eb" strokeWidth={2.5} dot={{ r: 3 }} >
-                 <LabelList dataKey="patients" position="top" style={{ fontSize: 11, fill: "#333", fontWeight: 600 }} />
+                 <LabelList dataKey="patients" position="top" style={{ fontSize: 21, fill: "#333", fontWeight: 600 }} />
                 </Line>
               </LineChart>
             </ResponsiveContainer>
