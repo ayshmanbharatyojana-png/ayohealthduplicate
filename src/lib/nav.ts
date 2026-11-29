@@ -134,9 +134,8 @@ export const navItems: NavItem[] = [
     href: "/arogyamela",
     icon: ArogyaMelaIcon,
     children: [
-      { label: "Mela Day Report", href: "/reports" },
+      { label: "Mela Day Report", href: "/arogyamela" },
       { label: "Chief Complaints", href: "/reports/sales" },
-      { label: "Old Reports", href: "/arogyamela" },
     ],
   },
 
