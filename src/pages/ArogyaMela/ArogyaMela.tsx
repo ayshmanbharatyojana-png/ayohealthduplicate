@@ -19,6 +19,7 @@ type RecordRow = {
 
 // Load the source CSV from public/data. The parser supports quoted CSV fields.
 const CSV_PATH = `${import.meta.env.BASE_URL}data/ArogyaMela.csv`
+const NEW_CSV_PATH = `${import.meta.env.BASE_URL}data/MelaHPV.csv`
 
 function parseCsvRows(text: string): string[][] {
   const rows: string[][] = []
@@ -442,6 +443,7 @@ export function ArogyaMela() {
         </Card>
       </div>
 
+   <div className="grid grid-cols-1 gap-5 xl:grid-cols-[minmax(0,2fr)_minmax(280px,1fr)]">
       <Card>
         <CardHeader className="gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div><CardTitle>Facility-wise performance</CardTitle><p className="mt-1 text-sm text-muted-foreground">Ranked by total patients in the selected filters.</p></div>
@@ -475,6 +477,45 @@ export function ArogyaMela() {
           <p className="mt-3 text-xs text-muted-foreground">Showing up to 50 facilities. Total filtered records: {numberFormat.format(kpis.records)}.</p>
         </CardContent>
       </Card>
+      
+      <Card>
+        <CardHeader>
+          <CardTitle>Unit-wise Patient Summary</CardTitle>
+          <p className="text-sm text-muted-foreground">
+            Top units ranked by total patients.
+          </p>
+        </CardHeader>
+
+        <CardContent>
+          <div className="space-y-4">
+            {byUnit.map((item, index) => {
+              const maxPatients = byUnit[0]?.patients || 1
+              const percentage = (item.patients / maxPatients) * 100
+
+              return (
+                <div key={item.name}>
+                  <div className="mb-1 flex items-center justify-between gap-2 text-sm">
+                    <span className="font-medium">
+                      {index + 1}. {item.name}
+                    </span>
+                    <span className="font-bold tabular-nums">
+                      {numberFormat.format(item.patients)}
+                    </span>
+                  </div>
+
+                  <div className="h-2 overflow-hidden rounded-full bg-muted">
+                    <div
+                      className="h-full rounded-full bg-teal-600"
+                      style={{ width: `${percentage}%` }}
+                    />
+                  </div>
+                </div>
+              )
+            })}
+          </div>
+        </CardContent>
+      </Card>
+      </div>
       <p className="text-xs text-muted-foreground">Source: public/data/ArogyaMela.csv. Data refreshes every 5 minutes and when this tab becomes active. Total source records loaded: {numberFormat.format(data.length)}. No target-based achievement percentage is calculated because the source does not contain targets.</p>
     </div>
   )
