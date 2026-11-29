@@ -4,7 +4,7 @@ import {
   BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip,
   LineChart, Line, LabelList,
 } from "recharts"
-import { Users, Building2, MapPin, Download, Search, RefreshCw } from "lucide-react"
+import { Users, Building2, MapPin, Download, Search, RefreshCw, Printer } from "lucide-react"
 import { PageHeader } from "@/components/shared/PageHeader"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 
@@ -249,34 +249,27 @@ export function ArogyaMela() {
         crumbs={[{ label: "Health Programmes", href: "/" }, { label: "ArogyaMela" }]}
         title="ArogyaMela Dashboard"
         description="Patient attendance and service utilisation analysis from the ArogyaMela register."
-        actions={<div className="flex flex-wrap gap-2"> {/* Refresh Data */}
-         <button
-           onClick={() => void loadCsv(true)} disabled={refreshing} className="inline-flex items-center gap-2 rounded-md border px-3 py-2 text-sm font-medium hover:bg-muted disabled:opacity-50" >
+        actions={<div className="flex flex-wrap gap-2">
+           <button
+             onClick={() => void loadCsv(true)} disabled={refreshing} className="inline-flex items-center gap-2 rounded-md border px-3 py-2 text-sm font-medium hover:bg-muted disabled:opacity-50" >
           <RefreshCw className={`size-4 ${refreshing ? "animate-spin" : ""}`} />
            {refreshing ? "Refreshing..." : "Refresh data"}
          </button>
 
-          {/* Print / Save PDF */}
-         <button onClick={() => window.print()}
+         <button 
+           onClick={() => window.print()}
            className="inline-flex items-center gap-2 rounded-md border px-3 py-2 text-sm font-medium hover:bg-muted" >
-         <Printer className="size-4" /> Print / Save PDF
+           <Printer className="size-4" /> Print / Save PDF
          </button>
 
-          {/* Export CSV */}
-         <button onClick={exportCsv}
+         <button 
+           onClick={exportCsv}
            className="inline-flex items-center gap-2 rounded-md border px-3 py-2 text-sm font-medium hover:bg-muted" >
-         <Download className="size-4" /> Export filtered data
+          <Download className="size-4" /> Export filtered data
          </button>
      </div>
-}
+   }
 />
-          <button onClick={() => void loadCsv(true)} disabled={refreshing} className="inline-flex items-center gap-2 rounded-md border px-3 py-2 text-sm font-medium hover:bg-muted disabled:opacity-50">
-            <RefreshCw className={`size-4 ${refreshing ? "animate-spin" : ""}`} /> {refreshing ? "Refreshing..." : "Refresh data"}
-          </button>
-          <button onClick={exportCsv} className="inline-flex items-center gap-2 rounded-md border px-3 py-2 text-sm font-medium hover:bg-muted"><Download className="size-4" /> Export filtered data</button>
-        </div>} 
-      />
-
       <Card>
         <CardHeader className="pb-3"><CardTitle className="text-base">Dashboard filters</CardTitle></CardHeader>
         <CardContent className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-6">
