@@ -383,7 +383,7 @@ export function ArogyaMela() {
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead><tr className="border-b text-left text-muted-foreground">
-                <th className="px-3 py-3 font-medium">#</th><th className="px-3 py-3 font-medium">Facility</th><th className="px-3 py-3 font-medium">Unit</th><th className="px-3 py-3 text-right font-medium">Data entries</th><th className="px-3 py-3 text-right font-medium">Patients</th>
+                <th className="px-3 py-3 font-medium">#</th><th className="px-3 py-3 font-medium">Facility</th><th className="px-3 py-3 font-medium">Unit</th><th className="px-3 py-3 text-right font-medium">Chief Complaints</th><th className="px-3 py-3 text-right font-medium">Patients</th>
               </tr></thead>
               <tbody>
                 {byFacility.slice(0, 50).map((r, i) => <tr key={r.name} className="border-b last:border-0 hover:bg-muted/40">
