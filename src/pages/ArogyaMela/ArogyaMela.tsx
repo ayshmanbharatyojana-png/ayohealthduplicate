@@ -332,7 +332,8 @@ export function ArogyaMela() {
                 <XAxis type="number" tick={{ fontSize: 11 }} />
                 <YAxis type="category" dataKey="name" width={100} tick={{ fontSize: 11 }} />
                 <Tooltip />
-                <Bar dataKey="patients" name="Patients" fill="#0d9488" radius={[0, 5, 5, 0]} />
+                <Bar dataKey="patients" name="Patients" fill="#0d9488" radius={[0, 5, 5, 0]} >
+                  <LabelList dataKey="patients" position="right" style={{ fontSize: 21, fill: "#333", fontWeight: 600 }} />
               </BarChart>
             </ResponsiveContainer>
           </div></CardContent>
