@@ -16,6 +16,14 @@ type RecordRow = {
   complaint: string
   patients: number
 }
+type HPVRow = {
+  date: string
+  unit: string
+  facility: string
+  planned: number
+  held: number
+  vaccinated: number
+}
 
 // Load the source CSV from public/data. The parser supports quoted CSV fields.
 const CSV_PATH = `${import.meta.env.BASE_URL}data/ArogyaMela.csv`
@@ -82,6 +90,37 @@ function parseArogyaMelaCsv(text: string): RecordRow[] {
   })).filter(row => row.date && row.facility && Number.isFinite(row.patients))
 }
 
+function parseMelaHPVCsv(text: string): HPVRow[] {
+  const rows = parseCsvRows(text)
+  if (!rows.length) return []
+
+  const headers = rows[0].map(v =>
+    v.trim().replace(/^\uFEFF/, "").toLowerCase()
+  )
+
+  const col = (name: string) => headers.indexOf(name.toLowerCase())
+
+  const date = col("Mela Date")
+  const unit = col("Unit")
+  const facility = col("Facility Name")
+  const planned = col("Session Planned")
+  const held = col("Session Held")
+  const vaccinated = col("HPV Vaccination")
+
+  if ([date, unit, facility, planned, held, vaccinated].some(i => i < 0)) {
+    throw new Error("MelaHPV.csv headers are incorrect.")
+  }
+
+  return rows.slice(1).map(r => ({
+    date: parseMealDate(r[date] ?? ""),
+    unit: (r[unit] ?? "").trim(),
+    facility: (r[facility] ?? "").trim(),
+    planned: Number(r[planned]) || 0,
+    held: Number(r[held]) || 0,
+    vaccinated: Number(r[vaccinated]) || 0,
+  })).filter(r => r.date && r.unit && r.facility)
+}
+
 const numberFormat = new Intl.NumberFormat("en-IN")
 const dateLabel = (iso: string) => new Date(`${iso}T00:00:00`).toLocaleDateString("en-IN", {
   day: "2-digit", month: "short", year: "2-digit",
@@ -108,6 +147,8 @@ function KpiCard({ title, value, note, icon: Icon }: {
 
 export function ArogyaMela() {
   const [data, setData] = useState<RecordRow[]>([])
+  const [hpvData, setHpvData] = useState<HPVRow[]>([])
+  const [hpvError, setHpvError] = useState("")
   const [loading, setLoading] = useState(true)
   const [loadError, setLoadError] = useState("")
 
@@ -129,6 +170,21 @@ export function ArogyaMela() {
       setLoadError("")
     } catch (error) {
       setLoadError(error instanceof Error ? error.message : "Unable to load ArogyaMela CSV.")
+    }
+
+    // Load HPV vaccination data separately so an HPV CSV error never breaks the main dashboard.
+    try {
+      const hpvSeparator = NEW_CSV_PATH.includes("?") ? "&" : "?"
+      const hpvResponse = await fetch(`${NEW_CSV_PATH}${hpvSeparator}v=${Date.now()}`, {
+        cache: "no-store",
+      })
+      if (!hpvResponse.ok) throw new Error(`MelaHPV.csv request failed (${hpvResponse.status})`)
+      const hpvText = await hpvResponse.text()
+      const hpvParsed = parseMelaHPVCsv(hpvText)
+      setHpvData(hpvParsed)
+      setHpvError(hpvParsed.length ? "" : "MelaHPV.csv contains no usable data rows.")
+    } catch (error) {
+      setHpvError(error instanceof Error ? error.message : "Unable to load MelaHPV.csv.")
     } finally {
       setLoading(false)
       setRefreshing(false)
@@ -206,6 +262,34 @@ export function ArogyaMela() {
     return [...map.entries()].map(([name, patients]) => ({ name, patients }))
       .sort((a, b) => b.patients - a.patients).slice(0, 10)
   }, [filtered])
+
+  // HPV data shares the Unit, Facility and Date filters with the main dashboard.
+  const filteredHPV = useMemo(() => hpvData.filter(r =>
+    (unit === "All" || r.unit === unit) &&
+    (facility === "All" || r.facility === facility) &&
+    (!fromDate || r.date >= fromDate) &&
+    (!toDate || r.date <= toDate)
+  ), [hpvData, unit, facility, fromDate, toDate])
+
+  const hpvByUnit = useMemo(() => {
+    const map = new Map<string, { planned: number; held: number; vaccinated: number }>()
+    filteredHPV.forEach(r => {
+      const item = map.get(r.unit) || { planned: 0, held: 0, vaccinated: 0 }
+      item.planned += r.planned
+      item.held += r.held
+      item.vaccinated += r.vaccinated
+      map.set(r.unit, item)
+    })
+    return [...map.entries()]
+      .map(([name, values]) => ({ name, ...values }))
+      .sort((a, b) => b.vaccinated - a.vaccinated)
+  }, [filteredHPV])
+
+  const hpvTotals = useMemo(() => ({
+    planned: filteredHPV.reduce((sum, r) => sum + r.planned, 0),
+    held: filteredHPV.reduce((sum, r) => sum + r.held, 0),
+    vaccinated: filteredHPV.reduce((sum, r) => sum + r.vaccinated, 0),
+  }), [filteredHPV])
 
   const byComplaint = useMemo(() => {
     const map = new Map<string, number>()
@@ -480,43 +564,58 @@ export function ArogyaMela() {
       
       <Card>
         <CardHeader>
-          <CardTitle>Unit-wise Patient Summary</CardTitle>
-          <p className="text-sm text-muted-foreground">
-            Top units ranked by total patients.
-          </p>
+          <CardTitle>HPV Vaccination – Unit-wise Performance</CardTitle>
+          <p className="text-sm text-muted-foreground">Source: public/data/MelaHPV.csv</p>
         </CardHeader>
-
         <CardContent>
-          <div className="space-y-4">
-            {byUnit.map((item, index) => {
-              const maxPatients = byUnit[0]?.patients || 1
-              const percentage = (item.patients / maxPatients) * 100
-
-              return (
-                <div key={item.name}>
-                  <div className="mb-1 flex items-center justify-between gap-2 text-sm">
-                    <span className="font-medium">
-                      {index + 1}. {item.name}
-                    </span>
-                    <span className="font-bold tabular-nums">
-                      {numberFormat.format(item.patients)}
-                    </span>
-                  </div>
-
-                  <div className="h-2 overflow-hidden rounded-full bg-muted">
-                    <div
-                      className="h-full rounded-full bg-teal-600"
-                      style={{ width: `${percentage}%` }}
-                    />
-                  </div>
-                </div>
-              )
-            })}
+          <div className="mb-5 grid grid-cols-3 gap-2">
+            <div className="rounded-lg bg-muted/60 p-2">
+              <p className="text-xs text-muted-foreground">Sessions Planned</p>
+              <p className="mt-1 text-lg font-bold tabular-nums">{numberFormat.format(hpvTotals.planned)}</p>
+            </div>
+            <div className="rounded-lg bg-muted/60 p-2">
+              <p className="text-xs text-muted-foreground">Sessions Held</p>
+              <p className="mt-1 text-lg font-bold tabular-nums">{numberFormat.format(hpvTotals.held)}</p>
+            </div>
+            <div className="rounded-lg bg-muted/60 p-2">
+              <p className="text-xs text-muted-foreground">HPV Vaccinated</p>
+              <p className="mt-1 text-lg font-bold tabular-nums">{numberFormat.format(hpvTotals.vaccinated)}</p>
+            </div>
           </div>
+
+          {hpvError ? (
+            <p className="rounded-md bg-destructive/10 p-3 text-sm text-destructive">
+              Unable to load HPV data: {hpvError}. Check that public/data/MelaHPV.csv exists and is deployed.
+            </p>
+          ) : hpvByUnit.length === 0 ? (
+            <p className="py-6 text-center text-sm text-muted-foreground">No HPV records match the selected Unit, Facility and Date filters.</p>
+          ) : (
+            <div className="max-h-[440px] space-y-4 overflow-y-auto pr-1">
+              {hpvByUnit.slice(0, 12).map((item, index) => {
+                const maxVaccinated = hpvByUnit[0]?.vaccinated || 1
+                const percentage = (item.vaccinated / maxVaccinated) * 100
+                return (
+                  <div key={item.name}>
+                    <div className="mb-1 flex items-center justify-between gap-2 text-sm">
+                      <span className="font-medium">{index + 1}. {item.name}</span>
+                      <span className="font-bold tabular-nums">{numberFormat.format(item.vaccinated)}</span>
+                    </div>
+                    <div className="h-2 overflow-hidden rounded-full bg-muted">
+                      <div className="h-full rounded-full bg-teal-600" style={{ width: `${percentage}%` }} />
+                    </div>
+                    <p className="mt-1 text-xs text-muted-foreground">
+                      Sessions held: {numberFormat.format(item.held)} / {numberFormat.format(item.planned)} planned
+                    </p>
+                  </div>
+                )
+              })}
+            </div>
+          )}
+          <p className="mt-4 text-xs text-muted-foreground">Showing up to 12 units, ranked by total HPV vaccinations. Department and complaint search do not apply because those fields are not present in MelaHPV.csv.</p>
         </CardContent>
       </Card>
       </div>
-      <p className="text-xs text-muted-foreground">Source: public/data/ArogyaMela.csv. Data refreshes every 5 minutes and when this tab becomes active. Total source records loaded: {numberFormat.format(data.length)}. No target-based achievement percentage is calculated because the source does not contain targets.</p>
+      <p className="text-xs text-muted-foreground">Sources: public/data/ArogyaMela.csv and public/data/MelaHPV.csv. Both datasets refresh every 5 minutes and when this tab becomes active. Total source records loaded: {numberFormat.format(data.length)}. No target-based achievement percentage is calculated because the source does not contain targets.</p>
     </div>
   )
 }
