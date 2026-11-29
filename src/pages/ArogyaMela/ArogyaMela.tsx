@@ -1,10 +1,10 @@
-import { useEffect, useMemo, useState } from "react"
+import { useCallback, useEffect, useMemo, useState } from "react"
 import {
   ResponsiveContainer,
   BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip,
   LineChart, Line,
 } from "recharts"
-import { Users, Building2, MapPin, Download, Search } from "lucide-react"
+import { Users, Building2, MapPin, Download, Search, RefreshCw } from "lucide-react"
 import { PageHeader } from "@/components/shared/PageHeader"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 
@@ -110,23 +110,51 @@ export function ArogyaMela() {
   const [loading, setLoading] = useState(true)
   const [loadError, setLoadError] = useState("")
 
-  useEffect(() => {
-    let cancelled = false
-    fetch(CSV_PATH)
-      .then(response => {
-        if (!response.ok) throw new Error(`CSV request failed (${response.status})`)
-        return response.text()
+  const [refreshing, setRefreshing] = useState(false)
+
+  const loadCsv = useCallback(async (manual = false) => {
+    if (manual) setRefreshing(true)
+    try {
+      // Cache-busting URL plus no-store ensures the latest committed CSV is requested.
+      const separator = CSV_PATH.includes("?") ? "&" : "?"
+      const response = await fetch(`${CSV_PATH}${separator}v=${Date.now()}`, {
+        cache: "no-store",
       })
-      .then(csvText => {
-        const parsed = parseArogyaMelaCsv(csvText)
-        if (!parsed.length) throw new Error("The CSV file contains no usable data rows.")
-        if (!cancelled) { setData(parsed); setLoadError(""); setLoading(false) }
-      })
-      .catch(error => {
-        if (!cancelled) { setLoadError(error instanceof Error ? error.message : "Unable to load ArogyaMela CSV."); setLoading(false) }
-      })
-    return () => { cancelled = true }
+      if (!response.ok) throw new Error(`CSV request failed (${response.status})`)
+      const csvText = await response.text()
+      const parsed = parseArogyaMelaCsv(csvText)
+      if (!parsed.length) throw new Error("The CSV file contains no usable data rows.")
+      setData(parsed)
+      setLoadError("")
+    } catch (error) {
+      setLoadError(error instanceof Error ? error.message : "Unable to load ArogyaMela CSV.")
+    } finally {
+      setLoading(false)
+      setRefreshing(false)
+    }
   }, [])
+
+  useEffect(() => {
+    void loadCsv()
+
+    // Refresh automatically every 5 minutes and whenever the user returns to this tab.
+    const intervalId = window.setInterval(() => {
+      void loadCsv()
+    }, 5 * 60 * 1000)
+
+    const handleFocus = () => {
+      if (document.visibilityState === "visible") void loadCsv()
+    }
+    window.addEventListener("focus", handleFocus)
+    document.addEventListener("visibilitychange", handleFocus)
+
+    return () => {
+      window.clearInterval(intervalId)
+      window.removeEventListener("focus", handleFocus)
+      document.removeEventListener("visibilitychange", handleFocus)
+    }
+  }, [loadCsv])
+
   const [unit, setUnit] = useState("All")
   const [facility, setFacility] = useState("All")
   const [department, setDepartment] = useState("All")
@@ -221,7 +249,12 @@ export function ArogyaMela() {
         crumbs={[{ label: "Health Programmes", href: "/" }, { label: "ArogyaMela" }]}
         title="ArogyaMela Dashboard"
         description="Patient attendance and service utilisation analysis from the ArogyaMela register."
-        actions={<button onClick={exportCsv} className="inline-flex items-center gap-2 rounded-md border px-3 py-2 text-sm font-medium hover:bg-muted"><Download className="size-4" /> Export filtered data</button>}
+        actions={<div className="flex flex-wrap gap-2">
+          <button onClick={() => void loadCsv(true)} disabled={refreshing} className="inline-flex items-center gap-2 rounded-md border px-3 py-2 text-sm font-medium hover:bg-muted disabled:opacity-50">
+            <RefreshCw className={`size-4 ${refreshing ? "animate-spin" : ""}`} /> {refreshing ? "Refreshing..." : "Refresh data"}
+          </button>
+          <button onClick={exportCsv} className="inline-flex items-center gap-2 rounded-md border px-3 py-2 text-sm font-medium hover:bg-muted"><Download className="size-4" /> Export filtered data</button>
+        </div>} 
       />
 
       <Card>
@@ -348,7 +381,7 @@ export function ArogyaMela() {
           <p className="mt-3 text-xs text-muted-foreground">Showing up to 50 facilities. Total filtered records: {numberFormat.format(kpis.records)}.</p>
         </CardContent>
       </Card>
-      <p className="text-xs text-muted-foreground">Source: public/data/ArogyaMela.csv. Total source records loaded: {numberFormat.format(data.length)}. No target-based achievement percentage is calculated because the source does not contain targets.</p>
+      <p className="text-xs text-muted-foreground">Source: public/data/ArogyaMela.csv. Data refreshes every 5 minutes and when this tab becomes active. Total source records loaded: {numberFormat.format(data.length)}. No target-based achievement percentage is calculated because the source does not contain targets.</p>
     </div>
   )
 }
