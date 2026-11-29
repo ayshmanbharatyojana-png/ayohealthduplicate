@@ -462,11 +462,11 @@ export function ArogyaMela() {
               </tr></thead>
               <tbody>
                 {byFacility.slice(0, 50).map((r, i) => <tr key={r.name} className="border-b last:border-0 hover:bg-muted/40">
-                  <td className="px-3 py-1.5 text-muted-foreground">{i + 1}</td>
-                  <td className="px-3 py-1.5">{r.unit}</td>
-                  <td className="px-3 py-1.5 font-medium">{r.name}</td>
-                  <td className="px-3 py-1.5 text-right tabular-nums">{numberFormat.format(r.records)}</td>
-                  <td className="px-3 py-1.5 text-right font-semibold tabular-nums">{numberFormat.format(r.patients)}</td>
+                  <td className="px-3 py-1 text-muted-foreground">{i + 1}</td>
+                  <td className="px-3 py-1">{r.unit}</td>
+                  <td className="px-3 py-1 font-medium">{r.name}</td>
+                  <td className="px-3 py-1 text-right tabular-nums">{numberFormat.format(r.records)}</td>
+                  <td className="px-3 py-1 text-right font-semibold tabular-nums">{numberFormat.format(r.patients)}</td>
                 </tr>)}
                 {byFacility.length === 0 && <tr><td colSpan={5} className="px-3 py-8 text-center text-muted-foreground">No records match the selected filters.</td></tr>}
               </tbody>
