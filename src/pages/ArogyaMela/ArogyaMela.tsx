@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from "react"
 import {
   ResponsiveContainer,
   BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip,
-  LineChart, Line,
+  LineChart, Line, LabelList,
 } from "recharts"
 import { Users, Building2, MapPin, Download, Search, RefreshCw } from "lucide-react"
 import { PageHeader } from "@/components/shared/PageHeader"
@@ -303,7 +303,9 @@ export function ArogyaMela() {
                 <XAxis dataKey="day" tick={{ fontSize: 10 }} interval="preserveStartEnd" />
                 <YAxis tick={{ fontSize: 11 }} />
                 <Tooltip />
-                <Line type="monotone" dataKey="patients" name="Patients" stroke="#2563eb" strokeWidth={2.5} dot={false} />
+                <Line type="monotone" dataKey="patients" name="Patients" stroke="#2563eb" strokeWidth={2.5} dot={{ r: 3 }} >
+                 <LabelList dataKey="patients" position="top" style={{ fontSize: 11, fill: "#333", fontWeight: 600 }} />
+                </Line>
               </LineChart>
             </ResponsiveContainer>
           </div></CardContent>
