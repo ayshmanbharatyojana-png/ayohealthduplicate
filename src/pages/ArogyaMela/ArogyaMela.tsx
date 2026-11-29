@@ -314,7 +314,7 @@ export function ArogyaMela() {
   <LabelList
     dataKey="patients"
     position="top"
-    style={{ fontSize: 21, fill: "#333", fontWeight: 600 }}
+    style={{ fontSize: 11, fill: "#333", fontWeight: 600 }}
   />
 </Line>
               </LineChart>
@@ -339,7 +339,7 @@ export function ArogyaMela() {
   <LabelList
     dataKey="patients"
     position="right"
-    style={{ fontSize: 21, fill: "#333", fontWeight: 600 }}
+    style={{ fontSize: 11, fill: "#333", fontWeight: 600 }}
   />
 </Bar>
               </BarChart>
@@ -364,7 +364,7 @@ export function ArogyaMela() {
   <LabelList
     dataKey="patients"
     position="right"
-    style={{ fontSize: 21, fill: "#333", fontWeight: 600 }}
+    style={{ fontSize: 11, fill: "#333", fontWeight: 600 }}
   />
 </Bar>
               </BarChart>
