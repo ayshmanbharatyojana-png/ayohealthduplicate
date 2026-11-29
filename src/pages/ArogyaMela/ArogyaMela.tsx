@@ -348,6 +348,7 @@ export function ArogyaMela() {
                 <YAxis type="category" dataKey="name" width={170} tick={{ fontSize: 10 }} />
                 <Tooltip />
                 <Bar dataKey="patients" name="Patient count" fill="#7c3aed" radius={[0, 5, 5, 0]} />
+                </Bar>
               </BarChart>
             </ResponsiveContainer>
           </div></CardContent>
