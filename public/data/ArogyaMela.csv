@@ -10984,73 +10984,106 @@ Meal Date,District,Unit,Facility Name,Department,Chief Complaint,No of Patients
 22-Nov-26,Ayodhya,Urban,UPHC Pital Retiya,General Surgery,Furuncle,1
 22-Nov-26,Ayodhya,Urban,UPHC Pital Retiya,Respiratory / Chest,Chest Pain,1
 22-Nov-26,Ayodhya,Urban,UPHC Pital Retiya,Respiratory / Chest,Cough,5
+29-Nov-26,Ayodhya,Bikapur,PHC Chaure Chandauli,Dentistry,Dental Pain/Odontalgia,1
+29-Nov-26,Ayodhya,Bikapur,PHC Chaure Chandauli,Dermatology,Allergic Dermatitis,4
+29-Nov-26,Ayodhya,Bikapur,PHC Chaure Chandauli,Dermatology,Superficial Fungal Infection,1
+29-Nov-26,Ayodhya,Bikapur,PHC Chaure Chandauli,ENT,Otalgia,2
+29-Nov-26,Ayodhya,Bikapur,PHC Chaure Chandauli,ENT,Rhinorrhea,2
+29-Nov-26,Ayodhya,Bikapur,PHC Chaure Chandauli,Gastroenterology,Diarrhea,1
+29-Nov-26,Ayodhya,Bikapur,PHC Chaure Chandauli,General Medicine,Abdominal Pain,1
+29-Nov-26,Ayodhya,Bikapur,PHC Chaure Chandauli,General Medicine,Fever,18
+29-Nov-26,Ayodhya,Bikapur,PHC Chaure Chandauli,General Medicine,Generalized Body Ache,1
+29-Nov-26,Ayodhya,Bikapur,PHC Chaure Chandauli,General Medicine,Generalized Weakness,1
+29-Nov-26,Ayodhya,Bikapur,PHC Chaure Chandauli,General Surgery,Non-healing Wound,3
+29-Nov-26,Ayodhya,Bikapur,PHC Chaure Chandauli,Obstetrics & Gynaecology,Antenatal Check-up,5
+29-Nov-26,Ayodhya,Bikapur,PHC Chaure Chandauli,Obstetrics & Gynaecology,Leukorrhea,1
+29-Nov-26,Ayodhya,Bikapur,PHC Chaure Chandauli,Orthopaedics,Arthralgia,6
+29-Nov-26,Ayodhya,Bikapur,PHC Chaure Chandauli,Respiratory / Chest,Cough,7
 29-Nov-26,Ayodhya,Bikapur,PHC Kochha,Dentistry,Dental Pain/Odontalgia,1
-29-Nov-26,Ayodhya,Bikapur,PHC Kochha,Dentistry,Oral Ulcer,1
-29-Nov-26,Ayodhya,Bikapur,PHC Kochha,Dermatology,Allergic Dermatitis,1
-29-Nov-26,Ayodhya,Bikapur,PHC Kochha,Dermatology,Dermatophytosis,1
-29-Nov-26,Ayodhya,Bikapur,PHC Kochha,ENT,Otalgia,2
+29-Nov-26,Ayodhya,Bikapur,PHC Kochha,Dentistry,Oral Ulcer,3
+29-Nov-26,Ayodhya,Bikapur,PHC Kochha,Dermatology,Allergic Dermatitis,2
+29-Nov-26,Ayodhya,Bikapur,PHC Kochha,Dermatology,Dermatophytosis,2
+29-Nov-26,Ayodhya,Bikapur,PHC Kochha,ENT,Otalgia,3
 29-Nov-26,Ayodhya,Bikapur,PHC Kochha,ENT,Sore Throat,1
-29-Nov-26,Ayodhya,Bikapur,PHC Kochha,Gastroenterology,Diarrhea,1
-29-Nov-26,Ayodhya,Bikapur,PHC Kochha,Gastroenterology,Dyspepsia/Acid Reflux Symptoms,3
-29-Nov-26,Ayodhya,Bikapur,PHC Kochha,General Medicine,Back Pain,4
-29-Nov-26,Ayodhya,Bikapur,PHC Kochha,General Medicine,Fever,4
+29-Nov-26,Ayodhya,Bikapur,PHC Kochha,Gastroenterology,Diarrhea,4
+29-Nov-26,Ayodhya,Bikapur,PHC Kochha,Gastroenterology,Dyspepsia/Acid Reflux Symptoms,5
+29-Nov-26,Ayodhya,Bikapur,PHC Kochha,General Medicine,Back Pain,5
+29-Nov-26,Ayodhya,Bikapur,PHC Kochha,General Medicine,Fever,8
+29-Nov-26,Ayodhya,Bikapur,PHC Kochha,General Medicine,Headache,3
+29-Nov-26,Ayodhya,Bikapur,PHC Kochha,General Medicine,Vomiting,1
 29-Nov-26,Ayodhya,Bikapur,PHC Kochha,Obstetrics & Gynaecology,Leukorrhea,1
 29-Nov-26,Ayodhya,Bikapur,PHC Kochha,Ophthalmology,Conjunctival Redness,1
+29-Nov-26,Ayodhya,Bikapur,PHC Kochha,Orthopaedics,Arthralgia,5
 29-Nov-26,Ayodhya,Bikapur,PHC Kochha,Orthopaedics,Knee Pain,2
-29-Nov-26,Ayodhya,Bikapur,PHC Kochha,Respiratory / Chest,Cough,5
+29-Nov-26,Ayodhya,Bikapur,PHC Kochha,Orthopaedics,Limb Pain,1
+29-Nov-26,Ayodhya,Bikapur,PHC Kochha,Respiratory / Chest,Cough,6
 29-Nov-26,Ayodhya,Bikapur,PHC Kochha,Respiratory / Chest,Dyspnea,1
-29-Nov-26,Ayodhya,Bikapur,PHC Kochha,Urology,Lower Urinary Tract Symptoms,1
+29-Nov-26,Ayodhya,Bikapur,PHC Kochha,Urology,Lower Urinary Tract Symptoms,2
 29-Nov-26,Ayodhya,Haringtanganj,PHC Khadbhadiya,Dermatology,Allergic Dermatitis,2
 29-Nov-26,Ayodhya,Haringtanganj,PHC Khadbhadiya,Dermatology,Superficial Fungal Infection,1
 29-Nov-26,Ayodhya,Haringtanganj,PHC Khadbhadiya,Gastroenterology,Diarrhea,4
 29-Nov-26,Ayodhya,Haringtanganj,PHC Khadbhadiya,General Medicine,Abdominal Pain,3
-29-Nov-26,Ayodhya,Haringtanganj,PHC Khadbhadiya,General Medicine,Back Pain,1
-29-Nov-26,Ayodhya,Haringtanganj,PHC Khadbhadiya,General Medicine,Fever,12
-29-Nov-26,Ayodhya,Haringtanganj,PHC Khadbhadiya,General Medicine,Generalized Weakness,3
+29-Nov-26,Ayodhya,Haringtanganj,PHC Khadbhadiya,General Medicine,Back Pain,2
+29-Nov-26,Ayodhya,Haringtanganj,PHC Khadbhadiya,General Medicine,Fever,17
+29-Nov-26,Ayodhya,Haringtanganj,PHC Khadbhadiya,General Medicine,Generalized Weakness,5
 29-Nov-26,Ayodhya,Haringtanganj,PHC Khadbhadiya,General Medicine,Headache,2
 29-Nov-26,Ayodhya,Haringtanganj,PHC Khadbhadiya,General Medicine,Vomiting,1
-29-Nov-26,Ayodhya,Haringtanganj,PHC Khadbhadiya,General Surgery,Non-healing Wound,2
+29-Nov-26,Ayodhya,Haringtanganj,PHC Khadbhadiya,General Surgery,Non-healing Wound,3
 29-Nov-26,Ayodhya,Haringtanganj,PHC Khadbhadiya,NCD / Medicine,Hypotension,1
+29-Nov-26,Ayodhya,Haringtanganj,PHC Khadbhadiya,Obstetrics & Gynaecology,Postnatal Check-up,1
 29-Nov-26,Ayodhya,Haringtanganj,PHC Khadbhadiya,Ophthalmology,Ocular Discharge,1
-29-Nov-26,Ayodhya,Haringtanganj,PHC Khadbhadiya,Orthopaedics,Arthralgia,1
-29-Nov-26,Ayodhya,Haringtanganj,PHC Khadbhadiya,Respiratory / Chest,Cough,5
+29-Nov-26,Ayodhya,Haringtanganj,PHC Khadbhadiya,Orthopaedics,Arthralgia,2
+29-Nov-26,Ayodhya,Haringtanganj,PHC Khadbhadiya,Respiratory / Chest,Cough,6
 29-Nov-26,Ayodhya,Haringtanganj,PHC Khadbhadiya,Respiratory / Chest,Dyspnea,2
 29-Nov-26,Ayodhya,Haringtanganj,PHC Shahganj,Dentistry,Oral Ulcer,1
 29-Nov-26,Ayodhya,Haringtanganj,PHC Shahganj,Dermatology,Acne Vulgaris,1
 29-Nov-26,Ayodhya,Haringtanganj,PHC Shahganj,Dermatology,Superficial Fungal Infection,4
 29-Nov-26,Ayodhya,Haringtanganj,PHC Shahganj,ENT,Otalgia,1
-29-Nov-26,Ayodhya,Haringtanganj,PHC Shahganj,General Medicine,Abdominal Pain,3
+29-Nov-26,Ayodhya,Haringtanganj,PHC Shahganj,General Medicine,Abdominal Pain,4
 29-Nov-26,Ayodhya,Haringtanganj,PHC Shahganj,General Medicine,Back Pain,4
 29-Nov-26,Ayodhya,Haringtanganj,PHC Shahganj,General Medicine,Fever,10
 29-Nov-26,Ayodhya,Haringtanganj,PHC Shahganj,General Medicine,Generalized Body Ache,5
 29-Nov-26,Ayodhya,Haringtanganj,PHC Shahganj,General Medicine,Generalized Weakness,3
-29-Nov-26,Ayodhya,Haringtanganj,PHC Shahganj,General Medicine,Headache,1
+29-Nov-26,Ayodhya,Haringtanganj,PHC Shahganj,General Medicine,Headache,2
 29-Nov-26,Ayodhya,Haringtanganj,PHC Shahganj,General Surgery,Abscess,1
 29-Nov-26,Ayodhya,Haringtanganj,PHC Shahganj,Orthopaedics,Arthralgia,1
 29-Nov-26,Ayodhya,Haringtanganj,PHC Shahganj,Orthopaedics,Limb Pain,1
 29-Nov-26,Ayodhya,Haringtanganj,PHC Shahganj,Respiratory / Chest,Asthma-related Symptoms,1
 29-Nov-26,Ayodhya,Haringtanganj,PHC Shahganj,Respiratory / Chest,Chest Pain,1
 29-Nov-26,Ayodhya,Haringtanganj,PHC Shahganj,Respiratory / Chest,Cough,5
+29-Nov-26,Ayodhya,Khandasa,PHC Amaniganj,Dentistry,Dental Pain/Odontalgia,2
 29-Nov-26,Ayodhya,Khandasa,PHC Amaniganj,Dermatology,Allergic Dermatitis,1
 29-Nov-26,Ayodhya,Khandasa,PHC Amaniganj,Dermatology,Scabies,1
-29-Nov-26,Ayodhya,Khandasa,PHC Amaniganj,Dermatology,Superficial Fungal Infection,3
-29-Nov-26,Ayodhya,Khandasa,PHC Amaniganj,Gastroenterology,Constipation,2
+29-Nov-26,Ayodhya,Khandasa,PHC Amaniganj,Dermatology,Superficial Fungal Infection,5
+29-Nov-26,Ayodhya,Khandasa,PHC Amaniganj,ENT,Nasal Obstruction,1
+29-Nov-26,Ayodhya,Khandasa,PHC Amaniganj,Gastroenterology,Constipation,3
+29-Nov-26,Ayodhya,Khandasa,PHC Amaniganj,Gastroenterology,Diarrhea,2
 29-Nov-26,Ayodhya,Khandasa,PHC Amaniganj,Gastroenterology,Dyspepsia/Acid Reflux Symptoms,1
+29-Nov-26,Ayodhya,Khandasa,PHC Amaniganj,General Medicine,Fever,4
 29-Nov-26,Ayodhya,Khandasa,PHC Amaniganj,General Medicine,Generalized Body Ache,1
-29-Nov-26,Ayodhya,Khandasa,PHC Amaniganj,NCD / Medicine,Diabetes Mellitus,1
+29-Nov-26,Ayodhya,Khandasa,PHC Amaniganj,General Medicine,Headache,2
+29-Nov-26,Ayodhya,Khandasa,PHC Amaniganj,General Surgery,Hemorrhoids,1
+29-Nov-26,Ayodhya,Khandasa,PHC Amaniganj,NCD / Medicine,Diabetes Mellitus,2
+29-Nov-26,Ayodhya,Khandasa,PHC Amaniganj,NCD / Medicine,Hypertension,1
 29-Nov-26,Ayodhya,Khandasa,PHC Amaniganj,Neurology,Vertigo,1
 29-Nov-26,Ayodhya,Khandasa,PHC Amaniganj,Orthopaedics,Arthralgia,3
-29-Nov-26,Ayodhya,Khandasa,PHC Amaniganj,Respiratory / Chest,Asthma-related Symptoms,2
-29-Nov-26,Ayodhya,Khandasa,PHC Amaniganj,Respiratory / Chest,Cough,6
+29-Nov-26,Ayodhya,Khandasa,PHC Amaniganj,Respiratory / Chest,Asthma-related Symptoms,4
+29-Nov-26,Ayodhya,Khandasa,PHC Amaniganj,Respiratory / Chest,Cough,16
 29-Nov-26,Ayodhya,Khandasa,PHC Gaddopur,Dermatology,Scabies,1
-29-Nov-26,Ayodhya,Khandasa,PHC Gaddopur,Dermatology,Superficial Fungal Infection,2
+29-Nov-26,Ayodhya,Khandasa,PHC Gaddopur,Dermatology,Superficial Fungal Infection,3
 29-Nov-26,Ayodhya,Khandasa,PHC Gaddopur,Gastroenterology,Constipation,1
-29-Nov-26,Ayodhya,Khandasa,PHC Gaddopur,Gastroenterology,Diarrhea,1
-29-Nov-26,Ayodhya,Khandasa,PHC Gaddopur,General Medicine,Back Pain,2
-29-Nov-26,Ayodhya,Khandasa,PHC Gaddopur,General Medicine,Fever,4
-29-Nov-26,Ayodhya,Khandasa,PHC Gaddopur,NCD / Medicine,Diabetes Mellitus,1
-29-Nov-26,Ayodhya,Khandasa,PHC Gaddopur,Orthopaedics,Arthralgia,1
-29-Nov-26,Ayodhya,Khandasa,PHC Gaddopur,Respiratory / Chest,Cough,5
+29-Nov-26,Ayodhya,Khandasa,PHC Gaddopur,Gastroenterology,Diarrhea,3
+29-Nov-26,Ayodhya,Khandasa,PHC Gaddopur,Gastroenterology,Dyspepsia/Acid Reflux Symptoms,1
+29-Nov-26,Ayodhya,Khandasa,PHC Gaddopur,General Medicine,Abdominal Pain,1
+29-Nov-26,Ayodhya,Khandasa,PHC Gaddopur,General Medicine,Back Pain,3
+29-Nov-26,Ayodhya,Khandasa,PHC Gaddopur,General Medicine,Fever,10
+29-Nov-26,Ayodhya,Khandasa,PHC Gaddopur,General Medicine,Generalized Weakness,2
+29-Nov-26,Ayodhya,Khandasa,PHC Gaddopur,General Medicine,Headache,1
+29-Nov-26,Ayodhya,Khandasa,PHC Gaddopur,NCD / Medicine,Diabetes Mellitus,2
+29-Nov-26,Ayodhya,Khandasa,PHC Gaddopur,Obstetrics & Gynaecology,Dysmenorrhea,1
+29-Nov-26,Ayodhya,Khandasa,PHC Gaddopur,Orthopaedics,Arthralgia,4
+29-Nov-26,Ayodhya,Khandasa,PHC Gaddopur,Orthopaedics,Limb Pain,1
+29-Nov-26,Ayodhya,Khandasa,PHC Gaddopur,Respiratory / Chest,Cough,16
 29-Nov-26,Ayodhya,Khandasa,PHC Gaddopur,Urology,Lower Urinary Tract Symptoms,1
 29-Nov-26,Ayodhya,Khandasa,PHC Kumarganj,Dermatology,Superficial Fungal Infection,5
 29-Nov-26,Ayodhya,Khandasa,PHC Kumarganj,Gastroenterology,Diarrhea,6
@@ -11069,7 +11102,7 @@ Meal Date,District,Unit,Facility Name,Department,Chief Complaint,No of Patients
 29-Nov-26,Ayodhya,Masaudha,PHC Bharatkund,NCD / Medicine,Diabetes Mellitus,16
 29-Nov-26,Ayodhya,Masaudha,PHC Bharatkund,Obstetrics & Gynaecology,Antenatal Check-up,1
 29-Nov-26,Ayodhya,Masaudha,PHC Bharatkund,Orthopaedics,Limb Pain,1
-29-Nov-26,Ayodhya,Masaudha,PHC Kotsarai,Dermatology,Allergic Dermatitis,2
+29-Nov-26,Ayodhya,Masaudha,PHC Kotsarai,Dermatology,Allergic Dermatitis,3
 29-Nov-26,Ayodhya,Masaudha,PHC Kotsarai,Dermatology,Superficial Fungal Infection,1
 29-Nov-26,Ayodhya,Masaudha,PHC Kotsarai,Gastroenterology,Diarrhea,1
 29-Nov-26,Ayodhya,Masaudha,PHC Kotsarai,Gastroenterology,Dyspepsia/Acid Reflux Symptoms,1
@@ -11081,14 +11114,22 @@ Meal Date,District,Unit,Facility Name,Department,Chief Complaint,No of Patients
 29-Nov-26,Ayodhya,Masaudha,PHC Kotsarai,Respiratory / Chest,Cough,6
 29-Nov-26,Ayodhya,Masaudha,PHC Kotsarai,Respiratory / Chest,Dyspnea,1
 29-Nov-26,Ayodhya,Masaudha,PHC Kotsarai,Urology,Lower Urinary Tract Symptoms,1
+29-Nov-26,Ayodhya,Masaudha,PHC Maushiwala,Dermatology,Allergic Dermatitis,7
+29-Nov-26,Ayodhya,Masaudha,PHC Maushiwala,Gastroenterology,Dyspepsia/Acid Reflux Symptoms,7
+29-Nov-26,Ayodhya,Masaudha,PHC Maushiwala,General Medicine,Abdominal Pain,2
+29-Nov-26,Ayodhya,Masaudha,PHC Maushiwala,General Medicine,Fever,10
+29-Nov-26,Ayodhya,Masaudha,PHC Maushiwala,General Medicine,Upper Respiratory Symptoms,2
+29-Nov-26,Ayodhya,Masaudha,PHC Maushiwala,NCD / Medicine,Blood Glucose Monitoring,2
+29-Nov-26,Ayodhya,Masaudha,PHC Maushiwala,NCD / Medicine,Blood Pressure Monitoring,2
+29-Nov-26,Ayodhya,Masaudha,PHC Maushiwala,NCD / Medicine,Diabetes Mellitus,2
 29-Nov-26,Ayodhya,Masaudha,PHC Ranibazar,Dermatology,Allergic Dermatitis,2
 29-Nov-26,Ayodhya,Masaudha,PHC Ranibazar,Dermatology,Scabies,1
 29-Nov-26,Ayodhya,Masaudha,PHC Ranibazar,Dermatology,Superficial Fungal Infection,1
 29-Nov-26,Ayodhya,Masaudha,PHC Ranibazar,Emergency / Trauma,Foreign Body Injury,1
 29-Nov-26,Ayodhya,Masaudha,PHC Ranibazar,General Medicine,Back Pain,1
-29-Nov-26,Ayodhya,Masaudha,PHC Ranibazar,General Medicine,Fever,23
-29-Nov-26,Ayodhya,Masaudha,PHC Ranibazar,NCD / Medicine,Diabetes Mellitus,2
-29-Nov-26,Ayodhya,Masaudha,PHC Ranibazar,Respiratory / Chest,Asthma-related Symptoms,1
+29-Nov-26,Ayodhya,Masaudha,PHC Ranibazar,General Medicine,Fever,37
+29-Nov-26,Ayodhya,Masaudha,PHC Ranibazar,NCD / Medicine,Diabetes Mellitus,5
+29-Nov-26,Ayodhya,Masaudha,PHC Ranibazar,Respiratory / Chest,Asthma-related Symptoms,2
 29-Nov-26,Ayodhya,Masaudha,PHC Ranibazar,Respiratory / Chest,Cough,3
 29-Nov-26,Ayodhya,Mawai,PHC Patranga,Dermatology,Allergic Dermatitis,1
 29-Nov-26,Ayodhya,Mawai,PHC Patranga,Dermatology,Superficial Fungal Infection,3
@@ -11110,28 +11151,30 @@ Meal Date,District,Unit,Facility Name,Department,Chief Complaint,No of Patients
 29-Nov-26,Ayodhya,Mawai,PHC Purekamgaar,Gastroenterology,Diarrhea,5
 29-Nov-26,Ayodhya,Mawai,PHC Purekamgaar,Gastroenterology,Dyspepsia/Acid Reflux Symptoms,3
 29-Nov-26,Ayodhya,Mawai,PHC Purekamgaar,General Medicine,Abdominal Pain,1
-29-Nov-26,Ayodhya,Mawai,PHC Purekamgaar,General Medicine,Fever,14
-29-Nov-26,Ayodhya,Mawai,PHC Purekamgaar,General Medicine,Generalized Body Ache,3
+29-Nov-26,Ayodhya,Mawai,PHC Purekamgaar,General Medicine,Fever,19
+29-Nov-26,Ayodhya,Mawai,PHC Purekamgaar,General Medicine,Generalized Body Ache,5
 29-Nov-26,Ayodhya,Mawai,PHC Purekamgaar,General Medicine,Generalized Weakness,1
 29-Nov-26,Ayodhya,Mawai,PHC Purekamgaar,General Medicine,Upper Respiratory Symptoms,1
-29-Nov-26,Ayodhya,Mawai,PHC Purekamgaar,NCD / Medicine,Diabetes Mellitus,1
+29-Nov-26,Ayodhya,Mawai,PHC Purekamgaar,NCD / Medicine,Diabetes Mellitus,2
 29-Nov-26,Ayodhya,Mawai,PHC Purekamgaar,Ophthalmology,Conjunctival Redness,2
 29-Nov-26,Ayodhya,Mawai,PHC Purekamgaar,Orthopaedics,Arthralgia,1
 29-Nov-26,Ayodhya,Mawai,PHC Purekamgaar,Orthopaedics,Knee Pain,2
-29-Nov-26,Ayodhya,Mawai,PHC Purekamgaar,Respiratory / Chest,COPD-related Symptoms,1
-29-Nov-26,Ayodhya,Mawai,PHC Purekamgaar,Respiratory / Chest,Cough,9
-29-Nov-26,Ayodhya,Mawai,PHC Saidpur,Dermatology,Superficial Fungal Infection,7
+29-Nov-26,Ayodhya,Mawai,PHC Purekamgaar,Respiratory / Chest,COPD-related Symptoms,2
+29-Nov-26,Ayodhya,Mawai,PHC Purekamgaar,Respiratory / Chest,Cough,10
+29-Nov-26,Ayodhya,Mawai,PHC Saidpur,Dermatology,Superficial Fungal Infection,8
 29-Nov-26,Ayodhya,Mawai,PHC Saidpur,Gastroenterology,Dyspepsia/Acid Reflux Symptoms,4
 29-Nov-26,Ayodhya,Mawai,PHC Saidpur,General Medicine,Back Pain,6
-29-Nov-26,Ayodhya,Mawai,PHC Saidpur,General Medicine,Fever,8
+29-Nov-26,Ayodhya,Mawai,PHC Saidpur,General Medicine,Fever,10
 29-Nov-26,Ayodhya,Mawai,PHC Saidpur,General Medicine,Generalized Body Ache,10
 29-Nov-26,Ayodhya,Mawai,PHC Saidpur,General Medicine,Generalized Weakness,1
 29-Nov-26,Ayodhya,Mawai,PHC Saidpur,General Medicine,Headache,2
 29-Nov-26,Ayodhya,Mawai,PHC Saidpur,General Medicine,Jaundice,1
 29-Nov-26,Ayodhya,Mawai,PHC Saidpur,NCD / Medicine,Diabetes Mellitus,1
+29-Nov-26,Ayodhya,Mawai,PHC Saidpur,NCD / Medicine,Hypertension,1
 29-Nov-26,Ayodhya,Mawai,PHC Saidpur,Obstetrics & Gynaecology,Antenatal Check-up,3
+29-Nov-26,Ayodhya,Mawai,PHC Saidpur,Ophthalmology,Conjunctival Redness,1
 29-Nov-26,Ayodhya,Mawai,PHC Saidpur,Respiratory / Chest,Asthma-related Symptoms,5
-29-Nov-26,Ayodhya,Mawai,PHC Saidpur,Respiratory / Chest,Cough,1
+29-Nov-26,Ayodhya,Mawai,PHC Saidpur,Respiratory / Chest,Cough,2
 29-Nov-26,Ayodhya,Mawai,PHC Saidpur,Urology,Lower Urinary Tract Symptoms,2
 29-Nov-26,Ayodhya,Mawai,PHC Umapur,Dentistry,Dental Pain/Odontalgia,1
 29-Nov-26,Ayodhya,Mawai,PHC Umapur,Dermatology,Acne Vulgaris,2
@@ -11145,12 +11188,14 @@ Meal Date,District,Unit,Facility Name,Department,Chief Complaint,No of Patients
 29-Nov-26,Ayodhya,Mawai,PHC Umapur,Gastroenterology,Constipation,1
 29-Nov-26,Ayodhya,Mawai,PHC Umapur,Gastroenterology,Diarrhea,2
 29-Nov-26,Ayodhya,Mawai,PHC Umapur,Gastroenterology,Dyspepsia/Acid Reflux Symptoms,2
-29-Nov-26,Ayodhya,Mawai,PHC Umapur,General Medicine,Fever,5
+29-Nov-26,Ayodhya,Mawai,PHC Umapur,General Medicine,Abdominal Pain,1
+29-Nov-26,Ayodhya,Mawai,PHC Umapur,General Medicine,Fever,8
 29-Nov-26,Ayodhya,Mawai,PHC Umapur,General Medicine,Generalized Weakness,1
 29-Nov-26,Ayodhya,Mawai,PHC Umapur,General Medicine,Headache,1
 29-Nov-26,Ayodhya,Mawai,PHC Umapur,General Medicine,Jaundice,1
-29-Nov-26,Ayodhya,Mawai,PHC Umapur,General Medicine,Upper Respiratory Symptoms,5
+29-Nov-26,Ayodhya,Mawai,PHC Umapur,General Medicine,Upper Respiratory Symptoms,6
 29-Nov-26,Ayodhya,Mawai,PHC Umapur,General Surgery,Abscess,1
+29-Nov-26,Ayodhya,Mawai,PHC Umapur,General Surgery,Non-healing Wound,1
 29-Nov-26,Ayodhya,Mawai,PHC Umapur,NCD / Medicine,Diabetes Mellitus,1
 29-Nov-26,Ayodhya,Mawai,PHC Umapur,Neurology,Vertigo,1
 29-Nov-26,Ayodhya,Mawai,PHC Umapur,Obstetrics & Gynaecology,Antenatal Check-up,3
@@ -11162,45 +11207,53 @@ Meal Date,District,Unit,Facility Name,Department,Chief Complaint,No of Patients
 29-Nov-26,Ayodhya,Mawai,PHC Umapur,Orthopaedics,Limb Pain,1
 29-Nov-26,Ayodhya,Mawai,PHC Umapur,Orthopaedics,Neck Pain,1
 29-Nov-26,Ayodhya,Mawai,PHC Umapur,Respiratory / Chest,Asthma-related Symptoms,2
-29-Nov-26,Ayodhya,Mawai,PHC Umapur,Respiratory / Chest,Cough,2
-29-Nov-26,Ayodhya,Mawai,PHC Umapur,Urology,Lower Urinary Tract Symptoms,2
-29-Nov-26,Ayodhya,Maya Bazar,PHC Arwat,Dermatology,Allergic Dermatitis,6
+29-Nov-26,Ayodhya,Mawai,PHC Umapur,Respiratory / Chest,Cough,4
+29-Nov-26,Ayodhya,Mawai,PHC Umapur,Urology,Lower Urinary Tract Symptoms,3
+29-Nov-26,Ayodhya,Maya Bazar,PHC Arwat,Dermatology,Allergic Dermatitis,10
 29-Nov-26,Ayodhya,Maya Bazar,PHC Arwat,Emergency / Trauma,Injury Following Fall,1
-29-Nov-26,Ayodhya,Maya Bazar,PHC Arwat,Gastroenterology,Diarrhea,3
-29-Nov-26,Ayodhya,Maya Bazar,PHC Arwat,General Medicine,Back Pain,1
+29-Nov-26,Ayodhya,Maya Bazar,PHC Arwat,Gastroenterology,Diarrhea,5
+29-Nov-26,Ayodhya,Maya Bazar,PHC Arwat,General Medicine,Back Pain,2
 29-Nov-26,Ayodhya,Maya Bazar,PHC Arwat,General Medicine,Fever,1
-29-Nov-26,Ayodhya,Maya Bazar,PHC Arwat,General Medicine,Generalized Body Ache,5
-29-Nov-26,Ayodhya,Maya Bazar,PHC Arwat,General Medicine,Generalized Weakness,4
-29-Nov-26,Ayodhya,Maya Bazar,PHC Arwat,General Medicine,Headache,2
+29-Nov-26,Ayodhya,Maya Bazar,PHC Arwat,General Medicine,Generalized Body Ache,7
+29-Nov-26,Ayodhya,Maya Bazar,PHC Arwat,General Medicine,Generalized Weakness,9
+29-Nov-26,Ayodhya,Maya Bazar,PHC Arwat,General Medicine,Headache,3
 29-Nov-26,Ayodhya,Maya Bazar,PHC Arwat,Obstetrics & Gynaecology,Antenatal Check-up,1
-29-Nov-26,Ayodhya,Maya Bazar,PHC Arwat,Ophthalmology,Conjunctival Redness,1
-29-Nov-26,Ayodhya,Maya Bazar,PHC Arwat,Orthopaedics,Arthralgia,3
+29-Nov-26,Ayodhya,Maya Bazar,PHC Arwat,Ophthalmology,Conjunctival Redness,2
+29-Nov-26,Ayodhya,Maya Bazar,PHC Arwat,Orthopaedics,Arthralgia,5
+29-Nov-26,Ayodhya,Maya Bazar,PHC Arwat,Orthopaedics,Limb Pain,1
 29-Nov-26,Ayodhya,Maya Bazar,PHC Arwat,Orthopaedics,Shoulder Pain,1
-29-Nov-26,Ayodhya,Maya Bazar,PHC Arwat,Respiratory / Chest,Cough,6
-29-Nov-26,Ayodhya,Maya Bazar,PHC Mahboobganj,Dermatology,Superficial Fungal Infection,3
-29-Nov-26,Ayodhya,Maya Bazar,PHC Mahboobganj,Gastroenterology,Diarrhea,1
-29-Nov-26,Ayodhya,Maya Bazar,PHC Mahboobganj,Gastroenterology,Dyspepsia/Acid Reflux Symptoms,1
-29-Nov-26,Ayodhya,Maya Bazar,PHC Mahboobganj,General Medicine,Fever,5
+29-Nov-26,Ayodhya,Maya Bazar,PHC Arwat,Respiratory / Chest,Cough,10
+29-Nov-26,Ayodhya,Maya Bazar,PHC Arwat,Urology,Lower Urinary Tract Symptoms,1
+29-Nov-26,Ayodhya,Maya Bazar,PHC Mahboobganj,Dermatology,Scabies,1
+29-Nov-26,Ayodhya,Maya Bazar,PHC Mahboobganj,Dermatology,Superficial Fungal Infection,6
+29-Nov-26,Ayodhya,Maya Bazar,PHC Mahboobganj,Emergency / Trauma,Laceration,1
+29-Nov-26,Ayodhya,Maya Bazar,PHC Mahboobganj,Gastroenterology,Diarrhea,2
+29-Nov-26,Ayodhya,Maya Bazar,PHC Mahboobganj,Gastroenterology,Dyspepsia/Acid Reflux Symptoms,2
+29-Nov-26,Ayodhya,Maya Bazar,PHC Mahboobganj,General Medicine,Abdominal Pain,1
+29-Nov-26,Ayodhya,Maya Bazar,PHC Mahboobganj,General Medicine,Fever,6
 29-Nov-26,Ayodhya,Maya Bazar,PHC Mahboobganj,General Medicine,Generalized Body Ache,1
 29-Nov-26,Ayodhya,Maya Bazar,PHC Mahboobganj,General Medicine,Generalized Weakness,1
-29-Nov-26,Ayodhya,Maya Bazar,PHC Mahboobganj,NCD / Medicine,Hypertension,1
+29-Nov-26,Ayodhya,Maya Bazar,PHC Mahboobganj,General Medicine,Jaundice,1
+29-Nov-26,Ayodhya,Maya Bazar,PHC Mahboobganj,NCD / Medicine,Hypertension,2
 29-Nov-26,Ayodhya,Maya Bazar,PHC Mahboobganj,Obstetrics & Gynaecology,Abnormal Vaginal Bleeding,1
 29-Nov-26,Ayodhya,Maya Bazar,PHC Mahboobganj,Obstetrics & Gynaecology,Antenatal Check-up,3
 29-Nov-26,Ayodhya,Maya Bazar,PHC Mahboobganj,Ophthalmology,Conjunctival Redness,1
 29-Nov-26,Ayodhya,Maya Bazar,PHC Mahboobganj,Orthopaedics,Ankle Pain,1
-29-Nov-26,Ayodhya,Maya Bazar,PHC Mahboobganj,Orthopaedics,Arthralgia,2
-29-Nov-26,Ayodhya,Maya Bazar,PHC Mahboobganj,Orthopaedics,Knee Pain,1
+29-Nov-26,Ayodhya,Maya Bazar,PHC Mahboobganj,Orthopaedics,Arthralgia,3
+29-Nov-26,Ayodhya,Maya Bazar,PHC Mahboobganj,Orthopaedics,Knee Pain,4
+29-Nov-26,Ayodhya,Maya Bazar,PHC Mahboobganj,Respiratory / Chest,Asthma-related Symptoms,1
 29-Nov-26,Ayodhya,Maya Bazar,PHC Mahboobganj,Respiratory / Chest,Chest Pain,1
-29-Nov-26,Ayodhya,Maya Bazar,PHC Mahboobganj,Respiratory / Chest,Cough,8
+29-Nov-26,Ayodhya,Maya Bazar,PHC Mahboobganj,Respiratory / Chest,Cough,15
 29-Nov-26,Ayodhya,Maya Bazar,PHC Mahboobganj,Respiratory / Chest,Dyspnea,1
 29-Nov-26,Ayodhya,Milkipur,PHC Sarai Dhanethi,Dermatology,Allergic Dermatitis,1
 29-Nov-26,Ayodhya,Milkipur,PHC Sarai Dhanethi,Gastroenterology,Diarrhea,2
 29-Nov-26,Ayodhya,Milkipur,PHC Sarai Dhanethi,Gastroenterology,Dyspepsia/Acid Reflux Symptoms,1
-29-Nov-26,Ayodhya,Milkipur,PHC Sarai Dhanethi,General Medicine,Abdominal Pain,1
+29-Nov-26,Ayodhya,Milkipur,PHC Sarai Dhanethi,General Medicine,Abdominal Pain,2
 29-Nov-26,Ayodhya,Milkipur,PHC Sarai Dhanethi,General Medicine,Back Pain,3
-29-Nov-26,Ayodhya,Milkipur,PHC Sarai Dhanethi,General Medicine,Fever,6
-29-Nov-26,Ayodhya,Milkipur,PHC Sarai Dhanethi,General Medicine,Generalized Body Ache,1
-29-Nov-26,Ayodhya,Milkipur,PHC Sarai Dhanethi,General Medicine,Generalized Weakness,2
+29-Nov-26,Ayodhya,Milkipur,PHC Sarai Dhanethi,General Medicine,Fever,7
+29-Nov-26,Ayodhya,Milkipur,PHC Sarai Dhanethi,General Medicine,Generalized Body Ache,2
+29-Nov-26,Ayodhya,Milkipur,PHC Sarai Dhanethi,General Medicine,Generalized Weakness,3
+29-Nov-26,Ayodhya,Milkipur,PHC Sarai Dhanethi,General Medicine,Vomiting,1
 29-Nov-26,Ayodhya,Milkipur,PHC Sarai Dhanethi,Orthopaedics,Arthralgia,1
 29-Nov-26,Ayodhya,Milkipur,PHC Sarai Dhanethi,Respiratory / Chest,Cough,2
 29-Nov-26,Ayodhya,Poora Bazar,PHC Darshan Nagar,Dermatology,Superficial Fungal Infection,1
@@ -11229,25 +11282,27 @@ Meal Date,District,Unit,Facility Name,Department,Chief Complaint,No of Patients
 29-Nov-26,Ayodhya,Poora Bazar,PHC Shantipur,NCD / Medicine,Hypertension,2
 29-Nov-26,Ayodhya,Poora Bazar,PHC Shantipur,Ophthalmology,Ocular Pain,2
 29-Nov-26,Ayodhya,Poora Bazar,PHC Shantipur,Orthopaedics,Arthralgia,3
-29-Nov-26,Ayodhya,Rudauli,PHC Ahiyar,Gastroenterology,Diarrhea,1
-29-Nov-26,Ayodhya,Rudauli,PHC Ahiyar,General Medicine,Abdominal Pain,2
+29-Nov-26,Ayodhya,Rudauli,PHC Ahiyar,Gastroenterology,Diarrhea,4
+29-Nov-26,Ayodhya,Rudauli,PHC Ahiyar,General Medicine,Abdominal Pain,3
 29-Nov-26,Ayodhya,Rudauli,PHC Ahiyar,General Medicine,Back Pain,1
-29-Nov-26,Ayodhya,Rudauli,PHC Ahiyar,General Medicine,Fever,2
+29-Nov-26,Ayodhya,Rudauli,PHC Ahiyar,General Medicine,Fever,4
+29-Nov-26,Ayodhya,Rudauli,PHC Ahiyar,General Medicine,Generalized Body Ache,2
+29-Nov-26,Ayodhya,Rudauli,PHC Ahiyar,General Medicine,Headache,2
 29-Nov-26,Ayodhya,Rudauli,PHC Ahiyar,Orthopaedics,Limb Pain,1
-29-Nov-26,Ayodhya,Rudauli,PHC Ahiyar,Respiratory / Chest,Cough,2
-29-Nov-26,Ayodhya,Rudauli,PHC Ahiyar,Respiratory / Chest,Dyspnea,2
-29-Nov-26,Ayodhya,Rudauli,PHC Ahiyar,Urology,Lower Urinary Tract Symptoms,1
+29-Nov-26,Ayodhya,Rudauli,PHC Ahiyar,Respiratory / Chest,Cough,7
+29-Nov-26,Ayodhya,Rudauli,PHC Ahiyar,Respiratory / Chest,Dyspnea,3
+29-Nov-26,Ayodhya,Rudauli,PHC Ahiyar,Urology,Lower Urinary Tract Symptoms,3
 29-Nov-26,Ayodhya,Rudauli,PHC Narauli,Dermatology,Allergic Dermatitis,1
 29-Nov-26,Ayodhya,Rudauli,PHC Narauli,Dermatology,Scabies,2
 29-Nov-26,Ayodhya,Rudauli,PHC Narauli,Dermatology,Superficial Fungal Infection,1
 29-Nov-26,Ayodhya,Rudauli,PHC Narauli,Gastroenterology,Diarrhea,1
 29-Nov-26,Ayodhya,Rudauli,PHC Narauli,Gastroenterology,Dyspepsia/Acid Reflux Symptoms,1
 29-Nov-26,Ayodhya,Rudauli,PHC Narauli,General Medicine,Abdominal Pain,1
-29-Nov-26,Ayodhya,Rudauli,PHC Narauli,General Medicine,Fever,6
+29-Nov-26,Ayodhya,Rudauli,PHC Narauli,General Medicine,Fever,7
 29-Nov-26,Ayodhya,Rudauli,PHC Narauli,General Medicine,Headache,2
 29-Nov-26,Ayodhya,Rudauli,PHC Narauli,NCD / Medicine,Hypertension,1
 29-Nov-26,Ayodhya,Rudauli,PHC Narauli,Orthopaedics,Knee Pain,2
-29-Nov-26,Ayodhya,Rudauli,PHC Narauli,Respiratory / Chest,Cough,9
+29-Nov-26,Ayodhya,Rudauli,PHC Narauli,Respiratory / Chest,Cough,10
 29-Nov-26,Ayodhya,Rudauli,PHC Shujaganj,Dermatology,Allergic Dermatitis,8
 29-Nov-26,Ayodhya,Rudauli,PHC Shujaganj,Gastroenterology,Diarrhea,2
 29-Nov-26,Ayodhya,Rudauli,PHC Shujaganj,General Medicine,Fever,5
@@ -11257,20 +11312,20 @@ Meal Date,District,Unit,Facility Name,Department,Chief Complaint,No of Patients
 29-Nov-26,Ayodhya,Rudauli,PHC Shujaganj,Obstetrics & Gynaecology,Antenatal Check-up,1
 29-Nov-26,Ayodhya,Sohawal,PHC Badagawan,Dermatology,Allergic Dermatitis,4
 29-Nov-26,Ayodhya,Sohawal,PHC Badagawan,Gastroenterology,Dyspepsia/Acid Reflux Symptoms,1
-29-Nov-26,Ayodhya,Sohawal,PHC Badagawan,General Medicine,Fever,10
-29-Nov-26,Ayodhya,Sohawal,PHC Badagawan,General Medicine,Generalized Body Ache,7
-29-Nov-26,Ayodhya,Sohawal,PHC Badagawan,General Medicine,Generalized Weakness,1
+29-Nov-26,Ayodhya,Sohawal,PHC Badagawan,General Medicine,Fever,11
+29-Nov-26,Ayodhya,Sohawal,PHC Badagawan,General Medicine,Generalized Body Ache,9
+29-Nov-26,Ayodhya,Sohawal,PHC Badagawan,General Medicine,Generalized Weakness,2
 29-Nov-26,Ayodhya,Sohawal,PHC Badagawan,NCD / Medicine,Diabetes Mellitus,5
-29-Nov-26,Ayodhya,Sohawal,PHC Badagawan,Obstetrics & Gynaecology,Antenatal Check-up,1
-29-Nov-26,Ayodhya,Sohawal,PHC Badagawan,Respiratory / Chest,Cough,7
+29-Nov-26,Ayodhya,Sohawal,PHC Badagawan,Obstetrics & Gynaecology,Antenatal Check-up,2
+29-Nov-26,Ayodhya,Sohawal,PHC Badagawan,Respiratory / Chest,Cough,13
 29-Nov-26,Ayodhya,Sohawal,PHC Mubarakganj,Gastroenterology,Dyspepsia/Acid Reflux Symptoms,1
 29-Nov-26,Ayodhya,Sohawal,PHC Mubarakganj,General Medicine,Abdominal Pain,1
 29-Nov-26,Ayodhya,Sohawal,PHC Mubarakganj,General Medicine,Back Pain,2
-29-Nov-26,Ayodhya,Sohawal,PHC Mubarakganj,General Medicine,Fever,2
+29-Nov-26,Ayodhya,Sohawal,PHC Mubarakganj,General Medicine,Fever,3
 29-Nov-26,Ayodhya,Sohawal,PHC Mubarakganj,General Medicine,Generalized Body Ache,2
 29-Nov-26,Ayodhya,Sohawal,PHC Mubarakganj,NCD / Medicine,Diabetes Mellitus,4
 29-Nov-26,Ayodhya,Sohawal,PHC Mubarakganj,Orthopaedics,Limb Pain,5
-29-Nov-26,Ayodhya,Sohawal,PHC Mubarakganj,Respiratory / Chest,Cough,16
+29-Nov-26,Ayodhya,Sohawal,PHC Mubarakganj,Respiratory / Chest,Cough,22
 29-Nov-26,Ayodhya,Tarun,PHC Haidarganj,Dermatology,Allergic Dermatitis,1
 29-Nov-26,Ayodhya,Tarun,PHC Haidarganj,Dermatology,Superficial Fungal Infection,2
 29-Nov-26,Ayodhya,Tarun,PHC Haidarganj,Emergency / Trauma,Burn Injury,2
@@ -11294,56 +11349,131 @@ Meal Date,District,Unit,Facility Name,Department,Chief Complaint,No of Patients
 29-Nov-26,Ayodhya,Tarun,PHC Haidarganj,Orthopaedics,Shoulder Pain,1
 29-Nov-26,Ayodhya,Tarun,PHC Haidarganj,Respiratory / Chest,Cough,3
 29-Nov-26,Ayodhya,Tarun,PHC Haidarganj,Respiratory / Chest,Dry Cough,1
-29-Nov-26,Ayodhya,Tarun,PHC Haidarganj,Urology,Lower Urinary Tract Symptoms,1
-29-Nov-26,Ayodhya,Tarun,PHC Pachiyana,Gastroenterology,Diarrhea,1
+29-Nov-26,Ayodhya,Tarun,PHC Haidarganj,Urology,Lower Urinary Tract Symptoms,2
+29-Nov-26,Ayodhya,Tarun,PHC Pachiyana,Dermatology,Allergic Dermatitis,1
+29-Nov-26,Ayodhya,Tarun,PHC Pachiyana,Gastroenterology,Diarrhea,2
 29-Nov-26,Ayodhya,Tarun,PHC Pachiyana,Gastroenterology,Dyspepsia/Acid Reflux Symptoms,1
-29-Nov-26,Ayodhya,Tarun,PHC Pachiyana,General Medicine,Fever,9
+29-Nov-26,Ayodhya,Tarun,PHC Pachiyana,General Medicine,Fever,13
 29-Nov-26,Ayodhya,Tarun,PHC Pachiyana,General Medicine,Generalized Weakness,1
-29-Nov-26,Ayodhya,Tarun,PHC Pachiyana,General Medicine,Upper Respiratory Symptoms,13
-29-Nov-26,Ayodhya,Tarun,PHC Pachiyana,Orthopaedics,Arthralgia,4
+29-Nov-26,Ayodhya,Tarun,PHC Pachiyana,General Medicine,Upper Respiratory Symptoms,22
+29-Nov-26,Ayodhya,Tarun,PHC Pachiyana,NCD / Medicine,Diabetes Mellitus,1
+29-Nov-26,Ayodhya,Tarun,PHC Pachiyana,Orthopaedics,Arthralgia,9
 29-Nov-26,Ayodhya,Tarun,PHC Pachiyana,Respiratory / Chest,Productive Cough,2
+29-Nov-26,Ayodhya,Tarun,PHC Panbharia,Dermatology,Allergic Dermatitis,5
 29-Nov-26,Ayodhya,Tarun,PHC Panbharia,Dermatology,Superficial Fungal Infection,2
 29-Nov-26,Ayodhya,Tarun,PHC Panbharia,ENT,Otalgia,1
 29-Nov-26,Ayodhya,Tarun,PHC Panbharia,Gastroenterology,Diarrhea,2
 29-Nov-26,Ayodhya,Tarun,PHC Panbharia,Gastroenterology,Dyspepsia/Acid Reflux Symptoms,1
 29-Nov-26,Ayodhya,Tarun,PHC Panbharia,General Medicine,Abdominal Pain,1
-29-Nov-26,Ayodhya,Tarun,PHC Panbharia,General Medicine,Fever,12
+29-Nov-26,Ayodhya,Tarun,PHC Panbharia,General Medicine,Fever,34
 29-Nov-26,Ayodhya,Tarun,PHC Panbharia,General Medicine,Generalized Body Ache,1
 29-Nov-26,Ayodhya,Tarun,PHC Panbharia,General Medicine,Headache,3
 29-Nov-26,Ayodhya,Tarun,PHC Panbharia,Orthopaedics,Arthralgia,3
-29-Nov-26,Ayodhya,Tarun,PHC Panbharia,Respiratory / Chest,Cough,7
+29-Nov-26,Ayodhya,Tarun,PHC Panbharia,Respiratory / Chest,Cough,11
+29-Nov-26,Ayodhya,Tarun,PHC Vijanpur Shajahara,Gastroenterology,Diarrhea,2
+29-Nov-26,Ayodhya,Tarun,PHC Vijanpur Shajahara,Gastroenterology,Dyspepsia/Acid Reflux Symptoms,4
+29-Nov-26,Ayodhya,Tarun,PHC Vijanpur Shajahara,General Medicine,Abdominal Pain,1
+29-Nov-26,Ayodhya,Tarun,PHC Vijanpur Shajahara,General Medicine,Fever,1
+29-Nov-26,Ayodhya,Tarun,PHC Vijanpur Shajahara,General Medicine,Generalized Body Ache,8
+29-Nov-26,Ayodhya,Tarun,PHC Vijanpur Shajahara,General Medicine,Generalized Weakness,1
+29-Nov-26,Ayodhya,Tarun,PHC Vijanpur Shajahara,Obstetrics & Gynaecology,Antenatal Check-up,2
+29-Nov-26,Ayodhya,Tarun,PHC Vijanpur Shajahara,Ophthalmology,Ocular Itching,1
+29-Nov-26,Ayodhya,Tarun,PHC Vijanpur Shajahara,Orthopaedics,Knee Pain,1
+29-Nov-26,Ayodhya,Tarun,PHC Vijanpur Shajahara,Respiratory / Chest,Cough,16
+29-Nov-26,Ayodhya,Urban,UPHC Abbu Sarai,Dentistry,Dental Pain/Odontalgia,2
+29-Nov-26,Ayodhya,Urban,UPHC Abbu Sarai,Dermatology,Allergic Dermatitis,3
+29-Nov-26,Ayodhya,Urban,UPHC Abbu Sarai,Dermatology,Scabies,1
+29-Nov-26,Ayodhya,Urban,UPHC Abbu Sarai,Dermatology,Skin Ulcer,1
+29-Nov-26,Ayodhya,Urban,UPHC Abbu Sarai,Dermatology,Superficial Fungal Infection,3
+29-Nov-26,Ayodhya,Urban,UPHC Abbu Sarai,ENT,Otalgia,1
+29-Nov-26,Ayodhya,Urban,UPHC Abbu Sarai,ENT,Sore Throat,1
+29-Nov-26,Ayodhya,Urban,UPHC Abbu Sarai,Gastroenterology,Constipation,1
+29-Nov-26,Ayodhya,Urban,UPHC Abbu Sarai,Gastroenterology,Dyspepsia/Acid Reflux Symptoms,3
+29-Nov-26,Ayodhya,Urban,UPHC Abbu Sarai,General Medicine,Fever,12
+29-Nov-26,Ayodhya,Urban,UPHC Abbu Sarai,General Medicine,Headache,1
+29-Nov-26,Ayodhya,Urban,UPHC Abbu Sarai,NCD / Medicine,Blood Glucose Monitoring,3
+29-Nov-26,Ayodhya,Urban,UPHC Abbu Sarai,NCD / Medicine,Diabetes Mellitus,2
+29-Nov-26,Ayodhya,Urban,UPHC Abbu Sarai,Obstetrics & Gynaecology,Dysmenorrhea,1
+29-Nov-26,Ayodhya,Urban,UPHC Abbu Sarai,Obstetrics & Gynaecology,Pregnancy-related Complaint,1
+29-Nov-26,Ayodhya,Urban,UPHC Abbu Sarai,Ophthalmology,Conjunctival Redness,1
+29-Nov-26,Ayodhya,Urban,UPHC Abbu Sarai,Ophthalmology,Ocular Pain,1
+29-Nov-26,Ayodhya,Urban,UPHC Abbu Sarai,Orthopaedics,Arthralgia,5
+29-Nov-26,Ayodhya,Urban,UPHC Abbu Sarai,Orthopaedics,Knee Pain,1
+29-Nov-26,Ayodhya,Urban,UPHC Abbu Sarai,Orthopaedics,Neck Pain,1
+29-Nov-26,Ayodhya,Urban,UPHC Abbu Sarai,Respiratory / Chest,Asthma-related Symptoms,1
+29-Nov-26,Ayodhya,Urban,UPHC Abbu Sarai,Respiratory / Chest,Cough,7
+29-Nov-26,Ayodhya,Urban,UPHC Chakrateerath,Dentistry,Dental Pain/Odontalgia,1
+29-Nov-26,Ayodhya,Urban,UPHC Chakrateerath,Dermatology,Scabies,1
+29-Nov-26,Ayodhya,Urban,UPHC Chakrateerath,Dermatology,Superficial Fungal Infection,3
+29-Nov-26,Ayodhya,Urban,UPHC Chakrateerath,Gastroenterology,Diarrhea,3
+29-Nov-26,Ayodhya,Urban,UPHC Chakrateerath,Gastroenterology,Dyspepsia/Acid Reflux Symptoms,4
+29-Nov-26,Ayodhya,Urban,UPHC Chakrateerath,General Medicine,Abdominal Pain,1
+29-Nov-26,Ayodhya,Urban,UPHC Chakrateerath,General Medicine,Back Pain,1
+29-Nov-26,Ayodhya,Urban,UPHC Chakrateerath,General Medicine,Fever,4
+29-Nov-26,Ayodhya,Urban,UPHC Chakrateerath,General Medicine,Generalized Body Ache,8
+29-Nov-26,Ayodhya,Urban,UPHC Chakrateerath,General Medicine,Generalized Weakness,2
+29-Nov-26,Ayodhya,Urban,UPHC Chakrateerath,General Medicine,Headache,2
+29-Nov-26,Ayodhya,Urban,UPHC Chakrateerath,General Medicine,Vomiting,3
+29-Nov-26,Ayodhya,Urban,UPHC Chakrateerath,General Surgery,Non-healing Wound,1
+29-Nov-26,Ayodhya,Urban,UPHC Chakrateerath,NCD / Medicine,Blood Pressure Monitoring,2
+29-Nov-26,Ayodhya,Urban,UPHC Chakrateerath,NCD / Medicine,Diabetes Mellitus,2
+29-Nov-26,Ayodhya,Urban,UPHC Chakrateerath,Obstetrics & Gynaecology,Antenatal Check-up,6
+29-Nov-26,Ayodhya,Urban,UPHC Chakrateerath,Obstetrics & Gynaecology,Postnatal Check-up,1
+29-Nov-26,Ayodhya,Urban,UPHC Chakrateerath,Ophthalmology,Conjunctival Redness,2
+29-Nov-26,Ayodhya,Urban,UPHC Chakrateerath,Ophthalmology,Ocular Pain,3
+29-Nov-26,Ayodhya,Urban,UPHC Chakrateerath,Orthopaedics,Limb Pain,1
+29-Nov-26,Ayodhya,Urban,UPHC Chakrateerath,Respiratory / Chest,Asthma-related Symptoms,3
+29-Nov-26,Ayodhya,Urban,UPHC Chakrateerath,Respiratory / Chest,Cough,5
+29-Nov-26,Ayodhya,Urban,UPHC Chakrateerath,Urology,Lower Urinary Tract Symptoms,5
 29-Nov-26,Ayodhya,Urban,UPHC Devkali,Dermatology,Skin Rash,1
+29-Nov-26,Ayodhya,Urban,UPHC Devkali,Gastroenterology,Diarrhea,5
 29-Nov-26,Ayodhya,Urban,UPHC Devkali,Gastroenterology,Dyspepsia/Acid Reflux Symptoms,4
 29-Nov-26,Ayodhya,Urban,UPHC Devkali,General Medicine,Back Pain,2
-29-Nov-26,Ayodhya,Urban,UPHC Devkali,General Medicine,Fever,10
+29-Nov-26,Ayodhya,Urban,UPHC Devkali,General Medicine,Fever,15
 29-Nov-26,Ayodhya,Urban,UPHC Devkali,General Medicine,Generalized Body Ache,2
-29-Nov-26,Ayodhya,Urban,UPHC Devkali,General Medicine,Generalized Weakness,3
+29-Nov-26,Ayodhya,Urban,UPHC Devkali,General Medicine,Generalized Weakness,4
 29-Nov-26,Ayodhya,Urban,UPHC Devkali,General Medicine,Jaundice,1
 29-Nov-26,Ayodhya,Urban,UPHC Devkali,General Surgery,Non-healing Wound,1
 29-Nov-26,Ayodhya,Urban,UPHC Devkali,General Surgery,Wound,1
+29-Nov-26,Ayodhya,Urban,UPHC Devkali,NCD / Medicine,Diabetes Mellitus,2
+29-Nov-26,Ayodhya,Urban,UPHC Devkali,NCD / Medicine,Hypertension,2
 29-Nov-26,Ayodhya,Urban,UPHC Devkali,Obstetrics & Gynaecology,Pregnancy-related Complaint,1
-29-Nov-26,Ayodhya,Urban,UPHC Devkali,Respiratory / Chest,Cough,7
+29-Nov-26,Ayodhya,Urban,UPHC Devkali,Orthopaedics,Knee Pain,2
+29-Nov-26,Ayodhya,Urban,UPHC Devkali,Respiratory / Chest,Cough,8
+29-Nov-26,Ayodhya,Urban,UPHC Devkali,Respiratory / Chest,Dyspnea,1
 29-Nov-26,Ayodhya,Urban,UPHC Devkali,Urology,Lower Urinary Tract Symptoms,1
-29-Nov-26,Ayodhya,Urban,UPHC Janaura,Dermatology,Superficial Fungal Infection,1
+29-Nov-26,Ayodhya,Urban,UPHC Janaura,Dentistry,Dental Pain/Odontalgia,1
+29-Nov-26,Ayodhya,Urban,UPHC Janaura,Dermatology,Superficial Fungal Infection,3
+29-Nov-26,Ayodhya,Urban,UPHC Janaura,Emergency / Trauma,Laceration,1
+29-Nov-26,Ayodhya,Urban,UPHC Janaura,ENT,Otalgia,1
 29-Nov-26,Ayodhya,Urban,UPHC Janaura,Gastroenterology,Constipation,1
-29-Nov-26,Ayodhya,Urban,UPHC Janaura,Gastroenterology,Diarrhea,1
-29-Nov-26,Ayodhya,Urban,UPHC Janaura,Gastroenterology,Dyspepsia/Acid Reflux Symptoms,1
+29-Nov-26,Ayodhya,Urban,UPHC Janaura,Gastroenterology,Diarrhea,5
+29-Nov-26,Ayodhya,Urban,UPHC Janaura,Gastroenterology,Dyspepsia/Acid Reflux Symptoms,4
 29-Nov-26,Ayodhya,Urban,UPHC Janaura,General Medicine,Abdominal Pain,2
-29-Nov-26,Ayodhya,Urban,UPHC Janaura,General Medicine,Fever,8
+29-Nov-26,Ayodhya,Urban,UPHC Janaura,General Medicine,Fever,16
 29-Nov-26,Ayodhya,Urban,UPHC Janaura,General Medicine,Generalized Body Ache,1
 29-Nov-26,Ayodhya,Urban,UPHC Janaura,General Medicine,Headache,1
-29-Nov-26,Ayodhya,Urban,UPHC Janaura,NCD / Medicine,Diabetes Mellitus,1
-29-Nov-26,Ayodhya,Urban,UPHC Janaura,NCD / Medicine,Hypertension,1
+29-Nov-26,Ayodhya,Urban,UPHC Janaura,General Surgery,Hemorrhoids,1
+29-Nov-26,Ayodhya,Urban,UPHC Janaura,NCD / Medicine,Diabetes Mellitus,2
+29-Nov-26,Ayodhya,Urban,UPHC Janaura,NCD / Medicine,Hypertension,2
 29-Nov-26,Ayodhya,Urban,UPHC Janaura,Neurology,Neuropathic Pain,1
+29-Nov-26,Ayodhya,Urban,UPHC Janaura,Obstetrics & Gynaecology,Dysmenorrhea,3
 29-Nov-26,Ayodhya,Urban,UPHC Janaura,Obstetrics & Gynaecology,Pelvic/Lower Abdominal Pain,1
 29-Nov-26,Ayodhya,Urban,UPHC Janaura,Obstetrics & Gynaecology,Pregnancy-related Complaint,2
-29-Nov-26,Ayodhya,Urban,UPHC Janaura,Ophthalmology,Conjunctival Redness,1
+29-Nov-26,Ayodhya,Urban,UPHC Janaura,Ophthalmology,Conjunctival Redness,2
 29-Nov-26,Ayodhya,Urban,UPHC Janaura,Orthopaedics,Ankle Pain,1
-29-Nov-26,Ayodhya,Urban,UPHC Janaura,Orthopaedics,Arthralgia,3
+29-Nov-26,Ayodhya,Urban,UPHC Janaura,Orthopaedics,Arthralgia,4
+29-Nov-26,Ayodhya,Urban,UPHC Janaura,Orthopaedics,Limb Pain,1
 29-Nov-26,Ayodhya,Urban,UPHC Janaura,Orthopaedics,Musculoskeletal Injury,1
+29-Nov-26,Ayodhya,Urban,UPHC Janaura,Orthopaedics,Neck Pain,1
 29-Nov-26,Ayodhya,Urban,UPHC Janaura,Orthopaedics,Shoulder Pain,1
-29-Nov-26,Ayodhya,Urban,UPHC Janaura,Respiratory / Chest,Cough,4
-29-Nov-26,Ayodhya,Urban,UPHC Kashmiri Mohalla,General Medicine,Generalized Body Ache,1
+29-Nov-26,Ayodhya,Urban,UPHC Janaura,Respiratory / Chest,Cough,6
+29-Nov-26,Ayodhya,Urban,UPHC Janaura,Urology,Urinary Incontinence,1
+29-Nov-26,Ayodhya,Urban,UPHC Kashmiri Mohalla,General Medicine,Fever,8
+29-Nov-26,Ayodhya,Urban,UPHC Kashmiri Mohalla,General Medicine,Generalized Body Ache,5
+29-Nov-26,Ayodhya,Urban,UPHC Kashmiri Mohalla,Obstetrics & Gynaecology,Antenatal Check-up,1
+29-Nov-26,Ayodhya,Urban,UPHC Kashmiri Mohalla,Ophthalmology,Ocular Pain,1
+29-Nov-26,Ayodhya,Urban,UPHC Kashmiri Mohalla,Urology,Lower Urinary Tract Symptoms,2
 29-Nov-26,Ayodhya,Urban,UPHC Naka kaushalpuri,Gastroenterology,Diarrhea,3
 29-Nov-26,Ayodhya,Urban,UPHC Naka kaushalpuri,Gastroenterology,Dyspepsia/Acid Reflux Symptoms,10
 29-Nov-26,Ayodhya,Urban,UPHC Naka kaushalpuri,General Medicine,Fever,13
