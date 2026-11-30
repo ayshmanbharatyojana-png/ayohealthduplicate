@@ -1,4 +1,4 @@
-
+import { useState } from "react"
 import { NavLink, useLocation } from "react-router-dom"
 import { LogIn, UserPlus } from "lucide-react"
 import { navItems, type NavChild } from "@/lib/nav"
@@ -204,6 +204,63 @@ export function Sidebar() {
     </aside>
   )
 }
+
+
+// Mobile sidebar drawer.
+export function MobileSidebar() {
+  const [open, setOpen] = useState(false)
+
+  return (
+    <div className="lg:hidden">
+      <button
+        type="button"
+        onClick={() => setOpen(true)}
+        className="inline-flex items-center justify-center rounded-md border p-2 hover:bg-muted"
+        aria-label="Open navigation menu"
+        aria-expanded={open}
+      >
+        <Menu className="size-5" />
+      </button>
+
+      {open && (
+        <div className="fixed inset-0 z-[100] flex">
+
+          {/* Background overlay */}
+          <button
+            type="button"
+            className="absolute inset-0 bg-black/50"
+            onClick={() => setOpen(false)}
+            aria-label="Close navigation menu"
+          />
+
+          {/* Mobile navigation drawer */}
+          <aside
+            className="relative z-10 flex h-full w-72 max-w-[85vw] flex-col border-r bg-sidebar shadow-xl"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Mobile navigation"
+          >
+            <div className="flex items-center justify-end border-b border-sidebar-border p-2">
+              <button
+                type="button"
+                onClick={() => setOpen(false)}
+                className="rounded-md p-2 hover:bg-muted"
+                aria-label="Close navigation menu"
+              >
+                <X className="size-5" />
+              </button>
+            </div>
+
+            <div className="min-h-0 flex-1">
+              <NavContent onNavigate={() => setOpen(false)} />
+            </div>
+          </aside>
+        </div>
+      )}
+    </div>
+  )
+}
+
 
 // Mobile sidebar.
 export function SidebarMobileContent({
