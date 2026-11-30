@@ -9,7 +9,7 @@ import {
   Tooltip,
   Legend,
 } from "recharts"
-import { Printer, Search, RefreshCw, Activity, Building2, MapPin } from "lucide-react"
+import { Printer, Search, RefreshCw, Activity } from "lucide-react"
 
 import { PageHeader } from "@/components/shared/PageHeader"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
@@ -75,11 +75,6 @@ function monthLabel(value: string): string {
   return Number.isNaN(date.getTime())
     ? value
     : date.toLocaleDateString("en-IN", { month: "short", year: "2-digit" })
-}
-
-function parseAmount(value: string | undefined): number {
-  const result = Number((value ?? "").trim().replace(/,/g, ""))
-  return Number.isFinite(result) ? result : 0
 }
 
 function parseDeliveryCsv(text: string): DeliveryRow[] {
@@ -159,7 +154,7 @@ function Kpi({ label, value, icon: Icon, color }: {
   )
 }
 
-export function Customers() {
+export function HmisMantraUwin() {
   const [data, setData] = useState<DeliveryRow[]>([])
   const [loading, setLoading] = useState(true)
   const [loadError, setLoadError] = useState("")
@@ -359,3 +354,6 @@ export function Customers() {
     </div>
   )
 }
+
+// Backward compatibility for the existing Customers route
+export const Customers = HmisMantraUwin
