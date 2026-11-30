@@ -51,7 +51,7 @@ export const navItems: NavItem[] = [
 
   {
     label: "Maternal & Child Health",
-    href: "/MaternalChildHealth",
+    href: "/Sales",
     icon: DeliveryIcon,
     children: [
       { label: "HMIS vs MaNTrA vs UWIN", href: "/MaternalChildHealth/HmisMantraUwin" },
