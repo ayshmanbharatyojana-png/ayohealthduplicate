@@ -209,6 +209,7 @@ export function HmisMantraUwin() {
   const facilities = useMemo(() => [...new Set(data.filter(row => unit === "all" || row.unit === unit).map(row => row.facility))].sort((a, b) => a.localeCompare(b)), [data, unit])
 
   const filtered = useMemo(() => data.filter(row =>
+    (year === "all" || row.month.startsWith(year)) &&
     (month === "all" || row.month === month) &&
     (unit === "all" || row.unit === unit) &&
     (facility === "all" || row.facility === facility) &&
@@ -297,6 +298,26 @@ export function HmisMantraUwin() {
           <Button variant="ghost" size="sm" onClick={() => { setMonth("all"); setUnit("all"); setFacility("all"); setQuery("") }}>Reset filters</Button>
         </div>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
+          
+          {/* YEAR FILTER */}
+         <label className="text-sm">
+    <span className="mb-1 block text-muted-foreground">Year</span>
+    <select
+      value={year}
+      onChange={event => {
+        setYear(event.target.value)
+        setMonth("all")
+      }}
+      className="h-10 w-full rounded-md border bg-background px-3"
+    >
+      <option value="all">All Years</option>
+      {years.map(value => (
+        <option key={value} value={value}>{value}</option>
+      ))}
+    </select>
+  </label>
+          
+          {/* EXISTING MONTH FILTER */}
           <label className="text-sm"><span className="mb-1 block text-muted-foreground">Month</span>
             <select value={month} onChange={event => setMonth(event.target.value)} className="h-10 w-full rounded-md border bg-background px-3"><option value="all">All Months</option>{months.map(value => <option key={value} value={value}>{monthLabel(value)}</option>)}</select>
           </label>
