@@ -1,0 +1,706 @@
+﻿Month,Unit,Health Facility Name,Delivery HMIS,Delivery MaNTrA,Delivery UWIN
+46113,Ayodhya DHQ,DWH Ayodhya,169,170,111
+46113,Ayodhya DHQ,Medical College,165,163,75
+46113,Bikapur,AAM Baitikala,9,9,0
+46113,Bikapur,AAM Bankat,2,2,1
+46113,Bikapur,AAM Chaure Chandauli,18,22,15
+46113,Bikapur,AAM Khajurahat,2,2,0
+46113,Bikapur,AAM Kochha,3,3,0
+46113,Bikapur,AAM Majruddinpur,0,0,0
+46113,Bikapur,AAM Puhpi,26,26,16
+46113,Bikapur,AAM Rampur Bhagan,0,0,0
+46113,Bikapur,CHC Bikapur,59,58,21
+46113,Bikapur,PHC Chaure Chandauli,0,0,0
+46113,Haringtanganj,AAM Parua,2,4,0
+46113,Haringtanganj,CHC Haringtanganj,22,23,17
+46113,Haringtanganj,PHC Khadbhadiya,6,8,0
+46113,Haringtanganj,PHC Shahganj,4,4,0
+46113,Khandasa,100 Bed Kumarganj,3,3,1
+46113,Khandasa,50 Bed Devgaon,1,2,0
+46113,Khandasa,AAM Vinayakpur,1,1,0
+46113,Khandasa,CHC Khandasa,62,62,54
+46113,Khandasa,PHC Gaddopur,0,0,0
+46113,Masaudha,AAM Bibiyapur,12,12,0
+46113,Masaudha,AAM Darabganj,5,6,0
+46113,Masaudha,AAM Madhupur,0,0,0
+46113,Masaudha,AAM Mumtaj Nagar,7,7,0
+46113,Masaudha,CHC Masaudha,22,24,0
+46113,Masaudha,PHC Bharatkund,5,6,0
+46113,Masaudha,PHC Kotsarai,4,4,0
+46113,Masaudha,PHC Maushiwala,5,4,0
+46113,Masaudha,PHC Rani Bazar,3,3,0
+46113,Mawai,AAM Bhawanipur,22,22,13
+46113,Mawai,AAM Dullapur,1,1,0
+46113,Mawai,AAM Kushahari,9,9,4
+46113,Mawai,AAM Mohammadpur Daudpur,0,0,0
+46113,Mawai,CHC Mawai,26,26,19
+46113,Mawai,CHC Sunwa,15,19,4
+46113,Mawai,PHC Purekamgar,18,16,0
+46113,Mawai,PHC Umapur,9,9,0
+46113,Maya Bazar,AAM Bakerganj,11,11,10
+46113,Maya Bazar,AAM Pakraila,7,7,6
+46113,Maya Bazar,CHC Gosaiganj,21,21,14
+46113,Maya Bazar,CHC Maya Bazar,24,23,22
+46113,Maya Bazar,PHC Arwat,8,11,7
+46113,Maya Bazar,PHC Mahboobganj,8,8,0
+46113,Milkipur,AAM Kurawan,0,0,0
+46113,Milkipur,CHC Milkipur,74,74,69
+46113,Poora Bazar,AAM Akwara,0,0,0
+46113,Poora Bazar,AAM Alawalpur,2,2,0
+46113,Poora Bazar,AAM Anjana,2,2,0
+46113,Poora Bazar,AAM Bhadauli,0,0,0
+46113,Poora Bazar,AAM Darshan Nagar,6,6,3
+46113,Poora Bazar,AAM Karmakodri,3,3,3
+46113,Poora Bazar,AAM Madana,4,4,0
+46113,Poora Bazar,AAM Pilkhawa,3,3,0
+46113,Poora Bazar,AAM Rasulabad,0,0,0
+46113,Poora Bazar,AAM Sarethi,4,4,0
+46113,Poora Bazar,CHC Poora Bazar,29,27,20
+46113,Poora Bazar,PHC Darshan Nagar,6,6,0
+46113,Poora Bazar,PHC Madana,2,2,0
+46113,Poora Bazar,PHC Shantipur,3,3,0
+46113,Rudauli,AAM Aither,0,0,0
+46113,Rudauli,AAM Akhtiyarpur,15,15,0
+46113,Rudauli,AAM Amraigaon,2,2,0
+46113,Rudauli,AAM Bhelsar,4,4,0
+46113,Rudauli,AAM Firozpur Makhdumi,0,0,0
+46113,Rudauli,AAM Gauriyamau,11,11,0
+46113,Rudauli,AAM Haleemnagar,0,1,0
+46113,Rudauli,AAM Ichauliya,0,0,0
+46113,Rudauli,AAM Jakhauli,2,2,0
+46113,Rudauli,AAM Jarayalkala,2,1,1
+46113,Rudauli,AAM Junedpur,0,0,0
+46113,Rudauli,AAM Mangi,4,4,0
+46113,Rudauli,AAM Saraitha,7,8,0
+46113,Rudauli,AAM Talgaon,0,0,0
+46113,Rudauli,CHC Rudauli,147,151,56
+46113,Rudauli,PHC Ahiyar,10,10,0
+46113,Rudauli,PHC Sujaganj,16,16,0
+46113,Sohawal,AAM Hazipur Bersendi,4,4,0
+46113,Sohawal,AAM Moiya Kapoorpur,2,2,2
+46113,Sohawal,AAM Panditpur,4,4,0
+46113,Sohawal,AAM Raunahi,18,18,0
+46113,Sohawal,AAM Tahsinpur,16,16,0
+46113,Sohawal,CHC Sohawal,58,51,16
+46113,Sohawal,PHC Badagaon,11,13,6
+46113,Sohawal,PHC Mubarakganj,7,7,0
+46113,Tarun,AAM Nansa,37,37,28
+46113,Tarun,CHC Haidarganj,17,17,13
+46113,Tarun,CHC Tarun,26,26,22
+46113,Tarun,PHC Haidarganj,10,10,0
+46113,Tarun,PHC Vijanpur Shajahara,8,6,0
+46143,Ayodhya DHQ,DWH Ayodhya,244,257,141
+46143,Ayodhya DHQ,Medical College,232,233,21
+46143,Bikapur,AAM Baitikala,4,3,0
+46143,Bikapur,AAM Bankat,4,4,0
+46143,Bikapur,AAM Chaure Chandauli,14,14,5
+46143,Bikapur,AAM Khajurahat,11,11,0
+46143,Bikapur,AAM Kochha,7,6,0
+46143,Bikapur,AAM Majruddinpur,0,0,0
+46143,Bikapur,AAM Puhpi,27,28,13
+46143,Bikapur,AAM Rampur Bhagan,3,0,0
+46143,Bikapur,CHC Bikapur,67,58,35
+46143,Bikapur,PHC Chaure Chandauli,0,0,0
+46143,Haringtanganj,AAM Parua,0,0,0
+46143,Haringtanganj,CHC Haringtanganj,40,40,33
+46143,Haringtanganj,PHC Khadbhadiya,11,11,0
+46143,Haringtanganj,PHC Shahganj,10,13,0
+46143,Khandasa,100 Bed Kumarganj,0,1,1
+46143,Khandasa,50 Bed Devgaon,0,8,0
+46143,Khandasa,AAM Vinayakpur,0,0,0
+46143,Khandasa,CHC Khandasa,111,110,112
+46143,Khandasa,PHC Gaddopur,0,0,0
+46143,Masaudha,AAM Bibiyapur,15,15,4
+46143,Masaudha,AAM Darabganj,7,4,2
+46143,Masaudha,AAM Madhupur,0,0,0
+46143,Masaudha,AAM Mumtaj Nagar,8,8,0
+46143,Masaudha,CHC Masaudha,22,20,3
+46143,Masaudha,PHC Bharatkund,3,3,0
+46143,Masaudha,PHC Kotsarai,3,3,0
+46143,Masaudha,PHC Maushiwala,3,3,0
+46143,Masaudha,PHC Rani Bazar,9,7,0
+46143,Mawai,AAM Bhawanipur,27,27,4
+46143,Mawai,AAM Dullapur,3,3,0
+46143,Mawai,AAM Kushahari,24,25,8
+46143,Mawai,AAM Mohammadpur Daudpur,4,0,0
+46143,Mawai,CHC Mawai,27,26,34
+46143,Mawai,CHC Sunwa,7,7,3
+46143,Mawai,PHC Purekamgar,19,18,0
+46143,Mawai,PHC Umapur,27,26,0
+46143,Maya Bazar,AAM Bakerganj,14,13,12
+46143,Maya Bazar,AAM Pakraila,13,10,8
+46143,Maya Bazar,CHC Gosaiganj,19,18,17
+46143,Maya Bazar,CHC Maya Bazar,53,54,48
+46143,Maya Bazar,PHC Arwat,8,8,8
+46143,Maya Bazar,PHC Mahboobganj,14,14,6
+46143,Milkipur,AAM Kurawan,0,1,0
+46143,Milkipur,CHC Milkipur,100,89,55
+46143,Poora Bazar,AAM Akwara,0,0,0
+46143,Poora Bazar,AAM Alawalpur,2,2,0
+46143,Poora Bazar,AAM Anjana,5,5,0
+46143,Poora Bazar,AAM Bhadauli,1,1,0
+46143,Poora Bazar,AAM Darshan Nagar,9,9,1
+46143,Poora Bazar,AAM Karmakodri,4,4,4
+46143,Poora Bazar,AAM Madana,3,1,0
+46143,Poora Bazar,AAM Pilkhawa,2,2,0
+46143,Poora Bazar,AAM Rasulabad,2,2,0
+46143,Poora Bazar,AAM Sarethi,4,5,0
+46143,Poora Bazar,CHC Poora Bazar,62,62,54
+46143,Poora Bazar,PHC Darshan Nagar,9,6,0
+46143,Poora Bazar,PHC Madana,7,6,0
+46143,Poora Bazar,PHC Shantipur,1,1,0
+46143,Rudauli,AAM Aither,0,0,0
+46143,Rudauli,AAM Akhtiyarpur,18,18,0
+46143,Rudauli,AAM Amraigaon,1,1,0
+46143,Rudauli,AAM Bhelsar,4,1,0
+46143,Rudauli,AAM Firozpur Makhdumi,0,0,0
+46143,Rudauli,AAM Gauriyamau,20,16,0
+46143,Rudauli,AAM Haleemnagar,1,0,0
+46143,Rudauli,AAM Ichauliya,0,0,0
+46143,Rudauli,AAM Jakhauli,2,2,0
+46143,Rudauli,AAM Jarayalkala,1,1,1
+46143,Rudauli,AAM Junedpur,0,0,0
+46143,Rudauli,AAM Mangi,4,4,0
+46143,Rudauli,AAM Saraitha,8,9,0
+46143,Rudauli,AAM Talgaon,0,0,0
+46143,Rudauli,CHC Rudauli,159,160,87
+46143,Rudauli,PHC Ahiyar,4,4,0
+46143,Rudauli,PHC Sujaganj,29,29,0
+46143,Sohawal,AAM Hazipur Bersendi,1,2,0
+46143,Sohawal,AAM Moiya Kapoorpur,5,5,5
+46143,Sohawal,AAM Panditpur,10,0,0
+46143,Sohawal,AAM Raunahi,23,24,0
+46143,Sohawal,AAM Tahsinpur,27,27,0
+46143,Sohawal,CHC Sohawal,76,46,18
+46143,Sohawal,PHC Badagaon,12,12,7
+46143,Sohawal,PHC Mubarakganj,21,12,0
+46143,Tarun,AAM Nansa,40,40,32
+46143,Tarun,CHC Haidarganj,14,14,14
+46143,Tarun,CHC Tarun,38,38,28
+46143,Tarun,PHC Haidarganj,8,8,0
+46143,Tarun,PHC Vijanpur Shajahara,2,1,0
+46174,Ayodhya DHQ,DWH Ayodhya,252,256,185
+46174,Ayodhya DHQ,Medical College,209,204,22
+46174,Bikapur,AAM Baitikala,14,14,15
+46174,Bikapur,AAM Bankat,2,2,0
+46174,Bikapur,AAM Chaure Chandauli,9,9,7
+46174,Bikapur,AAM Khajurahat,6,6,0
+46174,Bikapur,AAM Kochha,5,4,0
+46174,Bikapur,AAM Majruddinpur,1,0,0
+46174,Bikapur,AAM Puhpi,28,27,18
+46174,Bikapur,AAM Rampur Bhagan,6,6,0
+46174,Bikapur,CHC Bikapur,58,54,27
+46174,Bikapur,PHC Chaure Chandauli,0,0,0
+46174,Haringtanganj,AAM Parua,5,5,0
+46174,Haringtanganj,CHC Haringtanganj,46,45,39
+46174,Haringtanganj,PHC Khadbhadiya,11,11,0
+46174,Haringtanganj,PHC Shahganj,6,6,0
+46174,Khandasa,100 Bed Kumarganj,5,5,5
+46174,Khandasa,50 Bed Devgaon,1,1,0
+46174,Khandasa,AAM Vinayakpur,0,0,0
+46174,Khandasa,CHC Khandasa,98,98,107
+46174,Khandasa,PHC Gaddopur,0,0,0
+46174,Masaudha,AAM Bibiyapur,13,13,11
+46174,Masaudha,AAM Darabganj,4,4,0
+46174,Masaudha,AAM Madhupur,0,0,0
+46174,Masaudha,AAM Mumtaj Nagar,11,10,0
+46174,Masaudha,CHC Masaudha,34,32,7
+46174,Masaudha,PHC Bharatkund,3,3,0
+46174,Masaudha,PHC Kotsarai,0,0,0
+46174,Masaudha,PHC Maushiwala,2,1,0
+46174,Masaudha,PHC Rani Bazar,3,3,0
+46174,Mawai,AAM Bhawanipur,25,23,5
+46174,Mawai,AAM Dullapur,1,1,0
+46174,Mawai,AAM Kushahari,21,21,13
+46174,Mawai,AAM Mohammadpur Daudpur,18,0,0
+46174,Mawai,CHC Mawai,37,36,31
+46174,Mawai,CHC Sunwa,10,4,6
+46174,Mawai,PHC Purekamgar,17,19,0
+46174,Mawai,PHC Umapur,18,18,0
+46174,Maya Bazar,AAM Bakerganj,17,18,14
+46174,Maya Bazar,AAM Pakraila,15,16,13
+46174,Maya Bazar,CHC Gosaiganj,32,32,24
+46174,Maya Bazar,CHC Maya Bazar,51,51,48
+46174,Maya Bazar,PHC Arwat,6,8,6
+46174,Maya Bazar,PHC Mahboobganj,14,14,3
+46174,Milkipur,AAM Kurawan,0,0,0
+46174,Milkipur,CHC Milkipur,98,105,62
+46174,Poora Bazar,AAM Akwara,0,0,0
+46174,Poora Bazar,AAM Alawalpur,4,4,0
+46174,Poora Bazar,AAM Anjana,6,6,0
+46174,Poora Bazar,AAM Bhadauli,3,3,0
+46174,Poora Bazar,AAM Darshan Nagar,14,15,4
+46174,Poora Bazar,AAM Karmakodri,2,2,1
+46174,Poora Bazar,AAM Madana,0,0,0
+46174,Poora Bazar,AAM Pilkhawa,1,1,0
+46174,Poora Bazar,AAM Rasulabad,3,3,0
+46174,Poora Bazar,AAM Sarethi,5,5,0
+46174,Poora Bazar,CHC Poora Bazar,60,60,44
+46174,Poora Bazar,PHC Darshan Nagar,12,12,0
+46174,Poora Bazar,PHC Madana,8,9,0
+46174,Poora Bazar,PHC Shantipur,2,2,0
+46174,Rudauli,AAM Aither,0,0,0
+46174,Rudauli,AAM Akhtiyarpur,25,25,0
+46174,Rudauli,AAM Amraigaon,2,2,0
+46174,Rudauli,AAM Bhelsar,7,10,0
+46174,Rudauli,AAM Firozpur Makhdumi,0,0,0
+46174,Rudauli,AAM Gauriyamau,11,11,0
+46174,Rudauli,AAM Haleemnagar,2,2,0
+46174,Rudauli,AAM Ichauliya,0,0,0
+46174,Rudauli,AAM Jakhauli,3,3,0
+46174,Rudauli,AAM Jarayalkala,1,1,1
+46174,Rudauli,AAM Junedpur,1,3,0
+46174,Rudauli,AAM Mangi,8,8,0
+46174,Rudauli,AAM Saraitha,3,4,0
+46174,Rudauli,AAM Talgaon,3,3,0
+46174,Rudauli,CHC Rudauli,139,146,113
+46174,Rudauli,PHC Ahiyar,7,7,0
+46174,Rudauli,PHC Sujaganj,20,21,0
+46174,Sohawal,AAM Hazipur Bersendi,0,1,0
+46174,Sohawal,AAM Moiya Kapoorpur,3,3,3
+46174,Sohawal,AAM Panditpur,16,25,0
+46174,Sohawal,AAM Raunahi,21,22,0
+46174,Sohawal,AAM Tahsinpur,24,24,0
+46174,Sohawal,CHC Sohawal,63,73,16
+46174,Sohawal,PHC Badagaon,17,17,13
+46174,Sohawal,PHC Mubarakganj,16,24,0
+46174,Tarun,AAM Nansa,51,51,37
+46174,Tarun,CHC Haidarganj,11,10,9
+46174,Tarun,CHC Tarun,42,41,31
+46174,Tarun,PHC Haidarganj,12,12,0
+46174,Tarun,PHC Vijanpur Shajahara,7,5,0
+46204,Ayodhya DHQ,DWH Ayodhya,300,312,205
+46204,Ayodhya DHQ,Medical College,262,263,175
+46204,Bikapur,AAM Baitikala,7,7,6
+46204,Bikapur,AAM Bankat,3,3,0
+46204,Bikapur,AAM Chaure Chandauli,22,22,5
+46204,Bikapur,AAM Khajurahat,7,7,0
+46204,Bikapur,AAM Kochha,5,5,0
+46204,Bikapur,AAM Majruddinpur,0,0,0
+46204,Bikapur,AAM Puhpi,45,45,25
+46204,Bikapur,AAM Rampur Bhagan,9,8,0
+46204,Bikapur,CHC Bikapur,70,68,27
+46204,Bikapur,PHC Chaure Chandauli,0,0,0
+46204,Haringtanganj,AAM Parua,0,1,0
+46204,Haringtanganj,CHC Haringtanganj,54,53,32
+46204,Haringtanganj,PHC Khadbhadiya,13,13,0
+46204,Haringtanganj,PHC Shahganj,6,6,0
+46204,Khandasa,100 Bed Kumarganj,3,3,3
+46204,Khandasa,50 Bed Devgaon,1,2,0
+46204,Khandasa,AAM Vinayakpur,0,0,0
+46204,Khandasa,CHC Khandasa,103,103,98
+46204,Khandasa,PHC Gaddopur,0,0,0
+46204,Masaudha,AAM Bibiyapur,11,8,2
+46204,Masaudha,AAM Darabganj,9,8,0
+46204,Masaudha,AAM Madhupur,0,0,0
+46204,Masaudha,AAM Mumtaj Nagar,11,10,0
+46204,Masaudha,CHC Masaudha,35,35,0
+46204,Masaudha,PHC Bharatkund,5,5,0
+46204,Masaudha,PHC Kotsarai,2,2,0
+46204,Masaudha,PHC Maushiwala,3,2,0
+46204,Masaudha,PHC Rani Bazar,7,7,0
+46204,Mawai,AAM Bhawanipur,38,37,11
+46204,Mawai,AAM Dullapur,0,0,0
+46204,Mawai,AAM Kushahari,19,19,6
+46204,Mawai,AAM Mohammadpur Daudpur,18,0,0
+46204,Mawai,CHC Mawai,36,36,16
+46204,Mawai,CHC Sunwa,13,12,5
+46204,Mawai,PHC Purekamgar,27,25,0
+46204,Mawai,PHC Umapur,15,15,0
+46204,Maya Bazar,AAM Bakerganj,6,6,0
+46204,Maya Bazar,AAM Pakraila,10,9,9
+46204,Maya Bazar,CHC Gosaiganj,39,40,25
+46204,Maya Bazar,CHC Maya Bazar,53,54,46
+46204,Maya Bazar,PHC Arwat,3,4,3
+46204,Maya Bazar,PHC Mahboobganj,11,11,6
+46204,Milkipur,AAM Kurawan,0,3,0
+46204,Milkipur,CHC Milkipur,130,128,93
+46204,Poora Bazar,AAM Akwara,0,0,0
+46204,Poora Bazar,AAM Alawalpur,5,5,0
+46204,Poora Bazar,AAM Anjana,5,5,0
+46204,Poora Bazar,AAM Bhadauli,3,1,0
+46204,Poora Bazar,AAM Darshan Nagar,14,14,9
+46204,Poora Bazar,AAM Karmakodri,7,2,2
+46204,Poora Bazar,AAM Madana,0,5,0
+46204,Poora Bazar,AAM Pilkhawa,4,4,0
+46204,Poora Bazar,AAM Rasulabad,3,3,0
+46204,Poora Bazar,AAM Sarethi,8,3,0
+46204,Poora Bazar,CHC Poora Bazar,64,59,49
+46204,Poora Bazar,PHC Darshan Nagar,15,15,0
+46204,Poora Bazar,PHC Madana,6,6,0
+46204,Poora Bazar,PHC Shantipur,4,4,0
+46204,Rudauli,AAM Aither,1,1,0
+46204,Rudauli,AAM Akhtiyarpur,20,20,2
+46204,Rudauli,AAM Amraigaon,3,3,0
+46204,Rudauli,AAM Bhelsar,5,5,0
+46204,Rudauli,AAM Firozpur Makhdumi,0,0,0
+46204,Rudauli,AAM Gauriyamau,11,11,0
+46204,Rudauli,AAM Haleemnagar,2,2,0
+46204,Rudauli,AAM Ichauliya,0,0,0
+46204,Rudauli,AAM Jakhauli,0,0,2
+46204,Rudauli,AAM Jarayalkala,1,1,1
+46204,Rudauli,AAM Junedpur,2,2,0
+46204,Rudauli,AAM Mangi,7,7,0
+46204,Rudauli,AAM Saraitha,7,7,0
+46204,Rudauli,AAM Talgaon,3,3,0
+46204,Rudauli,CHC Rudauli,187,186,125
+46204,Rudauli,PHC Ahiyar,10,10,0
+46204,Rudauli,PHC Sujaganj,31,31,0
+46204,Sohawal,AAM Hazipur Bersendi,0,0,0
+46204,Sohawal,AAM Moiya Kapoorpur,4,4,4
+46204,Sohawal,AAM Panditpur,9,10,0
+46204,Sohawal,AAM Raunahi,37,37,0
+46204,Sohawal,AAM Tahsinpur,42,42,0
+46204,Sohawal,CHC Sohawal,92,93,21
+46204,Sohawal,PHC Badagaon,15,15,9
+46204,Sohawal,PHC Mubarakganj,28,28,0
+46204,Tarun,AAM Nansa,48,48,35
+46204,Tarun,CHC Haidarganj,18,18,10
+46204,Tarun,CHC Tarun,39,39,33
+46204,Tarun,PHC Haidarganj,12,12,0
+46204,Tarun,PHC Vijanpur Shajahara,2,1,0
+46235,Ayodhya DHQ,DWH Ayodhya,399,456,225
+46235,Ayodhya DHQ,Medical College,307,304,244
+46235,Bikapur,AAM Baitikala,11,11,11
+46235,Bikapur,AAM Bankat,2,2,0
+46235,Bikapur,AAM Chaure Chandauli,42,42,1
+46235,Bikapur,AAM Khajurahat,5,5,0
+46235,Bikapur,AAM Kochha,6,6,0
+46235,Bikapur,AAM Majruddinpur,0,0,0
+46235,Bikapur,AAM Puhpi,36,37,11
+46235,Bikapur,AAM Rampur Bhagan,7,7,0
+46235,Bikapur,CHC Bikapur,133,127,28
+46235,Bikapur,PHC Chaure Chandauli,3,3,0
+46235,Haringtanganj,AAM Parua,6,6,0
+46235,Haringtanganj,CHC Haringtanganj,81,80,61
+46235,Haringtanganj,PHC Khadbhadiya,22,20,0
+46235,Haringtanganj,PHC Shahganj,22,22,0
+46235,Khandasa,100 Bed Kumarganj,4,3,3
+46235,Khandasa,50 Bed Devgaon,0,0,0
+46235,Khandasa,AAM Vinayakpur,0,0,0
+46235,Khandasa,CHC Khandasa,148,147,133
+46235,Khandasa,PHC Gaddopur,0,0,0
+46235,Masaudha,AAM Bibiyapur,25,27,2
+46235,Masaudha,AAM Darabganj,19,18,0
+46235,Masaudha,AAM Madhupur,0,2,0
+46235,Masaudha,AAM Mumtaj Nagar,26,24,0
+46235,Masaudha,CHC Masaudha,55,54,0
+46235,Masaudha,PHC Bharatkund,6,6,0
+46235,Masaudha,PHC Kotsarai,3,3,0
+46235,Masaudha,PHC Maushiwala,7,7,0
+46235,Masaudha,PHC Rani Bazar,9,11,0
+46235,Mawai,AAM Bhawanipur,37,36,4
+46235,Mawai,AAM Dullapur,0,0,0
+46235,Mawai,AAM Kushahari,43,41,6
+46235,Mawai,AAM Mohammadpur Daudpur,14,0,0
+46235,Mawai,CHC Mawai,54,52,26
+46235,Mawai,CHC Sunwa,27,26,13
+46235,Mawai,PHC Purekamgar,36,38,0
+46235,Mawai,PHC Umapur,17,17,0
+46235,Maya Bazar,AAM Bakerganj,7,7,0
+46235,Maya Bazar,AAM Pakraila,13,13,12
+46235,Maya Bazar,CHC Gosaiganj,43,42,27
+46235,Maya Bazar,CHC Maya Bazar,78,78,74
+46235,Maya Bazar,PHC Arwat,8,8,8
+46235,Maya Bazar,PHC Mahboobganj,17,17,0
+46235,Milkipur,AAM Kurawan,0,0,0
+46235,Milkipur,CHC Milkipur,179,176,67
+46235,Poora Bazar,AAM Akwara,0,2,0
+46235,Poora Bazar,AAM Alawalpur,6,6,0
+46235,Poora Bazar,AAM Anjana,7,7,0
+46235,Poora Bazar,AAM Bhadauli,3,3,0
+46235,Poora Bazar,AAM Darshan Nagar,20,20,17
+46235,Poora Bazar,AAM Karmakodri,10,10,9
+46235,Poora Bazar,AAM Madana,10,12,0
+46235,Poora Bazar,AAM Pilkhawa,3,3,0
+46235,Poora Bazar,AAM Rasulabad,4,3,0
+46235,Poora Bazar,AAM Sarethi,6,6,0
+46235,Poora Bazar,CHC Poora Bazar,60,53,50
+46235,Poora Bazar,PHC Darshan Nagar,23,23,0
+46235,Poora Bazar,PHC Madana,10,10,0
+46235,Poora Bazar,PHC Shantipur,0,0,0
+46235,Rudauli,AAM Aither,2,2,0
+46235,Rudauli,AAM Akhtiyarpur,28,28,4
+46235,Rudauli,AAM Amraigaon,6,6,0
+46235,Rudauli,AAM Bhelsar,8,8,1
+46235,Rudauli,AAM Firozpur Makhdumi,0,0,0
+46235,Rudauli,AAM Gauriyamau,17,18,2
+46235,Rudauli,AAM Haleemnagar,7,7,0
+46235,Rudauli,AAM Ichauliya,2,2,0
+46235,Rudauli,AAM Jakhauli,2,2,4
+46235,Rudauli,AAM Jarayalkala,0,3,2
+46235,Rudauli,AAM Junedpur,5,5,0
+46235,Rudauli,AAM Mangi,15,15,2
+46235,Rudauli,AAM Saraitha,21,21,0
+46235,Rudauli,AAM Talgaon,4,4,0
+46235,Rudauli,CHC Rudauli,199,198,36
+46235,Rudauli,PHC Ahiyar,10,10,0
+46235,Rudauli,PHC Sujaganj,26,26,0
+46235,Sohawal,AAM Hazipur Bersendi,0,0,0
+46235,Sohawal,AAM Moiya Kapoorpur,1,2,2
+46235,Sohawal,AAM Panditpur,15,15,0
+46235,Sohawal,AAM Raunahi,44,43,0
+46235,Sohawal,AAM Tahsinpur,55,51,0
+46235,Sohawal,CHC Sohawal,119,114,0
+46235,Sohawal,PHC Badagaon,26,26,13
+46235,Sohawal,PHC Mubarakganj,26,26,0
+46235,Tarun,AAM Nansa,63,63,46
+46235,Tarun,CHC Haidarganj,30,30,2
+46235,Tarun,CHC Tarun,48,48,31
+46235,Tarun,PHC Haidarganj,21,21,0
+46235,Tarun,PHC Vijanpur Shajahara,9,9,0
+46266,Ayodhya DHQ,DWH Ayodhya,449,419,294
+46266,Ayodhya DHQ,Medical College,353,356,103
+46266,Bikapur,AAM Baitikala,25,25,18
+46266,Bikapur,AAM Bankat,1,1,0
+46266,Bikapur,AAM Chaure Chandauli,36,36,7
+46266,Bikapur,AAM Khajurahat,14,14,0
+46266,Bikapur,AAM Kochha,10,10,0
+46266,Bikapur,AAM Majruddinpur,0,0,0
+46266,Bikapur,AAM Puhpi,52,52,0
+46266,Bikapur,AAM Rampur Bhagan,6,6,0
+46266,Bikapur,CHC Bikapur,114,109,29
+46266,Bikapur,PHC Chaure Chandauli,2,2,0
+46266,Haringtanganj,AAM Parua,2,2,0
+46266,Haringtanganj,CHC Haringtanganj,89,87,57
+46266,Haringtanganj,PHC Khadbhadiya,25,25,0
+46266,Haringtanganj,PHC Shahganj,28,27,0
+46266,Khandasa,100 Bed Kumarganj,0,0,0
+46266,Khandasa,50 Bed Devgaon,2,3,0
+46266,Khandasa,AAM Vinayakpur,0,0,0
+46266,Khandasa,CHC Khandasa,199,195,176
+46266,Khandasa,PHC Gaddopur,0,0,0
+46266,Masaudha,AAM Bibiyapur,23,23,0
+46266,Masaudha,AAM Darabganj,11,9,0
+46266,Masaudha,AAM Madhupur,0,0,0
+46266,Masaudha,AAM Mumtaj Nagar,26,25,0
+46266,Masaudha,CHC Masaudha,75,74,1
+46266,Masaudha,PHC Bharatkund,8,8,0
+46266,Masaudha,PHC Kotsarai,11,11,0
+46266,Masaudha,PHC Maushiwala,4,4,0
+46266,Masaudha,PHC Rani Bazar,8,8,0
+46266,Mawai,AAM Bhawanipur,28,22,0
+46266,Mawai,AAM Dullapur,0,0,0
+46266,Mawai,AAM Kushahari,53,52,10
+46266,Mawai,AAM Mohammadpur Daudpur,20,25,0
+46266,Mawai,CHC Mawai,40,41,17
+46266,Mawai,CHC Sunwa,25,25,9
+46266,Mawai,PHC Purekamgar,14,14,0
+46266,Mawai,PHC Umapur,32,32,0
+46266,Maya Bazar,AAM Bakerganj,15,15,5
+46266,Maya Bazar,AAM Pakraila,18,17,14
+46266,Maya Bazar,CHC Gosaiganj,44,47,28
+46266,Maya Bazar,CHC Maya Bazar,80,80,65
+46266,Maya Bazar,PHC Arwat,15,15,14
+46266,Maya Bazar,PHC Mahboobganj,16,16,0
+46266,Milkipur,AAM Kurawan,1,1,0
+46266,Milkipur,CHC Milkipur,176,171,59
+46266,Poora Bazar,AAM Akwara,6,6,0
+46266,Poora Bazar,AAM Alawalpur,11,11,0
+46266,Poora Bazar,AAM Anjana,7,7,0
+46266,Poora Bazar,AAM Bhadauli,1,1,0
+46266,Poora Bazar,AAM Darshan Nagar,16,16,4
+46266,Poora Bazar,AAM Karmakodri,8,8,5
+46266,Poora Bazar,AAM Madana,14,14,0
+46266,Poora Bazar,AAM Pilkhawa,10,10,0
+46266,Poora Bazar,AAM Rasulabad,8,8,0
+46266,Poora Bazar,AAM Sarethi,7,7,0
+46266,Poora Bazar,CHC Poora Bazar,67,62,59
+46266,Poora Bazar,PHC Darshan Nagar,23,23,0
+46266,Poora Bazar,PHC Madana,12,12,0
+46266,Poora Bazar,PHC Shantipur,0,0,0
+46266,Rudauli,AAM Aither,3,3,0
+46266,Rudauli,AAM Akhtiyarpur,43,43,2
+46266,Rudauli,AAM Amraigaon,6,6,0
+46266,Rudauli,AAM Bhelsar,7,7,0
+46266,Rudauli,AAM Firozpur Makhdumi,0,0,0
+46266,Rudauli,AAM Gauriyamau,23,22,1
+46266,Rudauli,AAM Haleemnagar,4,4,0
+46266,Rudauli,AAM Ichauliya,8,8,0
+46266,Rudauli,AAM Jakhauli,5,5,2
+46266,Rudauli,AAM Jarayalkala,2,2,0
+46266,Rudauli,AAM Junedpur,2,3,0
+46266,Rudauli,AAM Mangi,22,22,0
+46266,Rudauli,AAM Saraitha,8,8,0
+46266,Rudauli,AAM Talgaon,6,6,0
+46266,Rudauli,CHC Rudauli,232,228,49
+46266,Rudauli,PHC Ahiyar,5,5,0
+46266,Rudauli,PHC Sujaganj,35,35,0
+46266,Sohawal,AAM Hazipur Bersendi,0,0,0
+46266,Sohawal,AAM Moiya Kapoorpur,4,4,3
+46266,Sohawal,AAM Panditpur,21,21,0
+46266,Sohawal,AAM Raunahi,60,62,0
+46266,Sohawal,AAM Tahsinpur,28,10,0
+46266,Sohawal,CHC Sohawal,148,135,0
+46266,Sohawal,PHC Badagaon,25,26,6
+46266,Sohawal,PHC Mubarakganj,30,30,0
+46266,Tarun,AAM Nansa,59,59,30
+46266,Tarun,CHC Haidarganj,34,34,6
+46266,Tarun,CHC Tarun,50,50,31
+46266,Tarun,PHC Haidarganj,14,15,0
+46266,Tarun,PHC Vijanpur Shajahara,14,14,0
+46296,Ayodhya DHQ,DWH Ayodhya,449,492,282
+46296,Ayodhya DHQ,Medical College,352,350,262
+46296,Bikapur,AAM Baitikala,11,12,0
+46296,Bikapur,AAM Bankat,4,4,0
+46296,Bikapur,AAM Chaure Chandauli,32,32,22
+46296,Bikapur,AAM Khajurahat,14,13,0
+46296,Bikapur,AAM Kochha,5,5,0
+46296,Bikapur,AAM Majruddinpur,0,0,0
+46296,Bikapur,AAM Puhpi,47,49,7
+46296,Bikapur,AAM Rampur Bhagan,8,7,0
+46296,Bikapur,CHC Bikapur,87,83,15
+46296,Bikapur,PHC Chaure Chandauli,1,1,0
+46296,Haringtanganj,AAM Parua,0,0,0
+46296,Haringtanganj,CHC Haringtanganj,64,60,38
+46296,Haringtanganj,PHC Khadbhadiya,19,19,0
+46296,Haringtanganj,PHC Shahganj,9,10,0
+46296,Khandasa,100 Bed Kumarganj,0,0,0
+46296,Khandasa,50 Bed Devgaon,1,1,0
+46296,Khandasa,AAM Vinayakpur,0,0,0
+46296,Khandasa,CHC Khandasa,178,181,159
+46296,Khandasa,PHC Gaddopur,4,4,0
+46296,Masaudha,AAM Bibiyapur,24,15,0
+46296,Masaudha,AAM Darabganj,12,11,0
+46296,Masaudha,AAM Madhupur,0,0,0
+46296,Masaudha,AAM Mumtaj Nagar,21,20,0
+46296,Masaudha,CHC Masaudha,78,76,1
+46296,Masaudha,PHC Bharatkund,9,9,0
+46296,Masaudha,PHC Kotsarai,6,6,0
+46296,Masaudha,PHC Maushiwala,3,3,0
+46296,Masaudha,PHC Rani Bazar,0,0,0
+46296,Mawai,AAM Bhawanipur,47,41,0
+46296,Mawai,AAM Dullapur,0,0,0
+46296,Mawai,AAM Kushahari,59,60,12
+46296,Mawai,AAM Mohammadpur Daudpur,20,19,0
+46296,Mawai,CHC Mawai,50,50,12
+46296,Mawai,CHC Sunwa,22,20,7
+46296,Mawai,PHC Purekamgar,28,26,0
+46296,Mawai,PHC Umapur,26,26,0
+46296,Maya Bazar,AAM Bakerganj,7,7,0
+46296,Maya Bazar,AAM Pakraila,18,17,18
+46296,Maya Bazar,CHC Gosaiganj,49,53,33
+46296,Maya Bazar,CHC Maya Bazar,71,63,42
+46296,Maya Bazar,PHC Arwat,8,8,8
+46296,Maya Bazar,PHC Mahboobganj,3,4,0
+46296,Milkipur,AAM Kurawan,0,0,0
+46296,Milkipur,CHC Milkipur,154,130,19
+46296,Poora Bazar,AAM Akwara,6,6,0
+46296,Poora Bazar,AAM Alawalpur,7,7,0
+46296,Poora Bazar,AAM Anjana,6,6,0
+46296,Poora Bazar,AAM Bhadauli,1,0,0
+46296,Poora Bazar,AAM Darshan Nagar,27,27,9
+46296,Poora Bazar,AAM Karmakodri,6,6,5
+46296,Poora Bazar,AAM Madana,12,11,0
+46296,Poora Bazar,AAM Pilkhawa,9,9,0
+46296,Poora Bazar,AAM Rasulabad,9,8,0
+46296,Poora Bazar,AAM Sarethi,7,7,0
+46296,Poora Bazar,CHC Poora Bazar,74,68,59
+46296,Poora Bazar,PHC Darshan Nagar,23,24,0
+46296,Poora Bazar,PHC Madana,12,12,0
+46296,Poora Bazar,PHC Shantipur,0,0,0
+46296,Rudauli,AAM Aither,0,0,0
+46296,Rudauli,AAM Akhtiyarpur,25,24,0
+46296,Rudauli,AAM Amraigaon,0,0,0
+46296,Rudauli,AAM Bhelsar,24,24,0
+46296,Rudauli,AAM Firozpur Makhdumi,13,5,0
+46296,Rudauli,AAM Gauriyamau,13,6,0
+46296,Rudauli,AAM Haleemnagar,2,2,0
+46296,Rudauli,AAM Ichauliya,10,9,0
+46296,Rudauli,AAM Jakhauli,3,3,0
+46296,Rudauli,AAM Jarayalkala,6,6,0
+46296,Rudauli,AAM Junedpur,0,0,0
+46296,Rudauli,AAM Mangi,11,11,0
+46296,Rudauli,AAM Saraitha,15,15,0
+46296,Rudauli,AAM Talgaon,1,1,0
+46296,Rudauli,CHC Rudauli,209,191,78
+46296,Rudauli,PHC Ahiyar,14,14,0
+46296,Rudauli,PHC Sujaganj,11,11,0
+46296,Sohawal,AAM Hazipur Bersendi,0,0,0
+46296,Sohawal,AAM Moiya Kapoorpur,1,1,0
+46296,Sohawal,AAM Panditpur,10,5,0
+46296,Sohawal,AAM Raunahi,33,33,0
+46296,Sohawal,AAM Tahsinpur,38,42,0
+46296,Sohawal,CHC Sohawal,116,109,0
+46296,Sohawal,PHC Badagaon,31,31,0
+46296,Sohawal,PHC Mubarakganj,23,23,0
+46296,Tarun,AAM Nansa,69,69,53
+46296,Tarun,CHC Haidarganj,14,14,9
+46296,Tarun,CHC Tarun,46,46,31
+46296,Tarun,PHC Haidarganj,9,9,0
+46296,Tarun,PHC Vijanpur Shajahara,9,9,0
+46327,Ayodhya DHQ,DWH Ayodhya,0,132,112
+46327,Ayodhya DHQ,Medical College,0,143,4
+46327,Bikapur,AAM Baitikala,0,3,0
+46327,Bikapur,AAM Bankat,0,0,0
+46327,Bikapur,AAM Chaure Chandauli,0,14,14
+46327,Bikapur,AAM Khajurahat,0,4,0
+46327,Bikapur,AAM Kochha,0,1,0
+46327,Bikapur,AAM Puhpi,0,21,17
+46327,Bikapur,AAM Rampur Bhagan,0,7,0
+46327,Bikapur,CHC Bikapur,0,24,1
+46327,Haringtanganj,CHC Haringtanganj,0,38,30
+46327,Haringtanganj,PHC Khadbhadiya,0,5,0
+46327,Haringtanganj,PHC Shahganj,0,7,0
+46327,Khandasa,50 Bed Devgaon,0,0,0
+46327,Khandasa,CHC Khandasa,0,79,60
+46327,Khandasa,PHC Gaddopur,0,4,0
+46327,Masaudha,AAM Bibiyapur,0,5,0
+46327,Masaudha,AAM Darabganj,0,5,0
+46327,Masaudha,AAM Mumtaj Nagar,0,14,0
+46327,Masaudha,CHC Masaudha,0,30,0
+46327,Masaudha,PHC Bharatkund,0,2,0
+46327,Masaudha,PHC Kotsarai,0,3,0
+46327,Mawai,AAM Bhawanipur,0,11,0
+46327,Mawai,AAM Kushahari,0,16,0
+46327,Mawai,AAM Mohammadpur Daudpur,0,13,0
+46327,Mawai,CHC Mawai,0,19,0
+46327,Mawai,CHC Sunwa,0,6,5
+46327,Mawai,PHC Purekamgar,0,8,0
+46327,Mawai,PHC Umapur,0,11,0
+46327,Maya Bazar,AAM Bakerganj,0,2,0
+46327,Maya Bazar,AAM Pakraila,0,1,1
+46327,Maya Bazar,CHC Gosaiganj,0,20,10
+46327,Maya Bazar,CHC Maya Bazar,0,15,10
+46327,Maya Bazar,PHC Arwat,0,2,3
+46327,Maya Bazar,PHC Mahboobganj,0,4,0
+46327,Milkipur,CHC Milkipur,0,66,0
+46327,Poora Bazar,AAM Alawalpur,0,1,0
+46327,Poora Bazar,AAM Anjana,0,2,0
+46327,Poora Bazar,AAM Darshan Nagar,0,2,0
+46327,Poora Bazar,AAM Karmakodri,0,3,0
+46327,Poora Bazar,AAM Madana,0,2,0
+46327,Poora Bazar,AAM Pilkhawa,0,1,0
+46327,Poora Bazar,AAM Rasulabad,0,1,0
+46327,Poora Bazar,AAM Sarethi,0,6,0
+46327,Poora Bazar,CHC Poora Bazar,0,23,19
+46327,Poora Bazar,PHC Darshan Nagar,0,6,0
+46327,Poora Bazar,PHC Madana,0,4,0
+46327,Rudauli,AAM Aither,0,0,0
+46327,Rudauli,AAM Akhtiyarpur,0,17,0
+46327,Rudauli,AAM Amraigaon,0,2,0
+46327,Rudauli,AAM Bhelsar,0,3,0
+46327,Rudauli,AAM Firozpur Makhdumi,0,8,0
+46327,Rudauli,AAM Gauriyamau,0,0,0
+46327,Rudauli,AAM Haleemnagar,0,1,0
+46327,Rudauli,AAM Ichauliya,0,2,0
+46327,Rudauli,AAM Jakhauli,0,0,0
+46327,Rudauli,AAM Jarayalkala,0,0,0
+46327,Rudauli,AAM Mangi,0,8,0
+46327,Rudauli,AAM Saraitha,0,3,0
+46327,Rudauli,AAM Talgaon,0,2,0
+46327,Rudauli,CHC Rudauli,0,80,42
+46327,Rudauli,PHC Ahiyar,0,1,0
+46327,Rudauli,PHC Sujaganj,0,14,0
+46327,Sohawal,AAM Moiya Kapoorpur,0,2,0
+46327,Sohawal,AAM Panditpur,0,4,0
+46327,Sohawal,AAM Raunahi,0,21,0
+46327,Sohawal,AAM Tahsinpur,0,15,0
+46327,Sohawal,CHC Sohawal,0,42,0
+46327,Sohawal,PHC Badagaon,0,8,0
+46327,Sohawal,PHC Mubarakganj,0,8,0
+46327,Tarun,AAM Nansa,0,30,25
+46327,Tarun,CHC Haidarganj,0,14,4
+46327,Tarun,CHC Tarun,0,26,20
+46327,Tarun,PHC Haidarganj,0,8,0
+46327,Tarun,PHC Vijanpur Shajahara,0,2,0
