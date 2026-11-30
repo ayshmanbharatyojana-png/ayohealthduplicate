@@ -343,7 +343,17 @@ export function HmisMantraUwin() {
         <Card className="print-chart">
           <CardHeader><CardTitle>Monthly delivery comparison</CardTitle></CardHeader>
           <CardContent className="pb-5"><div className="h-[300px]">
-            <ResponsiveContainer width="100%" height="100%"><BarChart data={monthlyData} margin={{ top: 8, right: 12, left: 0, bottom: 8 }}><CartesianGrid strokeDasharray="3 3" vertical={false} /><XAxis dataKey="month" tick={{ fontSize: 11 }} /><YAxis tick={{ fontSize: 11 }} /><Tooltip formatter={(value) => numberFormat.format(Number(value ?? 0))} /><Legend /><Bar dataKey="hmis" name="HMIS" fill={chartColors.hmis} radius={[4, 4, 0, 0]} /><Bar dataKey="mantra" name="MaNTrA" fill={chartColors.mantra} radius={[4, 4, 0, 0]} /><Bar dataKey="uwin" name="UWIN" fill={chartColors.uwin} radius={[4, 4, 0, 0]} /></BarChart></ResponsiveContainer>
+            <ResponsiveContainer width="100%" height="100%"><BarChart data={monthlyData} margin={{ top: 8, right: 12, left: 0, bottom: 8 }}><CartesianGrid strokeDasharray="3 3" vertical={false} /><XAxis dataKey="month" tick={{ fontSize: 11 }} /><YAxis tick={{ fontSize: 11 }} /><Tooltip formatter={(value) => numberFormat.format(Number(value ?? 0))} /><Legend /><Bar dataKey="hmis" name="HMIS" fill={chartColors.hmis} radius={[4, 4, 0, 0]}>
+  <LabelList dataKey="hmis" position="top" formatter={(value: number) => numberFormat.format(value)} fontSize={10} />
+</Bar>
+
+<Bar dataKey="mantra" name="MaNTrA" fill={chartColors.mantra} radius={[4, 4, 0, 0]}>
+  <LabelList dataKey="mantra" position="top" formatter={(value: number) => numberFormat.format(value)} fontSize={10} />
+</Bar>
+
+<Bar dataKey="uwin" name="UWIN" fill={chartColors.uwin} radius={[4, 4, 0, 0]}>
+  <LabelList dataKey="uwin" position="top" formatter={(value: number) => numberFormat.format(value)} fontSize={10} />
+</Bar></BarChart></ResponsiveContainer>
           </div></CardContent>
         </Card>
 
