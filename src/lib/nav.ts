@@ -51,10 +51,10 @@ export const navItems: NavItem[] = [
 
   {
     label: "Maternal & Child Health",
-    href: "/sales",
+    href: "/MaternalChildHealth",
     icon: DeliveryIcon,
     children: [
-      { label: "HMIS vs MaNTrA vs UWIN", href: "/sales/customers" },
+      { label: "HMIS vs MaNTrA vs UWIN", href: "/MaternalChildHealth/HmisMantraUwin" },
       { label: "Birth Dose", href: "/sales/payments" },
       { label: "JSY Payment", href: "/sales/products" },
     ],
