@@ -8,6 +8,7 @@ import {
   CartesianGrid,
   Tooltip,
   Legend,
+  LabelList,
 } from "recharts"
 import { Printer, Search, RefreshCw, Activity } from "lucide-react"
 
@@ -159,6 +160,7 @@ export function HmisMantraUwin() {
   const [loading, setLoading] = useState(true)
   const [loadError, setLoadError] = useState("")
   const [month, setMonth] = useState("all")
+  const [year, setYear] = useState("all")
   const [unit, setUnit] = useState("all")
   const [facility, setFacility] = useState("all")
   const [query, setQuery] = useState("")
@@ -199,6 +201,10 @@ export function HmisMantraUwin() {
   }, [])
 
   const months = useMemo(() => [...new Set(data.map(row => row.month))].sort(), [data])
+  const years = useMemo(
+  () => [...new Set(data.map(row => row.month.slice(0, 4)))].sort(),
+  [data]
+)
   const units = useMemo(() => [...new Set(data.map(row => row.unit))].sort((a, b) => a.localeCompare(b)), [data])
   const facilities = useMemo(() => [...new Set(data.filter(row => unit === "all" || row.unit === unit).map(row => row.facility))].sort((a, b) => a.localeCompare(b)), [data, unit])
 
