@@ -91,7 +91,7 @@ export const navItems: NavItem[] = [
     children: [
       { label: "Indent Recieve Issue", href: "/expenses" },
       { label: "Facility EDL", href: "/expenses/categories" },
-      { label: "Budget Utilization", href: "/expenses/approval-workflows" },
+      { label: "Budget Utilization", href: "/BudgetUtilization" },
     ],
   },
 
