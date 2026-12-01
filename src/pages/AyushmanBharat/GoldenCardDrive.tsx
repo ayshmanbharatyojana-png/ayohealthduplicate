@@ -95,7 +95,7 @@ export default function GoldenCardDrive() {
       </div>
       <div className="h-[310px]">
         <ResponsiveContainer width="100%" height="100%">
-          <BarChart data={unitData} margin={{ top: 8, right: 12, left: 4, bottom: 50 }}>
+          <BarChart data={unitData} margin={{ top: 25, right: 20, left: 4, bottom: 50 }}>
             <CartesianGrid strokeDasharray="3 3" vertical={false}/>
             <XAxis dataKey="unit" angle={-30} textAnchor="end" interval={0} height={65} tick={{ fontSize: 10 }}/>
             <YAxis tickFormatter={v => new Intl.NumberFormat("en-IN", { notation: "compact" }).format(v)} tick={{ fontSize: 10 }}/>
