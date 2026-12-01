@@ -65,7 +65,7 @@ export const navItems: NavItem[] = [
     href: "/purchases",
     icon: AyushmanBharatIcon,
     children: [
-      { label: "Golden Card Drive", href: "/purchases" },
+      { label: "Golden Card Drive", href: "/GoldenCardDrive" },
       { label: "Pre Auth", href: "/purchases/purchase-orders" },
       { label: "BDMP", href: "/purchases/suppliers" },
     ],
