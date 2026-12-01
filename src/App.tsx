@@ -10,6 +10,7 @@ import { UWINDailySession } from "@/pages/UWINDailySession"
 import { ArogyaMela } from "@/pages/ArogyaMela/ArogyaMela"
 import { DigitalHealthABHA } from "@/pages/DigitalHealthABHA/eKavachABHA"
 import { HmisMantraUwin } from "@/pages/MaternalChildHealth/HmisMantraUwin"
+import { BudgetUtilization } from "@/pages/DVDMS/BudgetUtilization"
 
 import { Invoices } from "@/pages/sales/Invoices"
 import { InvoiceDetail } from "@/pages/sales/InvoiceDetail"
@@ -135,6 +136,7 @@ function App() {
         <Route path="/ArogyaMela/ArogyaMela" element={<ArogyaMela />} />
         <Route path="DigitalHealthABHA/eKavachABHA" element={<DigitalHealthABHA />} />
         <Route path="MaternalChildHealth/HmisMantraUwin" element={<HmisMantraUwin />} />
+        <Route path="DVDMS/BudgetUtilization" element={<BudgetUtilization />} />
         <Route path="/sales" element={<Invoices />} />
         <Route path="/sales/invoices" element={<Invoices />} />
         <Route path="/sales/invoices/:id" element={<InvoiceDetail />} />
