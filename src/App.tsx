@@ -11,7 +11,7 @@ import { ArogyaMela } from "@/pages/ArogyaMela/ArogyaMela"
 import { DigitalHealthABHA } from "@/pages/DigitalHealthABHA/eKavachABHA"
 import { HmisMantraUwin } from "@/pages/MaternalChildHealth/HmisMantraUwin"
 import { BudgetUtilization } from "@/pages/DVDMS/BudgetUtilization"
-import { GoldenCardDrive } from "@/pages/AyushmanBharat/GoldenCardDrive"
+import GoldenCardDrive from "@/pages/AyushmanBharat/GoldenCardDrive"
 
 import { Invoices } from "@/pages/sales/Invoices"
 import { InvoiceDetail } from "@/pages/sales/InvoiceDetail"
