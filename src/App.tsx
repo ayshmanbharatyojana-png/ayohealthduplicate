@@ -136,7 +136,7 @@ function App() {
         <Route path="/ArogyaMela/ArogyaMela" element={<ArogyaMela />} />
         <Route path="DigitalHealthABHA/eKavachABHA" element={<DigitalHealthABHA />} />
         <Route path="MaternalChildHealth/HmisMantraUwin" element={<HmisMantraUwin />} />
-        <Route path="DVDMS/BudgetUtilization" element={<BudgetUtilization />} />
+        <Route path="BudgetUtilization" element={<BudgetUtilization />} />
         <Route path="/sales" element={<Invoices />} />
         <Route path="/sales/invoices" element={<Invoices />} />
         <Route path="/sales/invoices/:id" element={<InvoiceDetail />} />
