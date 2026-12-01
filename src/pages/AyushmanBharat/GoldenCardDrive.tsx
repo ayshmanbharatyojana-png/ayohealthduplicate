@@ -94,79 +94,84 @@ export default function GoldenCardDrive() {
         <span className="text-lg font-bold" style={{ color }}>{rate(totals[achievedKey], totals[targetKey]).toFixed(1)}%</span>
       </div>
       <div className="h-[310px]">
-        <ResponsiveContainer width="100%" height="100%">
-          <BarChart data={unitData} margin={{ top: 25, right: 20, left: 4, bottom: 50 }}>
-            <CartesianGrid strokeDasharray="3 3" vertical={false}/>
-            <XAxis dataKey="unit" angle={-30} textAnchor="end" interval={0} height={65} tick={{ fontSize: 10 }}/>
-            <YAxis tickFormatter={v => new Intl.NumberFormat("en-IN", { notation: "compact" }).format(v)} tick={{ fontSize: 10 }}/>
-            <Tooltip formatter={(value) => fmt(Number(value ?? 0))}/>
-            <Legend wrapperStyle={{ fontSize: 11 }}/>
-            
-<Bar
-  dataKey={targetKey}
-  name={targetLabel}
-  fill="#cbd5e1"
-  radius={[3,3,0,0]}
-/>
+        
+<ResponsiveContainer width="100%" height="100%">
+  <BarChart
+    data={unitData}
+    margin={{ top: 30, right: 20, left: 4, bottom: 50 }}
+  >
+    <CartesianGrid strokeDasharray="3 3" vertical={false} />
 
-<Bar
-  dataKey={achievedKey}
-  name={achievedLabel}
-  fill={color}
-  radius={[3,3,0,0]}
->
-  <LabelList
-    content={(props: any) => {
-      const { x, y, width, index } = props;
-      const item = unitData[index];
+    <XAxis
+      dataKey="unit"
+      angle={-30}
+      textAnchor="end"
+      interval={0}
+      height={65}
+      tick={{ fontSize: 10 }}
+    />
 
-      if (!item || x == null || y == null) return null;
+    <YAxis
+      tickFormatter={(v) =>
+        new Intl.NumberFormat("en-IN", {
+          notation: "compact",
+        }).format(v)
+      }
+      tick={{ fontSize: 10 }}
+    />
 
-      const percentage = item[targetKey] > 0
-        ? (item[achievedKey] / item[targetKey]) * 100
-        : 0;
+    <Tooltip
+      formatter={(value) => fmt(Number(value ?? 0))}
+    />
 
-      return (
-        <text
-          x={Number(x) + Number(width) / 2}
-          y={Number(y) - 8}
-          textAnchor="middle"
-          fill="#334155"
-          fontSize={10}
-          fontWeight={600}
-        >
-          {percentage.toFixed(1)}%
-        </text>
-      );
-    }}
-  />
-</Bar>
-              <LabelList
-                dataKey={achievedKey}
-                position="top"
-                content={(props: any) => {
-                  const item = props.payload;
-                  if (!item || !props.x || !props.y) return null;
-                  const percentage = item[targetKey]
-                    ? (item[achievedKey] / item[targetKey]) * 100
-                    : 0;
-                  return (
-                    <text
-                      x={Number(props.x) + Number(props.width || 0) / 2}
-                      y={Number(props.y) - 6}
-                      textAnchor="middle"
-                      fill="#334155"
-                      fontSize={10}
-                      fontWeight={600}
-                    >
-                      {percentage.toFixed(1)}%
-                    </text>
-                  );
-                }}
-              />
-            </Bar>
-          </BarChart>
-        </ResponsiveContainer>
+    <Legend wrapperStyle={{ fontSize: 11 }} />
+
+    {/* Target Bar */}
+    <Bar
+      dataKey={targetKey}
+      name={targetLabel}
+      fill="#cbd5e1"
+      radius={[3, 3, 0, 0]}
+    />
+
+    {/* Achievement Bar with Percentage Labels */}
+    <Bar
+      dataKey={achievedKey}
+      name={achievedLabel}
+      fill={color}
+      radius={[3, 3, 0, 0]}
+    >
+      <LabelList
+        content={(props: any) => {
+          const { x, y, width, index } = props;
+          const item = unitData[index];
+
+          if (!item || x == null || y == null) {
+            return null;
+          }
+
+          const percentage = item[targetKey] > 0
+            ? (item[achievedKey] / item[targetKey]) * 100
+            : 0;
+
+          return (
+            <text
+              x={Number(x) + Number(width) / 2}
+              y={Number(y) - 8}
+              textAnchor="middle"
+              fill="#334155"
+              fontSize={10}
+              fontWeight={600}
+            >
+              {percentage.toFixed(1)}%
+            </text>
+          );
+        }}
+      />
+    </Bar>
+
+  </BarChart>
+</ResponsiveContainer>
       </div>
     </section>
   );
