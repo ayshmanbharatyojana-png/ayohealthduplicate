@@ -101,8 +101,46 @@ export default function GoldenCardDrive() {
             <YAxis tickFormatter={v => new Intl.NumberFormat("en-IN", { notation: "compact" }).format(v)} tick={{ fontSize: 10 }}/>
             <Tooltip formatter={(value) => fmt(Number(value ?? 0))}/>
             <Legend wrapperStyle={{ fontSize: 11 }}/>
-            <Bar dataKey={targetKey} name={targetLabel} fill="#cbd5e1" radius={[3,3,0,0]}/>
-            <Bar dataKey={achievedKey} name={achievedLabel} fill={color} radius={[3,3,0,0]}>
+            
+<Bar
+  dataKey={targetKey}
+  name={targetLabel}
+  fill="#cbd5e1"
+  radius={[3,3,0,0]}
+/>
+
+<Bar
+  dataKey={achievedKey}
+  name={achievedLabel}
+  fill={color}
+  radius={[3,3,0,0]}
+>
+  <LabelList
+    content={(props: any) => {
+      const { x, y, width, index } = props;
+      const item = unitData[index];
+
+      if (!item || x == null || y == null) return null;
+
+      const percentage = item[targetKey] > 0
+        ? (item[achievedKey] / item[targetKey]) * 100
+        : 0;
+
+      return (
+        <text
+          x={x + width / 2}
+          y={y - 8}
+          textAnchor="middle"
+          fill="#334155"
+          fontSize={10}
+          fontWeight={600}
+        >
+          {percentage.toFixed(1)}%
+        </text>
+      );
+    }}
+  />
+</Bar>
               <LabelList
                 dataKey={achievedKey}
                 position="top"
