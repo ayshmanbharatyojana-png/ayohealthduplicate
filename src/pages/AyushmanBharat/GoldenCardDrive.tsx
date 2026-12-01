@@ -128,8 +128,8 @@ export default function GoldenCardDrive() {
 
       return (
         <text
-          x={x + width / 2}
-          y={y - 8}
+          x={Number(x) + Number(width) / 2}
+          y={Number(y) - 8}
           textAnchor="middle"
           fill="#334155"
           fontSize={10}
