@@ -2,7 +2,6 @@ import { useEffect, useMemo, useState } from "react"
 import {
   ResponsiveContainer,
   BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend,
-  PieChart, Pie, Cell,
 } from "recharts"
 import {
   Wallet, TrendingUp, BadgeIndianRupee, AlertTriangle,
@@ -26,7 +25,6 @@ type BudgetRow = {
 const CSV_PATH = `${import.meta.env.BASE_URL}data/BudgetUtilization.csv`
 const numberFormat = new Intl.NumberFormat("en-IN", { maximumFractionDigits: 2 })
 const currency = (value: number) => `₹${numberFormat.format(value)}`
-const chartColors = ["#2563eb", "#0d9488", "#9333ea", "#d97706", "#dc5b70", "#64748b"]
 
 function parseCsv(text: string): string[][] {
   const rows: string[][] = []
