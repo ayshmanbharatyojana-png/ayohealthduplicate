@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import * as XLSX from "xlsx";
 import {
   Bar, BarChart, CartesianGrid, LabelList, Legend, ResponsiveContainer,
@@ -30,14 +30,14 @@ export default function GoldenCardDrive() {
       const wb = XLSX.read(await res.arrayBuffer(), { type: "array" });
       const ws = wb.Sheets["GoldenCardDrive"] || wb.Sheets[wb.SheetNames[0]];
       const raw = XLSX.utils.sheet_to_json<Record<string, unknown>>(ws, { defval: 0 });
-      setRows(raw.map(r => ({
+      setRows(raw.map((r: Record<string, unknown>): Row => ({
         unit: String(r["Unit"] ?? "").trim(),
         village: String(r["Village Name"] ?? "").trim(),
         familyTarget: num(r["Family Target"]),
         familyAchievement: num(r["Family Achievement"]),
         memberTarget: num(r["Member Target"]),
         memberAchievement: num(r["Member Achievement"]),
-      })).filter(r => r.unit && r.village));
+      })).filter((r: Row) => r.unit && r.village));
     } catch (e) { setError(e instanceof Error ? e.message : "Data loading failed"); }
     finally { setLoading(false); }
   };
@@ -99,7 +99,7 @@ export default function GoldenCardDrive() {
             <CartesianGrid strokeDasharray="3 3" vertical={false}/>
             <XAxis dataKey="unit" angle={-30} textAnchor="end" interval={0} height={65} tick={{ fontSize: 10 }}/>
             <YAxis tickFormatter={v => new Intl.NumberFormat("en-IN", { notation: "compact" }).format(v)} tick={{ fontSize: 10 }}/>
-            <Tooltip formatter={(v: number) => fmt(Number(v))}/>
+            <Tooltip formatter={(value) => fmt(Number(value ?? 0))}/>
             <Legend wrapperStyle={{ fontSize: 11 }}/>
             <Bar dataKey={targetKey} name={targetLabel} fill="#cbd5e1" radius={[3,3,0,0]}/>
             <Bar dataKey={achievedKey} name={achievedLabel} fill={color} radius={[3,3,0,0]}>
