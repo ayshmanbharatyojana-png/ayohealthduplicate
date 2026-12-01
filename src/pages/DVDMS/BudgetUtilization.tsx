@@ -22,7 +22,7 @@ type BudgetRow = {
   balance: number
 }
 
-const CSV_PATH = `${import.meta.env.BASE_URL}data/BudgetUtilization.csv`
+const CSV_PATH = `${import.meta.env.BASE_URL}BudgetUtilization.csv`
 const numberFormat = new Intl.NumberFormat("en-IN", { maximumFractionDigits: 2 })
 const currency = (value: number) => `₹${numberFormat.format(value)}`
 
