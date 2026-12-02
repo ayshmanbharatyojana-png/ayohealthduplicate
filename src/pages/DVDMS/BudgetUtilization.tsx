@@ -131,8 +131,6 @@ export function BudgetUtilization() {
   const [locationFilter, setLocationFilter] = useState("all")
   const [facilityTypeFilter, setFacilityTypeFilter] = useState("all")
   const [query, setQuery] = useState("")
-  const [page, setPage] = useState(1)
-  const pageSize = 20
 
   const loadData = () => {
     setLoading(true)
@@ -215,8 +213,6 @@ export function BudgetUtilization() {
   () => [...filtered].sort((a, b) => b.utilized - a.utilized),
   [filtered]
 )
-
-  useEffect(() => { setPage(1) }, [budgetFilter, locationFilter, facilityTypeFilter, query])
 
   const exportCsv = () => {
     const header = ["Budget", "Location", "Facility Type", "Facility Name", "Carry Forward Budget", "Allocated Budget", "Utilized Budget", "Balance Budget", "% Utilized Budget", "Calculated Utilization %"]
@@ -342,11 +338,11 @@ export function BudgetUtilization() {
                 <th className="px-3 py-3 text-right">Utilized</th><th className="px-3 py-3 text-right">Balance</th><th className="px-3 py-3 text-right">CSV Utilized %</th><th className="px-3 py-3 text-right">Calculated %</th>
               </tr></thead>
               <tbody>
-                {pageRows.map((row, index) => {
+                {sortedRows.map((row, index) => {
                   const rowAvailable = row.carryForward + row.allocated
                   const rowUtilization = rowAvailable !== 0 ? (row.utilized / rowAvailable) * 100 : 0
                   return <tr key={`${row.budget}-${row.facility}-${(page - 1) * pageSize + index}`} className="border-b last:border-0">
-                    <td className="px-3 py-2 text-muted-foreground">{(page - 1) * pageSize + index + 1}</td>
+                    <td className="px-3 py-2 text-muted-foreground">{index + 1}</td>
                     <td className="px-3 py-2">{row.budget}</td><td className="px-3 py-2">{row.location}</td><td className="px-3 py-2">{row.facilityType}</td><td className="px-3 py-2 font-medium">{row.facility}</td>
                     <td className="px-3 py-2 text-right tabular-nums">{numberFormat.format(row.carryForward)}</td>
                     <td className="px-3 py-2 text-right tabular-nums">{numberFormat.format(row.allocated)}</td>
