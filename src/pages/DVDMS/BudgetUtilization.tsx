@@ -370,13 +370,6 @@ export function BudgetUtilization() {
               </tr></tfoot>
             </table>
           </div>
-          <div className="no-print mt-4 flex flex-wrap items-center justify-between gap-3 text-sm">
-            <span className="text-muted-foreground">Showing {filtered.length ? (page - 1) * pageSize + 1 : 0}–{Math.min(page * pageSize, sortedRows.length)} of {numberFormat.format(sortedRows.length)} records</span>
-            <div className="flex items-center gap-2">
-              <Button size="sm" variant="outline" disabled={page <= 1} onClick={() => setPage(value => value - 1)}>Previous</Button>
-              <span className="tabular-nums text-muted-foreground">Page {page} of {pageCount}</span>
-              <Button size="sm" variant="outline" disabled={page >= pageCount} onClick={() => setPage(value => value + 1)}>Next</Button>
-            </div>
           </div>
         </CardContent>
       </Card>
