@@ -211,9 +211,10 @@ export function BudgetUtilization() {
       .sort((a, b) => b.utilized - a.utilized)
   }, [filtered])
 
-  const sortedRows = useMemo(() => [...filtered].sort((a, b) => b.utilized - a.utilized), [filtered])
-  const pageCount = Math.max(1, Math.ceil(sortedRows.length / pageSize))
-  const pageRows = sortedRows.slice((page - 1) * pageSize, page * pageSize)
+  const sortedRows = useMemo(
+  () => [...filtered].sort((a, b) => b.utilized - a.utilized),
+  [filtered]
+)
 
   useEffect(() => { setPage(1) }, [budgetFilter, locationFilter, facilityTypeFilter, query])
 
