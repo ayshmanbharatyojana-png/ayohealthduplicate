@@ -86,7 +86,7 @@ export const navItems: NavItem[] = [
 
   {
     label: "Drugs & Supply Management",
-    href: "/expenses",
+    href: "/DvdmsDashboard",
     icon: DvdmsIcon,
     children: [
       { label: "Indent Recieve Issue", href: "/IndentRecieveIssue" },
