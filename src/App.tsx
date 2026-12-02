@@ -12,6 +12,7 @@ import { DigitalHealthABHA } from "@/pages/DigitalHealthABHA/eKavachABHA"
 import { HmisMantraUwin } from "@/pages/MaternalChildHealth/HmisMantraUwin"
 import { BudgetUtilization } from "@/pages/DVDMS/BudgetUtilization"
 import { IndentRecieveIssue } from "@/pages/DVDMS/IndentRecieveIssue"
+import { FacilityEdl } from "@/pages/DVDMS/FacilityEdl"
 import GoldenCardDrive from "@/pages/AyushmanBharat/GoldenCardDrive"
 
 import { Invoices } from "@/pages/sales/Invoices"
@@ -140,6 +141,7 @@ function App() {
         <Route path="MaternalChildHealth/HmisMantraUwin" element={<HmisMantraUwin />} />
         <Route path="BudgetUtilization" element={<BudgetUtilization />} />
         <Route path="IndentRecieveIssue" element={<IndentRecieveIssue />} />
+        <Route path="FacilityEdl" element={<FacilityEdl />} />
         <Route path="GoldenCardDrive" element={<GoldenCardDrive />} />
         <Route path="/sales" element={<Invoices />} />
         <Route path="/sales/invoices" element={<Invoices />} />
