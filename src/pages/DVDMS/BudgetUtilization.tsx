@@ -341,7 +341,7 @@ export function BudgetUtilization() {
                 {sortedRows.map((row, index) => {
                   const rowAvailable = row.carryForward + row.allocated
                   const rowUtilization = rowAvailable !== 0 ? (row.utilized / rowAvailable) * 100 : 0
-                  return <tr key={`${row.budget}-${row.facility}-${(page - 1) * pageSize + index}`} className="border-b last:border-0">
+                  return <tr key={`${row.budget}-${row.facility}-${index}`} className="border-b last:border-0">
                     <td className="px-3 py-2 text-muted-foreground">{index + 1}</td>
                     <td className="px-3 py-2">{row.budget}</td><td className="px-3 py-2">{row.location}</td><td className="px-3 py-2">{row.facilityType}</td><td className="px-3 py-2 font-medium">{row.facility}</td>
                     <td className="px-3 py-2 text-right tabular-nums">{numberFormat.format(row.carryForward)}</td>
@@ -365,7 +365,6 @@ export function BudgetUtilization() {
                 <td className="px-3 py-3 text-right">{utilization.toFixed(2)}%</td>
               </tr></tfoot>
             </table>
-          </div>
           </div>
         </CardContent>
       </Card>
