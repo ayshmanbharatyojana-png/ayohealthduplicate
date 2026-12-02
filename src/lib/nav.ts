@@ -89,7 +89,7 @@ export const navItems: NavItem[] = [
     href: "/expenses",
     icon: DvdmsIcon,
     children: [
-      { label: "Indent Recieve Issue", href: "/expenses" },
+      { label: "Indent Recieve Issue", href: "/IndentRecieveIssue" },
       { label: "Facility EDL", href: "/expenses/categories" },
       { label: "Budget Utilization", href: "/BudgetUtilization" },
     ],
