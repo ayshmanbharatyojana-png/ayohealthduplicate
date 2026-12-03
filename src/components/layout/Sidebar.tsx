@@ -255,7 +255,7 @@ export function MobileSidebar() {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="inline-flex items-center justify-center rounded-xl border border-border/70 bg-background/80 p-2 shadow-sm transition-all hover:bg-primary/5 hover:text-primary"
+        className="inline-flex items-center justify-center rounded-xl border border-border/70 bg-background/80 p-2 shadow-sm"
         aria-label="Open navigation menu"
         aria-expanded={open}
       >
@@ -263,24 +263,25 @@ export function MobileSidebar() {
       </button>
 
       {open && (
-        <div className="fixed inset-0 z-[100] flex">
+        <div className="fixed inset-0 z-[100] isolate">
 
           {/* Background overlay */}
           <button
             type="button"
-            className="absolute inset-0 bg-black/50"
+            className="fixed inset-0 z-0 bg-black/50"
             onClick={() => setOpen(false)}
             aria-label="Close navigation menu"
           />
 
-          {/* Mobile navigation drawer */}
+          {/* Navigation drawer */}
           <aside
-            className="app-sidebar relative z-10 flex h-full w-72 max-w-[85vw] flex-col border-r bg-sidebar shadow-2xl"
+            className="app-sidebar fixed inset-y-0 left-0 z-10 flex h-dvh w-[min(18rem,85vw)] flex-col overflow-hidden border-r bg-sidebar shadow-2xl"
             role="dialog"
             aria-modal="true"
             aria-label="Mobile navigation"
           >
-            <div className="flex items-center justify-end border-b border-sidebar-border p-2">
+            {/* Close button */}
+            <div className="flex shrink-0 justify-end border-b border-sidebar-border p-2">
               <button
                 type="button"
                 onClick={() => setOpen(false)}
@@ -291,7 +292,8 @@ export function MobileSidebar() {
               </button>
             </div>
 
-            <div className="min-h-0 flex-1">
+            {/* Navigation content */}
+            <div className="flex min-h-0 flex-1 flex-col overflow-hidden">
               <NavContent onNavigate={() => setOpen(false)} />
             </div>
           </aside>
