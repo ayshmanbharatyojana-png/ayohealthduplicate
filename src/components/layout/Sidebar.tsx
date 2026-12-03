@@ -297,7 +297,7 @@ export function MobileSidebar() {
 
             {/* Navigation content */}
             <div className="flex min-h-0 flex-1 flex-col overflow-hidden">
-              <NavContent onNavigate={() => setOpen(false)} />
+              <NavContent />
             </div>
           </aside>
         </div>
