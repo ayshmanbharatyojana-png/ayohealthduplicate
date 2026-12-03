@@ -246,6 +246,7 @@ export function Sidebar() {
 }
 
 
+
 // Mobile sidebar drawer.
 export function MobileSidebar() {
   const [open, setOpen] = useState(false)
@@ -263,39 +264,42 @@ export function MobileSidebar() {
       </button>
 
       {open && (
-  <div className="fixed inset-0 z-[9999]">
-    {/* Outside area: clicking here closes the sidebar */}
-    <button
-      type="button"
-      className="absolute inset-0 z-0 h-full w-full cursor-default bg-black/50"
-      onClick={() => setOpen(false)}
-      aria-label="Close navigation menu"
-    />
+        <div className="fixed inset-0 z-[9999]">
+          {/* Clicking outside closes the sidebar */}
+          <button
+            type="button"
+            className="absolute inset-0 z-0 h-full w-full bg-black/50"
+            onClick={() => setOpen(false)}
+            aria-label="Close navigation menu"
+          />
 
-    {/* Sidebar: clicks inside do not close it */}
-    <aside
-      className="app-sidebar absolute inset-y-0 left-0 z-10 flex h-dvh w-[min(18rem,85vw)] flex-col overflow-hidden border-r bg-sidebar shadow-2xl"
-      role="dialog"
-      aria-modal="true"
-      aria-label="Mobile navigation"
-    >
-      <div className="flex shrink-0 justify-end border-b border-sidebar-border p-2">
-        <button
-          type="button"
-          onClick={() => setOpen(false)}
-          className="rounded-md p-2 hover:bg-muted"
-          aria-label="Close navigation menu"
-        >
-          <X className="size-5" />
-        </button>
-      </div>
+          {/* Sidebar drawer */}
+          <aside
+            className="app-sidebar absolute inset-y-0 left-0 z-10 flex h-dvh w-[min(18rem,85vw)] flex-col overflow-hidden border-r bg-sidebar shadow-2xl"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Mobile navigation"
+          >
+            <div className="flex shrink-0 justify-end border-b border-sidebar-border p-2">
+              <button
+                type="button"
+                onClick={() => setOpen(false)}
+                className="rounded-md p-2 hover:bg-muted"
+                aria-label="Close navigation menu"
+              >
+                <X className="size-5" />
+              </button>
+            </div>
 
-      <div className="flex min-h-0 flex-1 flex-col overflow-hidden">
-        <NavContent />
-      </div>
-    </aside>
-  </div>
-)}
+            <div className="min-h-0 flex-1 overflow-y-auto">
+              <NavContent />
+            </div>
+          </aside>
+        </div>
+      )}
+    </div>
+  )
+}
 
 
 // Mobile sidebar.
