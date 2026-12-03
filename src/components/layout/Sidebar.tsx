@@ -263,7 +263,9 @@ export function MobileSidebar() {
       </button>
 
       {open && (
-        <div className="fixed inset-0 z-[100] isolate">
+        <div className="fixed inset-0 z-[100] isolate"
+             onClick={() => setOpen(false)}
+        >
 
           {/* Background overlay */}
           <button
@@ -275,6 +277,7 @@ export function MobileSidebar() {
 
           {/* Navigation drawer */}
           <aside
+            onClick={(event) => event.stopPropagation()}
             className="app-sidebar fixed inset-y-0 left-0 z-10 flex h-dvh w-[min(18rem,85vw)] flex-col overflow-hidden border-r bg-sidebar shadow-2xl"
             role="dialog"
             aria-modal="true"
