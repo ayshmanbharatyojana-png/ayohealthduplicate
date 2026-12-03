@@ -263,25 +263,22 @@ export function MobileSidebar() {
       </button>
 
       {open && (
-  <div
-    className="fixed inset-0 z-[9999]"
-    onClick={(event) => {
-      if (event.target === event.currentTarget) {
-        setOpen(false)
-      }
-    }}
-  >
-    {/* Background overlay */}
-    <div className="absolute inset-0 bg-black/50" />
+  <div className="fixed inset-0 z-[9999]">
+    {/* Outside area: clicking here closes the sidebar */}
+    <button
+      type="button"
+      className="absolute inset-0 z-0 h-full w-full cursor-default bg-black/50"
+      onClick={() => setOpen(false)}
+      aria-label="Close navigation menu"
+    />
 
-    {/* Mobile navigation drawer */}
+    {/* Sidebar: clicks inside do not close it */}
     <aside
       className="app-sidebar absolute inset-y-0 left-0 z-10 flex h-dvh w-[min(18rem,85vw)] flex-col overflow-hidden border-r bg-sidebar shadow-2xl"
       role="dialog"
       aria-modal="true"
       aria-label="Mobile navigation"
     >
-      {/* Close button */}
       <div className="flex shrink-0 justify-end border-b border-sidebar-border p-2">
         <button
           type="button"
@@ -293,7 +290,6 @@ export function MobileSidebar() {
         </button>
       </div>
 
-      {/* Navigation content */}
       <div className="flex min-h-0 flex-1 flex-col overflow-hidden">
         <NavContent />
       </div>
