@@ -13,7 +13,7 @@ import {
   UpkskIcon,
   ArogyaMelaIcon,
   AbhaIcon,
-  MedleaprIcon,
+  MedleparIcon,
   NpcbIcon,
   SettingsPortalIcon,
   IntegrationsIcon,
@@ -152,7 +152,7 @@ export const navItems: NavItem[] = [
   {
     label: "Medico-Legal Services",
     href: "/MedleaprDashboard",
-    icon: MedleaprIcon,
+    icon: MedleparIcon,
     children: [
       { label: "Post Martem", href: "/tax/tds" },
       { label: "Medico Legal", href: "/tax/tds/deductors" },
