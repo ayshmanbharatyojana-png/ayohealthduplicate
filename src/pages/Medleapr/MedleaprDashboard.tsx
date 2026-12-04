@@ -1,9 +1,8 @@
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import {
   ResponsiveContainer, LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip,
   Legend, BarChart, Bar, PieChart, Pie, Cell, LabelList
 } from "recharts";
-import reportCsv from "../../data/MedleparConsolidatedReport.csv?raw";
 
 type RawRow = {
   "MLC/PMR Create Date": string;
@@ -36,7 +35,6 @@ const parseCsv = (text: string): RawRow[] => {
     return Object.fromEntries(headers.map((header, i) => [header, values[i] ?? ""])) as RawRow;
   });
 };
-const rows = parseCsv(reportCsv);
 const COLORS = ["#16a34a", "#f59e0b", "#ef4444", "#64748b"];
 const shortDate = (value: string) => {
   const d = new Date(value + "T00:00:00");
@@ -61,6 +59,11 @@ const toISO = (value: string | Date) => {
 const numberOf = (value: string | number) => Number(value) || 0;
 
 export function MedleaprDashboard() {
+  const [rows, setRows] = useState<RawRow[]>([]);
+  const [, setCsvLoading] = useState(true);
+  const [, setCsvError] = useState("");
+
+
   const validDates = rows.map(r => parseDate(r["MLC/PMR Create Date"])).filter(Boolean) as Date[];
   const minDate = validDates.length ? new Date(Math.min(...validDates.map(d => d.getTime()))) : new Date();
   const maxDate = validDates.length ? new Date(Math.max(...validDates.map(d => d.getTime()))) : new Date();
@@ -68,6 +71,44 @@ export function MedleaprDashboard() {
   const [toDate, setToDate] = useState(toISO(maxDate));
   const [reportType, setReportType] = useState("All");
   const [status, setStatus] = useState("All");
+    useEffect(() => {
+    let cancelled = false;
+
+    fetch(`${import.meta.env.BASE_URL}data/MedleaprConsolidatedReport.csv`)
+      .then(response => {
+        if (!response.ok) {
+          throw new Error(`CSV loading failed: ${response.status}`);
+        }
+        return response.text();
+      })
+      .then(text => {
+        if (cancelled) return;
+
+        const parsed = parseCsv(text);
+        setRows(parsed);
+
+        const dates = parsed
+          .map(r => parseDate(r["MLC/PMR Create Date"]))
+          .filter(Boolean) as Date[];
+
+        if (dates.length) {
+          setFromDate(toISO(new Date(Math.min(...dates.map(d => d.getTime())))));
+          setToDate(toISO(new Date(Math.max(...dates.map(d => d.getTime())))));
+        }
+
+        setCsvLoading(false);
+      })
+      .catch(error => {
+        if (!cancelled) {
+          setCsvError(error.message || "Unable to load CSV");
+          setCsvLoading(false);
+        }
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const filtered = useMemo(() => rows.filter(r => {
     const d = parseDate(r["MLC/PMR Create Date"]);
