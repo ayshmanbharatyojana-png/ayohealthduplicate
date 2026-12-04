@@ -14,7 +14,7 @@ import { BudgetUtilization } from "@/pages/DVDMS/BudgetUtilization"
 import { IndentRecieveIssue } from "@/pages/DVDMS/IndentRecieveIssue"
 import { DvdmsDashboard } from "@/pages/DVDMS/DvdmsDashboard"
 import { FacilityEdl } from "@/pages/DVDMS/FacilityEdl"
-import { MedleaprDashboard} from "@/pages/Medleapr/Medleapr"
+import { MedleaprDashboard} from "@/pages/Medleapr/MedleaprDashboard"
 import GoldenCardDrive from "@/pages/AyushmanBharat/GoldenCardDrive"
 
 import { Invoices } from "@/pages/sales/Invoices"
