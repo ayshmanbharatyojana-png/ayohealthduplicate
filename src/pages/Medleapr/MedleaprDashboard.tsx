@@ -1,3 +1,4 @@
+import { useTheme } from "@/components/layout/ThemeProvider";
 import { useEffect, useMemo, useState } from "react";
 import {
   ResponsiveContainer, ComposedChart, Line, BarChart, Bar,
@@ -68,7 +69,8 @@ export function MedleaprDashboard() {
   const [rows,setRows] = useState<RawRow[]>([]);
   const [loading,setLoading] = useState(true);
   const [error,setError] = useState("");
-  const [dark] = useState(false);
+  const { theme } = useTheme();
+  const dark = theme === "dark";
   const [fromDate,setFromDate] = useState("");
   const [toDate,setToDate] = useState("");
   const [reportType,setReportType] = useState("All");
