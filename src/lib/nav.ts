@@ -153,7 +153,6 @@ export const navItems: NavItem[] = [
     label: "Medico-Legal Services",
     href: "/MedleaprDashboard",
     icon: MedleparIcon,
-    ],
   },
 
   {
