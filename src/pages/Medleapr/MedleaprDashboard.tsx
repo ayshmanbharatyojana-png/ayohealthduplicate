@@ -5,8 +5,7 @@ import {
   LabelList
 } from "recharts";
 import {
-  LayoutDashboard, Building2, Stethoscope, FileText, Files,
-  Download, Settings, Sun, Moon, CalendarDays, Filter, RotateCcw,
+  Download, Sun, Moon, CalendarDays, Filter, RotateCcw,
   Printer, Activity, Users, CheckCircle2, Clock3,
   XCircle, BriefcaseMedical
 } from "lucide-react";
