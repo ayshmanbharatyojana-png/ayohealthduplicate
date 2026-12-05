@@ -5,7 +5,7 @@ import {
   LabelList
 } from "recharts";
 import {
-  Download, Sun, Moon, CalendarDays, Filter, RotateCcw,
+  Download, CalendarDays, Filter, RotateCcw,
   Printer, Activity, Users, CheckCircle2, Clock3,
   XCircle, BriefcaseMedical
 } from "lucide-react";
@@ -68,7 +68,7 @@ export function MedleaprDashboard() {
   const [rows,setRows] = useState<RawRow[]>([]);
   const [loading,setLoading] = useState(true);
   const [error,setError] = useState("");
-  const [dark,setDark] = useState(false);
+  const [dark] = useState(false);
   const [fromDate,setFromDate] = useState("");
   const [toDate,setToDate] = useState("");
   const [reportType,setReportType] = useState("All");
