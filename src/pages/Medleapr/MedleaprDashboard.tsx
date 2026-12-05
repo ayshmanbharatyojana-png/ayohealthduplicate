@@ -166,7 +166,6 @@ export function MedleaprDashboard() {
           <div><h1 className="ml-title">Medleapr – Medico-Legal Report Analytics</h1><div className="ml-subtitle">Ayodhya District · Executive overview</div></div>
           <div className="ml-actions">
             <div className="ml-period"><CalendarDays size={18}/><div>REPORTING PERIOD<strong>{fromDate?shortDate(fromDate):"—"} – {toDate?shortDate(toDate):"—"}</strong></div></div>
-            <button className="ml-btn" onClick={()=>setDark(!dark)}>{dark?<Sun size={15}/>:<Moon size={15}/>} {dark?"Light":"Dark"}</button>
             <button className="ml-btn" onClick={exportCsv}><Download size={15}/> Export</button>
             <button className="ml-btn primary" onClick={()=>window.print()}><Printer size={15}/> Print / PDF</button>
           </div>
