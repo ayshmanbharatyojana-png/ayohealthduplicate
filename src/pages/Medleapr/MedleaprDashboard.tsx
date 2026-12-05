@@ -5,7 +5,7 @@ import {
   LabelList
 } from "recharts";
 import {
-  Scale, LayoutDashboard, Building2, Stethoscope, FileText, Files,
+  LayoutDashboard, Building2, Stethoscope, FileText, Files,
   Download, Settings, Sun, Moon, CalendarDays, Filter, RotateCcw,
   Printer, Activity, Users, CheckCircle2, Clock3,
   XCircle, BriefcaseMedical
@@ -147,10 +147,6 @@ export function MedleaprDashboard() {
     const a=document.createElement("a");a.href=url;a.download="Medleapr_Filtered_Report.csv";a.click();URL.revokeObjectURL(url);
   };
 
-  const nav = [
-    [LayoutDashboard,"Dashboard"],[Building2,"Institute Wise"],[Stethoscope,"Doctor Wise"],
-    [FileText,"Case Details"],[Files,"Reports"],[Download,"Download"],[Settings,"Settings"]
-  ] as const;
   return <div className={`medleapr-shell ${dark?"dark":""}`}>
     <style>{`
       .medleapr-shell{--bg:#f2f6fb;--surface:#fff;--surface-alt:#f8fafd;--ink:#102744;--muted:#71829a;--line:#e2eaf3;--nav:#09243d;--nav2:#103a58;--blue:#1765a8;--teal:#0ba99b;--shadow:0 5px 18px rgba(16,43,72,.075);min-height:100vh;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
