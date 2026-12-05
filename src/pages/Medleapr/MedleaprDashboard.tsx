@@ -1,14 +1,14 @@
-import React, { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
-  ResponsiveContainer, ComposedChart, LineChart, Line, BarChart, Bar,
+  ResponsiveContainer, ComposedChart, Line, BarChart, Bar,
   XAxis, YAxis, CartesianGrid, Tooltip, Legend, PieChart, Pie, Cell,
   LabelList
 } from "recharts";
 import {
   Scale, LayoutDashboard, Building2, Stethoscope, FileText, Files,
   Download, Settings, Sun, Moon, CalendarDays, Filter, RotateCcw,
-  Printer, ChevronDown, Activity, Users, CheckCircle2, Clock3,
-  XCircle, BriefcaseMedical, Menu
+  Printer, Activity, Users, CheckCircle2, Clock3,
+  XCircle, BriefcaseMedical
 } from "lucide-react";
 
 type RawRow = {
@@ -70,7 +70,6 @@ export function MedleaprDashboard() {
   const [loading,setLoading] = useState(true);
   const [error,setError] = useState("");
   const [dark,setDark] = useState(false);
-  const [sidebarOpen,setSidebarOpen] = useState(false);
   const [fromDate,setFromDate] = useState("");
   const [toDate,setToDate] = useState("");
   const [reportType,setReportType] = useState("All");
