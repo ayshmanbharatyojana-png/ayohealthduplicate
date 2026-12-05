@@ -153,11 +153,6 @@ export const navItems: NavItem[] = [
     label: "Medico-Legal Services",
     href: "/MedleaprDashboard",
     icon: MedleparIcon,
-    children: [
-      { label: "Post Martem", href: "/tax/tds" },
-      { label: "Medico Legal", href: "/tax/tds/deductors" },
-      { label: "Doctor wise Status", href: "/tax/tds/deductees" },
-      { label: "Facility Doctor", href: "/tax/tds-returns" },
     ],
   },
 
