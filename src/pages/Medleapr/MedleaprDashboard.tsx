@@ -166,11 +166,6 @@ export function MedleaprDashboard() {
       @media print{.ml-sidebar,.ml-actions,.ml-filters{display:none!important}.ml-layout{display:block}.ml-main{padding:0}.medleapr-shell{background:#fff!important;color:#102744!important}.ml-panel,.ml-kpi{break-inside:avoid;box-shadow:none}.ml-grid-main,.ml-lower{break-inside:avoid}}
     `}</style>
     <div className="ml-layout">
-      <aside className="ml-sidebar">
-        <div className="ml-brand"><div className="ml-brand-mark"><Scale size={29}/></div><div className="ml-brand-name">Medleapr</div><div className="ml-brand-sub">Medico-Legal Analytics</div></div>
-        <nav className="ml-nav">{nav.map(([Icon,label],i)=><button key={label} className={i===0?"active":""} type="button"><Icon size={17}/><span>{label}</span></button>)}</nav>
-        <div className="ml-sidebar-foot">AYODHYA DISTRICT<br/>Medico-Legal Reporting Analytics</div>
-      </aside>
       <main className="ml-main">
         <header className="ml-header">
           <div><h1 className="ml-title">Medleapr – Medico-Legal Report Analytics</h1><div className="ml-subtitle">Ayodhya District · Executive overview</div></div>
