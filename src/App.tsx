@@ -16,6 +16,7 @@ import { DvdmsDashboard } from "@/pages/DVDMS/DvdmsDashboard"
 import { FacilityEdl } from "@/pages/DVDMS/FacilityEdl"
 import { MedleaprDashboard} from "@/pages/Medleapr/MedleaprDashboard"
 import BirthDose from "@/pages/MaternalChildHealth/BirthDose"
+import JsyPayment from "@/pages/MaternalChildHealth/JsyPayment"
 import GoldenCardDrive from "@/pages/AyushmanBharat/GoldenCardDrive"
 
 import { Invoices } from "@/pages/sales/Invoices"
@@ -149,6 +150,7 @@ function App() {
         <Route path="GoldenCardDrive" element={<GoldenCardDrive />} />
         <Route path="MedleaprDashboard" element={<MedleaprDashboard />} />
         <Route path="MaternalChildHealth/BirthDose" element={<BirthDose />} />
+        <Route path="MaternalChildHealth/JsyPayment" element={<JsyPayment />} />
         <Route path="/sales" element={<Invoices />} />
         <Route path="/sales/invoices" element={<Invoices />} />
         <Route path="/sales/invoices/:id" element={<InvoiceDetail />} />
