@@ -157,6 +157,42 @@ function ChartTooltip({ active, payload, label }: any) {
   );
 }
 
+
+function PaymentRateBubble(props: any) {
+  const { x, y, width, payload } = props;
+  if (x == null || y == null || width == null || !payload) return null;
+  const rate = Number(payload.paymentRate) || 0;
+  const label = `${rate.toFixed(1)}%`;
+  const bubbleWidth = 72;
+  const bubbleHeight = 29;
+  const centerX = Number(x) + Number(width) / 2;
+  const centerY = Math.max(bubbleHeight / 2 + 3, Number(y) - 37);
+
+  return (
+    <g>
+      <ellipse
+        cx={centerX}
+        cy={centerY}
+        rx={bubbleWidth / 2}
+        ry={bubbleHeight / 2}
+        fill="#e9d5ff"
+        stroke="#7c3aed"
+        strokeWidth={2}
+      />
+      <text
+        x={centerX}
+        y={centerY + 4}
+        textAnchor="middle"
+        fontSize={11}
+        fontWeight={700}
+        fill="#075985"
+      >
+        {label}
+      </text>
+    </g>
+  );
+}
+
 export default function JsyPaymentReviewDashboard() {
   const [allRows, setAllRows] = useState<RowData[]>([]);
   const [error, setError] = useState("");
@@ -280,7 +316,13 @@ export default function JsyPaymentReviewDashboard() {
       map.set(r.Unit, current);
     });
     return [...map.entries()]
-      .map(([name, values]) => ({ name, ...values }))
+      .map(([name, values]) => ({
+        name,
+        ...values,
+        paymentRate: values.totalDelivery
+          ? (values.paymentDone / values.totalDelivery) * 100
+          : 0,
+      }))
       .sort((a, b) => a.totalDelivery - b.totalDelivery);
   }, [chartRows]);
 
@@ -468,7 +510,7 @@ export default function JsyPaymentReviewDashboard() {
           <ResponsiveContainer width="100%" height="100%">
             <BarChart
               data={unitChartData}
-              margin={{ top: 22, right: 35, left: 12, bottom: 8 }}
+              margin={{ top: 48, right: 35, left: 12, bottom: 8 }}
               barGap={3}
             >
               <CartesianGrid strokeDasharray="3 3" vertical={false} />
@@ -477,7 +519,8 @@ export default function JsyPaymentReviewDashboard() {
               <Tooltip content={<ChartTooltip />} />
               <Legend />
               <Bar dataKey="totalDelivery" name="Total Delivery" fill={COLORS.blue} radius={[4,4,0,0]}>
-                <LabelList dataKey="totalDelivery" position="top" formatter={(v: any) => fmt(Number(v) || 0)} />
+                <LabelList dataKey="totalDelivery" position="insideTop" fill="#ffffff" formatter={(v: any) => fmt(Number(v) || 0)} />
+                <LabelList dataKey="totalDelivery" content={<PaymentRateBubble />} />
               </Bar>
               <Bar dataKey="paymentDone" name="Payment Done" fill={COLORS.green} radius={[4,4,0,0]}>
                 <LabelList dataKey="paymentDone" position="top" formatter={(v: any) => fmt(Number(v) || 0)} />
