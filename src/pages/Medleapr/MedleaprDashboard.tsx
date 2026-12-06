@@ -116,11 +116,26 @@ export function MedleaprDashboard() {
   const percent = (n:number) => totalCases ? `${(n/totalCases*100).toFixed(1)}%` : "0.0%";
 
   const monthlyData = useMemo(() => {
-    const map = new Map<string,number>();
-    filtered.forEach(r => { const d=parseDate(r["MLC/PMR Create Date"]); if(d){const k=monthKey(d);map.set(k,(map.get(k)||0)+count(r["Total Cases"]));}});
-    let running=0;
-    return [...map].sort(([a],[b])=>a.localeCompare(b)).map(([key,cases])=>{running+=cases;return {month:monthLabel(key),cases,cumulative:running};});
-  },[filtered]);
+    const map = new Map<string, { frozen: number; pending: number; cancelled: number; other: number; cases: number }>();
+    filtered.forEach(r => {
+      const d = parseDate(r["MLC/PMR Create Date"]);
+      if (!d) return;
+      const key = monthKey(d);
+      const item = map.get(key) || { frozen: 0, pending: 0, cancelled: 0, other: 0, cases: 0 };
+      const value = count(r["Total Cases"]);
+      item.cases += value;
+      if (r["Report Frozen/Pending"] === "Frozen") item.frozen += value;
+      else if (r["Report Frozen/Pending"] === "Under Process") item.pending += value;
+      else if (r["Report Frozen/Pending"] === "Cancel") item.cancelled += value;
+      else item.other += value;
+      map.set(key, item);
+    });
+    let running = 0;
+    return [...map].sort(([a], [b]) => a.localeCompare(b)).map(([key, item]) => {
+      running += item.cases;
+      return { month: monthLabel(key), ...item, cumulative: running };
+    });
+  }, [filtered]);
   const instituteData = useMemo(() => {
     const map = new Map<string, { cases: number; frozen: number; pending: number; cancelled: number; other: number }>();
     filtered.forEach(r => {
@@ -217,14 +232,17 @@ export function MedleaprDashboard() {
         <div className="ml-section-head"><h2>Performance overview</h2><span>Monthly activity · cumulative progress · distribution</span></div>
         <section className="ml-grid-main">
           <div className="ml-panel"><div className="ml-panel-head"><div><h3>Monthly Case Trend (MLR + PMR)</h3><p>Monthly case volume with progressive cumulative total</p></div><span className="ml-chip">TREND ANALYSIS</span></div>
-            <div className="ml-chart"><ResponsiveContainer width="100%" height="100%"><ComposedChart data={monthlyData} margin={{top:18,right:18,left:0,bottom:3}}>
+            <div className="ml-chart"><ResponsiveContainer width="100%" height="100%"><ComposedChart data={monthlyData} margin={{top:24,right:24,left:0,bottom:3}}>
               <CartesianGrid strokeDasharray="3 3" stroke="var(--line)"/><XAxis dataKey="month" tick={{fontSize:10,fill:"var(--muted)"}}/><YAxis yAxisId="left" tick={{fontSize:10,fill:"var(--muted)"}} allowDecimals={false}/><YAxis yAxisId="right" orientation="right" tick={{fontSize:10,fill:"#0ba99b"}} allowDecimals={false}/><Tooltip contentStyle={{background:"var(--surface)",border:"1px solid var(--line)",borderRadius:10,color:"var(--ink)"}}/><Legend wrapperStyle={{fontSize:10}}/>
-              <Bar yAxisId="left" dataKey="cases" name="Cases (Monthly)" fill="#277bc0" radius={[6,6,0,0]} maxBarSize={35}><LabelList dataKey="cases" position="top" style={{fontSize:9,fill:"var(--ink)",fontWeight:700}}/></Bar>
-              <Line yAxisId="right" type="monotone" dataKey="cumulative" name="Cumulative Cases" stroke="#0ba99b" strokeWidth={3} dot={{r:3,fill:"#0ba99b",stroke:"#fff",strokeWidth:1}}/>
+              <Bar yAxisId="left" dataKey="frozen" name="Frozen" stackId="monthly" fill="#17a66a" maxBarSize={35}><LabelList dataKey="frozen" position="center" style={{fontSize:9,fill:"#fff",fontWeight:700}}/></Bar>
+              <Bar yAxisId="left" dataKey="pending" name="Pending" stackId="monthly" fill="#f2a33a" maxBarSize={35}><LabelList dataKey="pending" position="center" style={{fontSize:9,fill:"#fff",fontWeight:700}}/></Bar>
+              <Bar yAxisId="left" dataKey="cancelled" name="Cancelled" stackId="monthly" fill="#e45462" maxBarSize={35}><LabelList dataKey="cancelled" position="center" style={{fontSize:9,fill:"#fff",fontWeight:700}}/></Bar>
+              <Bar yAxisId="left" dataKey="other" name="Other" stackId="monthly" fill="#8b98aa" maxBarSize={35}><LabelList dataKey="other" position="center" style={{fontSize:9,fill:"#fff",fontWeight:700}}/></Bar>
+              <Line yAxisId="right" type="monotone" dataKey="cumulative" name="Cumulative Cases" stroke="#0ba99b" strokeWidth={3} dot={{r:3,fill:"#0ba99b",stroke:"#fff",strokeWidth:1}}><LabelList dataKey="cumulative" position="top" style={{fontSize:8,fill:"#0ba99b",fontWeight:700}}/></Line>
             </ComposedChart></ResponsiveContainer></div>
           </div>
           <div className="ml-panel"><div className="ml-panel-head"><div><h3>Case Status Distribution</h3><p>Cases grouped by report status</p></div><span className="ml-chip">STATUS MIX</span></div>
-            <div className="ml-status"><div className="ml-donut"><ResponsiveContainer width="100%" height="100%"><PieChart><Pie data={statusData} dataKey="value" nameKey="name" innerRadius={48} outerRadius={68} paddingAngle={3} stroke="none">{statusData.map((x,i)=><Cell key={x.name} fill={COLORS[i%COLORS.length]}/>)}</Pie><Tooltip formatter={(v:any)=>money(Number(v))}/></PieChart></ResponsiveContainer></div>
+            <div className="ml-status"><div className="ml-donut"><ResponsiveContainer width="100%" height="100%"><PieChart><Pie data={statusData} dataKey="value" nameKey="name" innerRadius={48} outerRadius={68} paddingAngle={3} stroke="none" label={({value}: any) => value ? money(Number(value)) : ""} labelLine={{stroke:"var(--muted)",strokeWidth:1}}>{statusData.map((x,i)=><Cell key={x.name} fill={COLORS[i%COLORS.length]}/>)}</Pie><Tooltip formatter={(v:any)=>money(Number(v))}/></PieChart></ResponsiveContainer></div>
               <div className="ml-status-list">{statusData.map((x,i)=><div className="ml-status-row" key={x.name}><span className="ml-status-label"><i className="ml-status-dot" style={{background:COLORS[i%COLORS.length]}}/>{x.name}</span><strong>{money(x.value)} <span style={{color:"var(--muted)",fontWeight:500}}>({percent(x.value)})</span></strong></div>)}</div>
             </div>
           </div>
