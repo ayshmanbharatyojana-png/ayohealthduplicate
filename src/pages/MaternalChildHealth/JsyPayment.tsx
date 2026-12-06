@@ -108,6 +108,7 @@ export default function JsyPaymentReviewDashboard() {
   const [unit, setUnit] = useState("All Units");
   const [facility, setFacility] = useState("All Facilities");
   const [search, setSearch] = useState("");
+  const [facilityStart, setFacilityStart] = useState(0);
 
   useEffect(() => {
     let cancelled = false;
@@ -168,11 +169,24 @@ export default function JsyPaymentReviewDashboard() {
     return [...map.values()].sort((a,b) => monthDate(a.month)-monthDate(b.month));
   }, [filtered]);
 
-  const facilityData = useMemo(() => {
-    const map = new Map<string, number>();
-    filtered.forEach(r => map.set(r["Health Facility Name"], (map.get(r["Health Facility Name"]) || 0) + r["Total Delivery"]));
-    return [...map.entries()].map(([name, total]) => ({ name, total })).sort((a,b) => b.total-a.total).slice(0,10).reverse();
+  const facilityDataAll = useMemo(() => {
+    const map = new Map<string, { name: string; notPaid: number; proposal: number; paid: number; total: number }>();
+    filtered.forEach(r => {
+      const name = r["Health Facility Name"];
+      const v = map.get(name) || { name, notPaid: 0, proposal: 0, paid: 0, total: 0 };
+      v.notPaid += r["Not Paid"];
+      v.proposal += r["Proposal Initiated"];
+      v.paid += r["Payment Completed"];
+      v.total += r["Total Delivery"];
+      map.set(name, v);
+    });
+    return [...map.values()].sort((a,b) => b.total-a.total);
   }, [filtered]);
+  const FACILITY_PAGE_SIZE = 12;
+  const facilityMaxStart = Math.max(0, facilityDataAll.length - FACILITY_PAGE_SIZE);
+  const facilityData = useMemo(() => facilityDataAll
+    .slice(facilityStart, facilityStart + FACILITY_PAGE_SIZE).reverse(), [facilityDataAll, facilityStart]);
+  useEffect(() => { setFacilityStart(0); }, [fromMonth, toMonth, status, unit, facility]);
 
   const visibleRows = useMemo(() => filtered.filter(r =>
     TABLE_COLUMNS.map(c => String(r[c] ?? "")).join(" ").toLowerCase().includes(search.toLowerCase())
@@ -220,7 +234,19 @@ export default function JsyPaymentReviewDashboard() {
       <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm"><h2 className="mb-2 font-semibold">Month-wise Delivery & Payment Trend</h2><div className="h-[420px]"><ResponsiveContainer width="100%" height="100%"><LineChart data={monthlyData} margin={{top:30,right:20,left:10,bottom:8}}><CartesianGrid strokeDasharray="3 3"/><XAxis dataKey="month" tick={{fontSize:10}}/><YAxis/><Tooltip content={<Tip/>}/><Legend/><Line type="monotone" dataKey="total" name="Total Delivery" stroke={COLORS.blue} strokeWidth={2.5} dot={{r:4}}><LabelList dataKey="total" position="top" formatter={(v:any)=>fmt(Number(v)||0)} fill={COLORS.blue} fontSize={10} fontWeight={700}/></Line><Line type="monotone" dataKey="paid" name="Payment Done" stroke={COLORS.green} strokeWidth={2.5} dot={{r:4}}><LabelList dataKey="paid" position="bottom" formatter={(v:any)=>fmt(Number(v)||0)} fill={COLORS.green} fontSize={10} fontWeight={700}/></Line></LineChart></ResponsiveContainer></div></div>
     </section>
 
-    <section className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm"><h2 className="mb-3 font-semibold">Top 10 Health Facilities by Total Delivery</h2><div className="h-[390px]"><ResponsiveContainer width="100%" height="100%"><BarChart data={facilityData} layout="vertical" margin={{top:8,right:35,left:20,bottom:8}}><CartesianGrid strokeDasharray="3 3" horizontal={false}/><XAxis type="number"/><YAxis type="category" dataKey="name" width={155} tick={{fontSize:10}}/><Tooltip content={<Tip/>}/><Bar dataKey="total" name="Total Delivery" fill={COLORS.teal} radius={[0,4,4,0]}><LabelList dataKey="total" position="right" formatter={(v:any)=>fmt(Number(v)||0)}/></Bar></BarChart></ResponsiveContainer></div></section>
+    <section className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
+        <div><h2 className="font-semibold">All Health Facilities — JSY Payment Status</h2><p className="mt-1 text-xs text-slate-500">Stacked delivery counts by facility: Not Paid, Proposal Initiated and Payment Done</p></div>
+        <div className="text-xs font-semibold text-slate-600">{facilityDataAll.length} facilities · {facilityDataAll.length ? `Showing ${facilityStart + 1}–${Math.min(facilityStart + FACILITY_PAGE_SIZE, facilityDataAll.length)}` : "No facilities"}</div>
+      </div>
+      <div className="mb-3 flex items-center gap-3 rounded-lg bg-slate-50 px-3 py-2">
+        <span className="whitespace-nowrap text-xs font-semibold text-slate-600">Facility slider</span>
+        <input aria-label="Scroll through health facilities" type="range" min={0} max={facilityMaxStart} step={1} value={Math.min(facilityStart, facilityMaxStart)} onChange={e=>setFacilityStart(Number(e.target.value))} disabled={facilityMaxStart===0} className="w-full cursor-pointer accent-blue-700" />
+        <span className="min-w-[74px] text-right text-xs tabular-nums text-slate-500">{facilityDataAll.length ? `${facilityStart + 1}/${facilityDataAll.length}` : "0/0"}</span>
+      </div>
+      <div className="h-[470px]"><ResponsiveContainer width="100%" height="100%"><BarChart data={facilityData} layout="vertical" margin={{top:8,right:55,left:24,bottom:8}}><CartesianGrid strokeDasharray="3 3" horizontal={false}/><XAxis type="number"/><YAxis type="category" dataKey="name" width={170} tick={{fontSize:10}}/><Tooltip content={<Tip/>}/><Legend/><Bar dataKey="notPaid" name="Not Paid" stackId="payment" fill="#f59e0b"><LabelList dataKey="notPaid" position="center" formatter={(v:any)=>Number(v)>0?fmt(Number(v)):""} fill="#422006" fontSize={9}/></Bar><Bar dataKey="proposal" name="Proposal Initiated" stackId="payment" fill="#3b82f6"><LabelList dataKey="proposal" position="center" formatter={(v:any)=>Number(v)>0?fmt(Number(v)):""} fill="#ffffff" fontSize={9}/></Bar><Bar dataKey="paid" name="Payment Done" stackId="payment" fill="#159b78" radius={[0,4,4,0]}><LabelList dataKey="paid" position="center" formatter={(v:any)=>Number(v)>0?fmt(Number(v)):""} fill="#ffffff" fontSize={9}/></Bar></BarChart></ResponsiveContainer></div>
+      <p className="mt-2 text-xs text-slate-500">Use the slider to move through every facility. The stacked bar segments show the absolute number in each payment category.</p>
+    </section>
 
     <section className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-3"><div><h2 className="font-semibold">Complete Facility-Month Spill Table</h2><p className="mt-1 text-xs text-slate-500">All 10 source columns · all filtered rows · no pagination</p></div><div className="flex gap-2"><input value={search} onChange={e=>setSearch(e.target.value)} placeholder="Search table…" className="w-56 rounded-lg border border-slate-300 px-3 py-2 text-sm"/><button onClick={exportCsv} className="rounded-lg border border-slate-300 px-3 py-2 text-sm font-semibold">Export CSV</button></div></div>
