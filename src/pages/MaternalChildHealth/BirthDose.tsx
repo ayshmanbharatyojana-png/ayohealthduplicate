@@ -19,7 +19,14 @@ const COLORS: Record<string, string> = {
 
 const formatNumber = (value: number) =>
   new Intl.NumberFormat("en-IN", { maximumFractionDigits: 0 }).format(value);
-const asNumber = (value: unknown) => Number(value ?? 0) || 0;
+const asNumber = (value: unknown) => {
+  if (typeof value === "number") return Number.isFinite(value) ? value : 0;
+  // Accept values such as "1,234", " 123 " and "123.0" from Excel-exported CSVs.
+  const cleaned = String(value ?? "").trim().replace(/,/g, "").replace(/%$/, "");
+  if (!cleaned) return 0;
+  const parsed = Number(cleaned);
+  return Number.isFinite(parsed) ? parsed : 0;
+};
 
 // CSV parser supports quoted fields, commas inside quoted values and escaped quotes.
 function parseCSV(text: string): DataRow[] {
@@ -82,7 +89,7 @@ const tooltipContent = ({ active, payload, label }: any) => {
   );
 };
 
-export default function BirthDoseDashboard() {
+export function BirthDose() {
   const [rows, setRows] = useState<DataRow[]>([]);
   const [loadError, setLoadError] = useState("");
   const [fromMonth, setFromMonth] = useState("");
@@ -405,3 +412,6 @@ export default function BirthDoseDashboard() {
     </main>
   );
 }
+
+
+export default BirthDose;
