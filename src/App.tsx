@@ -148,7 +148,7 @@ function App() {
         <Route path="FacilityEdl" element={<FacilityEdl />} />
         <Route path="GoldenCardDrive" element={<GoldenCardDrive />} />
         <Route path="MedleaprDashboard" element={<MedleaprDashboard />} />
-        <Route path="BirthDose" element={<BirthDose />} />
+        <Route path="MaternalChildHealth/BirthDose" element={<BirthDose />} />
         <Route path="/sales" element={<Invoices />} />
         <Route path="/sales/invoices" element={<Invoices />} />
         <Route path="/sales/invoices/:id" element={<InvoiceDetail />} />
