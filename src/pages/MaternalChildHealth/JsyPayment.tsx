@@ -272,10 +272,16 @@ export default function JsyPaymentReviewDashboard() {
     [filteredRows]
   );
   const unitChartData = useMemo(() => {
-    const map = new Map<string, number>();
-    chartRows.forEach((r) => map.set(r.Unit, (map.get(r.Unit) ?? 0) + 1));
-    return [...map.entries()].map(([name, records]) => ({ name, records }))
-      .sort((a, b) => a.records - b.records);
+    const map = new Map<string, { totalDelivery: number; paymentDone: number }>();
+    chartRows.forEach((r) => {
+      const current = map.get(r.Unit) ?? { totalDelivery: 0, paymentDone: 0 };
+      current.totalDelivery += 1;
+      if (r["Payment Status"] === "Payment Completed") current.paymentDone += 1;
+      map.set(r.Unit, current);
+    });
+    return [...map.entries()]
+      .map(([name, values]) => ({ name, ...values }))
+      .sort((a, b) => a.totalDelivery - b.totalDelivery);
   }, [chartRows]);
 
   const facilityChartData = useMemo(() => {
@@ -464,97 +470,52 @@ export default function JsyPaymentReviewDashboard() {
         ]} />
       </section>
 
-      <section className="grid grid-cols-1 gap-4 xl:grid-cols-3">
-        <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
-          <h2 className="mb-3 font-semibold">Delivery Completeness</h2>
-          <div className="h-72">
-            <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={deliveryStatusData} margin={{ top: 25, right: 8, left: 8, bottom: 8 }}>
-                <CartesianGrid strokeDasharray="3 3" vertical={false} />
-                <XAxis dataKey="name" />
-                <YAxis />
-                <Tooltip content={<ChartTooltip />} />
-                <Bar dataKey="records" name="Records" fill={COLORS.blue} radius={[5,5,0,0]}>
-                  <LabelList dataKey="records" position="top" formatter={(v: any) => fmt(Number(v) || 0)} />
-                </Bar>
-              </BarChart>
-            </ResponsiveContainer>
+      <section className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+        <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 className="font-semibold">Unit-wise Total Delivery vs Payment Done</h2>
+            <p className="mt-1 text-xs text-slate-500">
+              Total delivery records compared with records marked Payment Completed. The unrecognized Unit code is excluded from this chart only.
+            </p>
           </div>
         </div>
-
-        <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
-          <h2 className="mb-3 font-semibold">Aadhaar & PIN Verification</h2>
-          <div className="h-72">
-            <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={verificationData} margin={{ top: 25, right: 8, left: 8, bottom: 8 }}>
-                <CartesianGrid strokeDasharray="3 3" vertical={false} />
-                <XAxis dataKey="name" />
-                <YAxis />
-                <Tooltip content={<ChartTooltip />} />
-                <Legend />
-                <Bar dataKey="verified" name="Verified" fill={COLORS.green}>
-                  <LabelList dataKey="verified" position="top" formatter={(v: any) => fmt(Number(v) || 0)} />
-                </Bar>
-                <Bar dataKey="notVerified" name="Not Verified" fill={COLORS.amber}>
-                  <LabelList dataKey="notVerified" position="top" formatter={(v: any) => fmt(Number(v) || 0)} />
-                </Bar>
-              </BarChart>
-            </ResponsiveContainer>
-          </div>
-        </div>
-
-        <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
-          <h2 className="mb-3 font-semibold">Payment Status Distribution</h2>
-          <div className="h-72">
-            <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={paymentData} margin={{ top: 25, right: 8, left: 8, bottom: 8 }}>
-                <CartesianGrid strokeDasharray="3 3" vertical={false} />
-                <XAxis dataKey="name" tick={{ fontSize: 11 }} />
-                <YAxis />
-                <Tooltip content={<ChartTooltip />} />
-                <Bar dataKey="records" name="Records" fill={COLORS.teal} radius={[5,5,0,0]}>
-                  <LabelList dataKey="records" position="top" formatter={(v: any) => fmt(Number(v) || 0)} />
-                </Bar>
-              </BarChart>
-            </ResponsiveContainer>
-          </div>
+        <div className="h-[520px]">
+          <ResponsiveContainer width="100%" height="100%">
+            <BarChart
+              data={unitChartData}
+              margin={{ top: 22, right: 35, left: 12, bottom: 8 }}
+              barGap={3}
+            >
+              <CartesianGrid strokeDasharray="3 3" vertical={false} />
+              <XAxis dataKey="name" tick={{ fontSize: 10 }} interval={0} angle={-25} textAnchor="end" height={75} />
+              <YAxis />
+              <Tooltip content={<ChartTooltip />} />
+              <Legend />
+              <Bar dataKey="totalDelivery" name="Total Delivery" fill={COLORS.blue} radius={[4,4,0,0]}>
+                <LabelList dataKey="totalDelivery" position="top" formatter={(v: any) => fmt(Number(v) || 0)} />
+              </Bar>
+              <Bar dataKey="paymentDone" name="Payment Done" fill={COLORS.green} radius={[4,4,0,0]}>
+                <LabelList dataKey="paymentDone" position="top" formatter={(v: any) => fmt(Number(v) || 0)} />
+              </Bar>
+            </BarChart>
+          </ResponsiveContainer>
         </div>
       </section>
 
-      <section className="grid grid-cols-1 gap-4 xl:grid-cols-2">
-        <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
-          <h2 className="mb-3 font-semibold">Unit-wise Delivery Records</h2>
-          <p className="mb-2 text-xs text-slate-500">Unrecognized Unit code excluded from this chart only: {UNIT_CODE_TO_EXCLUDE_FROM_CHART} ({fmt(allRows.filter((r) => r.Unit === UNIT_CODE_TO_EXCLUDE_FROM_CHART).length)} record). It remains in KPI totals and the spill table.</p>
-          <div className="h-[430px]">
-            <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={unitChartData} layout="vertical" margin={{ top: 8, right: 35, left: 15, bottom: 8 }}>
-                <CartesianGrid strokeDasharray="3 3" horizontal={false} />
-                <XAxis type="number" />
-                <YAxis type="category" dataKey="name" width={125} tick={{ fontSize: 11 }} />
-                <Tooltip content={<ChartTooltip />} />
-                <Bar dataKey="records" name="Delivery records" fill={COLORS.blue} radius={[0,4,4,0]}>
-                  <LabelList dataKey="records" position="right" formatter={(v: any) => fmt(Number(v) || 0)} />
-                </Bar>
-              </BarChart>
-            </ResponsiveContainer>
-          </div>
-        </div>
-
-        <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
-          <h2 className="mb-3 font-semibold">Top 10 Facilities by Delivery Records</h2>
-          <div className="h-[430px]">
-            <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={facilityChartData} layout="vertical" margin={{ top: 8, right: 35, left: 12, bottom: 8 }}>
-                <CartesianGrid strokeDasharray="3 3" horizontal={false} />
-                <XAxis type="number" />
-                <YAxis type="category" dataKey="name" width={145} tick={{ fontSize: 10 }} />
-                <Tooltip content={<ChartTooltip />} />
-                <Bar dataKey="records" name="Delivery records" fill={COLORS.teal} radius={[0,4,4,0]}>
-                  <LabelList dataKey="records" position="right" formatter={(v: any) => fmt(Number(v) || 0)} />
-                </Bar>
-              </BarChart>
-            </ResponsiveContainer>
-          </div>
+      <section className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+        <h2 className="mb-3 font-semibold">Top 10 Facilities by Delivery Records</h2>
+        <div className="h-[430px]">
+          <ResponsiveContainer width="100%" height="100%">
+            <BarChart data={facilityChartData} layout="vertical" margin={{ top: 8, right: 35, left: 12, bottom: 8 }}>
+              <CartesianGrid strokeDasharray="3 3" horizontal={false} />
+              <XAxis type="number" />
+              <YAxis type="category" dataKey="name" width={145} tick={{ fontSize: 10 }} />
+              <Tooltip content={<ChartTooltip />} />
+              <Bar dataKey="records" name="Delivery records" fill={COLORS.teal} radius={[0,4,4,0]}>
+                <LabelList dataKey="records" position="right" formatter={(v: any) => fmt(Number(v) || 0)} />
+              </Bar>
+            </BarChart>
+          </ResponsiveContainer>
         </div>
       </section>
 
