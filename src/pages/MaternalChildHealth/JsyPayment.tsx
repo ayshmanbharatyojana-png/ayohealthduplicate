@@ -108,6 +108,37 @@ export default function JsyPaymentReviewDashboard() {
   const [unit, setUnit] = useState("All Units");
   const [facility, setFacility] = useState("All Facilities");
   const [search, setSearch] = useState("");
+  const [isDarkTheme, setIsDarkTheme] = useState(false);
+
+  // Read the active portal theme and observe theme changes made by the shell.
+  useEffect(() => {
+    const detectTheme = () => {
+      const root = document.documentElement;
+      const body = document.body;
+      const main = document.querySelector("main");
+      const rootTheme = `${root.className} ${body.className} ${root.getAttribute("data-theme") || ""} ${body.getAttribute("data-theme") || ""}`.toLowerCase();
+      const classSaysDark = /(^|\s)(dark|dark-mode)(\s|$)/.test(rootTheme) || rootTheme.includes("theme-dark");
+      let computedIsDark = false;
+      if (main) {
+        const bg = getComputedStyle(main).backgroundColor;
+        const match = bg.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);
+        if (match) {
+          const [, r, g, b] = match.map(Number);
+          computedIsDark = (0.2126 * r + 0.7152 * g + 0.0722 * b) < 115;
+        }
+      }
+      setIsDarkTheme(classSaysDark || computedIsDark);
+    };
+    detectTheme();
+    const observer = new MutationObserver(detectTheme);
+    let node: Element | null = document.querySelector("main");
+    while (node) {
+      observer.observe(node, { attributes: true, attributeFilter: ["class", "data-theme", "style"] });
+      node = node.parentElement;
+    }
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ["class", "data-theme", "style"] });
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     let cancelled = false;
@@ -244,7 +275,18 @@ export default function JsyPaymentReviewDashboard() {
 
     <section className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-700 dark:bg-slate-900">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-3"><div><h2 className="font-semibold">Complete Facility-Month Spill Table</h2><p className="mt-1 text-xs text-slate-500 dark:text-slate-400">All 10 source columns · scroll vertically through all filtered rows · no pagination</p></div><div className="flex gap-2"><input value={search} onChange={e=>setSearch(e.target.value)} placeholder="Search table…" className="w-56 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-800 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100"/><button onClick={exportCsv} className="rounded-lg border border-slate-300 px-3 py-2 text-sm font-semibold dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100">Export CSV</button></div></div>
-      <div className="h-[680px] overflow-y-scroll overflow-x-auto rounded-lg border border-slate-200 dark:border-slate-700"><table className="w-full min-w-[1300px] border-collapse text-xs"><thead className="sticky top-0 z-10 bg-slate-100 dark:bg-slate-800"><tr>{TABLE_COLUMNS.map(c=><th key={c} className="whitespace-nowrap border-b border-slate-200 px-3 py-3 text-left font-bold text-slate-700 dark:border-slate-700 dark:text-slate-100">{c}</th>)}</tr></thead><tbody>{visibleRows.map((r,i)=>{const rowTheme = r["Not Paid"] > 0 ? "bg-amber-100 text-slate-800 dark:bg-amber-950/70 dark:text-amber-100" : r["Proposal Initiated"] === 0 && r["Not Paid"] === 0 ? "bg-emerald-100 text-slate-800 dark:bg-emerald-950/70 dark:text-emerald-100" : "bg-blue-100 text-slate-800 dark:bg-blue-950/70 dark:text-blue-100"; return <tr key={`${r.Month}-${r.Unit}-${r["Health Facility Name"]}-${i}`} className={`border-b border-slate-200 dark:border-slate-700 ${rowTheme}`}>{TABLE_COLUMNS.map(c=><td key={c} className="whitespace-nowrap px-3 py-2">{typeof r[c]==="number"?fmt(r[c] as number):(r[c]||"—")}</td>)}</tr>})}{!visibleRows.length&&<tr><td colSpan={TABLE_COLUMNS.length} className="px-4 py-8 text-center text-slate-500 dark:text-slate-400">No matching records.</td></tr>}</tbody></table></div>
+      <div className="h-[680px] overflow-y-scroll overflow-x-auto rounded-lg border border-slate-200 dark:border-slate-700"><table className="w-full min-w-[1300px] border-collapse text-xs"><thead className="sticky top-0 z-10 bg-slate-100 dark:bg-slate-800"><tr>{TABLE_COLUMNS.map(c=><th key={c} className="whitespace-nowrap border-b border-slate-200 px-3 py-3 text-left font-bold text-slate-700 dark:border-slate-700 dark:text-slate-100">{c}</th>)}</tr></thead><tbody>{visibleRows.map((r,i)=>{
+        const rowKind = r["Not Paid"] > 0 ? "warning" : r["Proposal Initiated"] === 0 && r["Not Paid"] === 0 ? "complete" : "pending";
+        const rowColors = isDarkTheme
+          ? rowKind === "warning" ? { backgroundColor: "#422006", color: "#fef3c7", borderColor: "#78350f" }
+            : rowKind === "complete" ? { backgroundColor: "#064e3b", color: "#d1fae5", borderColor: "#065f46" }
+            : { backgroundColor: "#172554", color: "#dbeafe", borderColor: "#1e40af" }
+          : rowKind === "warning" ? { backgroundColor: "#fef3c7", color: "#78350f", borderColor: "#fcd34d" }
+            : rowKind === "complete" ? { backgroundColor: "#dcfce7", color: "#14532d", borderColor: "#86efac" }
+            : { backgroundColor: "#dbeafe", color: "#1e3a8a", borderColor: "#93c5fd" };
+        return <tr key={`${r.Month}-${r.Unit}-${r["Health Facility Name"]}-${i}`} style={rowColors} className="border-b">
+          {TABLE_COLUMNS.map(c=><td key={c} style={{ color: rowColors.color }} className="whitespace-nowrap px-3 py-2">{typeof r[c]==="number"?fmt(r[c] as number):(r[c]||"—")}</td>)}
+        </tr>})}{!visibleRows.length&&<tr><td colSpan={TABLE_COLUMNS.length} className="px-4 py-8 text-center text-slate-500 dark:text-slate-400">No matching records.</td></tr>}</tbody></table></div>
       <div className="mt-3 flex justify-between gap-2 text-xs text-slate-500 dark:text-slate-400"><span>Showing {fmt(visibleRows.length)} of {fmt(filtered.length)} rows · Pagination disabled</span><span>{BAD_UNIT} is not expected in this revised aggregate CSV; if present, excluded only from Unit chart.</span></div>
     </section>
   </main>;
