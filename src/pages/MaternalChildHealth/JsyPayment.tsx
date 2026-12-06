@@ -19,7 +19,7 @@ type RowData = {
 
 const TABLE_COLUMNS: (keyof RowData)[] = [
   "Month", "Unit", "Health Facility Name", "Status", "Aadhaar Status",
-  "Pin Verification", "Not Paid", "Payment Completed", "Proposal Initiated", "Total Delivery"
+  "Pin Verification", "Not Paid", "Proposal Initiated", "Payment Completed", "Total Delivery"
 ];
 const COLORS = {
   blue: "#2864df", green: "#169b7b", amber: "#d97706",
@@ -89,7 +89,7 @@ function EllipseRateLabel(props: any) {
   const { x, y, width, value } = props;
   if (x == null || y == null || width == null) return null;
   const cx = Number(x) + Number(width) / 2;
-  const cy = Math.max(18, Number(y) - 24);
+  const cy = Math.max(18, Number(y) - 48);
   return <g>
     <ellipse cx={cx} cy={cy} rx={31} ry={14} fill="#e9d5ff" stroke="#7c3aed" strokeWidth={1.8} />
     <text x={cx} y={cy + 4} textAnchor="middle" fontSize={9} fontWeight={700} fill="#075985">
@@ -215,7 +215,7 @@ export default function JsyPaymentReviewDashboard() {
     </section>
 
     <section className="grid grid-cols-1 gap-4">
-      <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm"><h2 className="mb-2 font-semibold">Unit-wise Total Delivery vs Payment Done</h2><p className="mb-2 text-xs text-slate-500">Purple elliptical labels show Payment Done ÷ Total Delivery.</p><div className="h-[420px]"><ResponsiveContainer width="100%" height="100%"><BarChart data={unitData} margin={{top:55,right:35,left:10,bottom:8}}><CartesianGrid strokeDasharray="3 3" vertical={false}/><XAxis dataKey="name" interval={0} angle={-25} textAnchor="end" height={75} tick={{fontSize:10}}/><YAxis/><Tooltip content={<Tip/>}/><Legend/><Bar dataKey="total" name="Total Delivery" fill={COLORS.blue} radius={[5,5,0,0]}><LabelList dataKey="paymentRate" content={(p:any)=><EllipseRateLabel {...p}/>} /><LabelList dataKey="total" position="top" formatter={(v:any)=>fmt(Number(v)||0)}/></Bar><Bar dataKey="paid" name="Payment Done" fill={COLORS.green} radius={[5,5,0,0]}><LabelList dataKey="paid" position="top" formatter={(v:any)=>fmt(Number(v)||0)}/></Bar></BarChart></ResponsiveContainer></div></div>
+      <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm"><h2 className="mb-2 font-semibold">Unit-wise Total Delivery vs Payment Done</h2><p className="mb-2 text-xs text-slate-500">Purple elliptical labels show Payment Done ÷ Total Delivery.</p><div className="h-[420px]"><ResponsiveContainer width="100%" height="100%"><BarChart data={unitData} margin={{top:75,right:35,left:10,bottom:8}}><CartesianGrid strokeDasharray="3 3" vertical={false}/><XAxis dataKey="name" interval={0} angle={-25} textAnchor="end" height={75} tick={{fontSize:10}}/><YAxis/><Tooltip content={<Tip/>}/><Legend/><Bar dataKey="total" name="Total Delivery" fill={COLORS.blue} radius={[5,5,0,0]}><LabelList dataKey="paymentRate" content={(p:any)=><EllipseRateLabel {...p}/>} /><LabelList dataKey="total" position="top" formatter={(v:any)=>fmt(Number(v)||0)}/></Bar><Bar dataKey="paid" name="Payment Done" fill={COLORS.green} radius={[5,5,0,0]}><LabelList dataKey="paid" position="top" formatter={(v:any)=>fmt(Number(v)||0)}/></Bar></BarChart></ResponsiveContainer></div></div>
 
       <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm"><h2 className="mb-2 font-semibold">Month-wise Delivery & Payment Trend</h2><div className="h-[420px]"><ResponsiveContainer width="100%" height="100%"><LineChart data={monthlyData} margin={{top:30,right:20,left:10,bottom:8}}><CartesianGrid strokeDasharray="3 3"/><XAxis dataKey="month" tick={{fontSize:10}}/><YAxis/><Tooltip content={<Tip/>}/><Legend/><Line type="monotone" dataKey="total" name="Total Delivery" stroke={COLORS.blue} strokeWidth={2.5} dot={{r:4}}><LabelList dataKey="total" position="top" formatter={(v:any)=>fmt(Number(v)||0)} fill={COLORS.blue} fontSize={10} fontWeight={700}/></Line><Line type="monotone" dataKey="paid" name="Payment Done" stroke={COLORS.green} strokeWidth={2.5} dot={{r:4}}><LabelList dataKey="paid" position="bottom" formatter={(v:any)=>fmt(Number(v)||0)} fill={COLORS.green} fontSize={10} fontWeight={700}/></Line></LineChart></ResponsiveContainer></div></div>
     </section>
@@ -224,7 +224,7 @@ export default function JsyPaymentReviewDashboard() {
 
     <section className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-3"><div><h2 className="font-semibold">Complete Facility-Month Spill Table</h2><p className="mt-1 text-xs text-slate-500">All 10 source columns · all filtered rows · no pagination</p></div><div className="flex gap-2"><input value={search} onChange={e=>setSearch(e.target.value)} placeholder="Search table…" className="w-56 rounded-lg border border-slate-300 px-3 py-2 text-sm"/><button onClick={exportCsv} className="rounded-lg border border-slate-300 px-3 py-2 text-sm font-semibold">Export CSV</button></div></div>
-      <div className="max-h-[680px] overflow-auto rounded-lg border border-slate-200"><table className="w-full min-w-[1300px] border-collapse text-xs"><thead className="sticky top-0 z-10 bg-slate-100"><tr>{TABLE_COLUMNS.map(c=><th key={c} className="whitespace-nowrap border-b border-slate-200 px-3 py-3 text-left font-bold text-slate-700">{c}</th>)}</tr></thead><tbody>{visibleRows.map((r,i)=><tr key={`${r.Month}-${r.Unit}-${r["Health Facility Name"]}-${i}`} className="border-b border-slate-100 odd:bg-white even:bg-slate-50 hover:bg-blue-50">{TABLE_COLUMNS.map(c=><td key={c} className="whitespace-nowrap px-3 py-2">{typeof r[c]==="number"?fmt(r[c] as number):(r[c]||"—")}</td>)}</tr>)}{!visibleRows.length&&<tr><td colSpan={TABLE_COLUMNS.length} className="px-4 py-8 text-center text-slate-500">No matching records.</td></tr>}</tbody></table></div>
+      <div className="max-h-[680px] overflow-auto rounded-lg border border-slate-200"><table className="w-full min-w-[1300px] border-collapse text-xs"><thead className="sticky top-0 z-10 bg-slate-100"><tr>{TABLE_COLUMNS.map(c=><th key={c} className="whitespace-nowrap border-b border-slate-200 px-3 py-3 text-left font-bold text-slate-700">{c}</th>)}</tr></thead><tbody>{visibleRows.map((r,i)=>{const rowColor = r["Not Paid"] > 0 ? "#fef3c7" : r["Proposal Initiated"] === 0 && r["Not Paid"] === 0 ? "#dcfce7" : "#dbeafe"; return <tr key={`${r.Month}-${r.Unit}-${r["Health Facility Name"]}-${i}`} className="border-b border-slate-100" style={{backgroundColor:rowColor}}>{TABLE_COLUMNS.map(c=><td key={c} className="whitespace-nowrap px-3 py-2">{typeof r[c]==="number"?fmt(r[c] as number):(r[c]||"—")}</td>)}</tr>})}{!visibleRows.length&&<tr><td colSpan={TABLE_COLUMNS.length} className="px-4 py-8 text-center text-slate-500">No matching records.</td></tr>}</tbody></table></div>
       <div className="mt-3 flex justify-between gap-2 text-xs text-slate-500"><span>Showing {fmt(visibleRows.length)} of {fmt(filtered.length)} rows · Pagination disabled</span><span>{BAD_UNIT} is not expected in this revised aggregate CSV; if present, excluded only from Unit chart.</span></div>
     </section>
   </main>;
