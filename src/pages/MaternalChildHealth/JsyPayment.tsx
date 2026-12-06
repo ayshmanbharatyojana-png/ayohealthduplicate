@@ -587,11 +587,41 @@ export default function JsyPaymentReviewDashboard() {
               </tr>
             </thead>
             <tbody>
-              {visibleRows.map((r, i) => (
-                <tr key={`${r["Mantra Unique Id"]}-${i}`} className="border-b border-slate-100 odd:bg-white even:bg-slate-50 hover:bg-blue-50">
-                  {TABLE_COLUMNS.map((c) => <td key={c} className="whitespace-nowrap px-3 py-2">{r[c] || "—"}</td>)}
-                </tr>
-              ))}
+              {visibleRows.map((r, i) => {
+                const paymentRowClass =
+                  r["Payment Status"] === "Payment Completed"
+                    ? "bg-emerald-50 hover:bg-emerald-100"
+                    : r["Payment Status"] === "Not Paid"
+                    ? "bg-amber-50 hover:bg-amber-100"
+                    : r["Payment Status"] === "Proposal Initiated"
+                    ? "bg-sky-50 hover:bg-sky-100"
+                    : "bg-slate-100 hover:bg-slate-200";
+
+                const paymentTextClass =
+                  r["Payment Status"] === "Payment Completed"
+                    ? "font-semibold text-emerald-800"
+                    : r["Payment Status"] === "Not Paid"
+                    ? "font-semibold text-amber-800"
+                    : r["Payment Status"] === "Proposal Initiated"
+                    ? "font-semibold text-sky-800"
+                    : "font-semibold text-slate-600";
+
+                return (
+                  <tr
+                    key={`${r["Mantra Unique Id"]}-${i}`}
+                    className={`border-b border-slate-200 transition-colors ${paymentRowClass}`}
+                  >
+                    {TABLE_COLUMNS.map((c) => (
+                      <td
+                        key={c}
+                        className={`whitespace-nowrap px-3 py-2 ${c === "Payment Status" ? paymentTextClass : "text-slate-700"}`}
+                      >
+                        {r[c] || "Blank / Not recorded"}
+                      </td>
+                    ))}
+                  </tr>
+                );
+              })}
               {!visibleRows.length && <tr><td colSpan={TABLE_COLUMNS.length} className="px-4 py-8 text-center text-slate-500">No matching records.</td></tr>}
             </tbody>
           </table>
