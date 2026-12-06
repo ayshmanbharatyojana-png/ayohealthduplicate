@@ -15,7 +15,7 @@ import { IndentRecieveIssue } from "@/pages/DVDMS/IndentRecieveIssue"
 import { DvdmsDashboard } from "@/pages/DVDMS/DvdmsDashboard"
 import { FacilityEdl } from "@/pages/DVDMS/FacilityEdl"
 import { MedleaprDashboard} from "@/pages/Medleapr/MedleaprDashboard"
-import { BirthDose} from "@/pages/MaternalChildHealth/BirthDose"
+import BirthDose from "@/pages/MaternalChildHealth/BirthDose"
 import GoldenCardDrive from "@/pages/AyushmanBharat/GoldenCardDrive"
 
 import { Invoices } from "@/pages/sales/Invoices"
