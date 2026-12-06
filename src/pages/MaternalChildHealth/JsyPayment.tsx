@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   ResponsiveContainer, BarChart, Bar, XAxis, YAxis, CartesianGrid,
   Tooltip, Legend, LabelList, LineChart, Line
@@ -109,34 +109,40 @@ export default function JsyPaymentReviewDashboard() {
   const [facility, setFacility] = useState("All Facilities");
   const [search, setSearch] = useState("");
   const [isDarkTheme, setIsDarkTheme] = useState(false);
+  const dashboardRef = useRef<HTMLElement | null>(null);
 
-  // Read the active portal theme and observe theme changes made by the shell.
+  // Detect the dashboard's actual rendered background first. This prevents a
+  // stale global `dark` class from forcing dark row colours in light mode.
   useEffect(() => {
     const detectTheme = () => {
       const root = document.documentElement;
       const body = document.body;
-      const main = document.querySelector("main");
-      const rootTheme = `${root.className} ${body.className} ${root.getAttribute("data-theme") || ""} ${body.getAttribute("data-theme") || ""}`.toLowerCase();
-      const classSaysDark = /(^|\s)(dark|dark-mode)(\s|$)/.test(rootTheme) || rootTheme.includes("theme-dark");
-      let computedIsDark = false;
-      if (main) {
-        const bg = getComputedStyle(main).backgroundColor;
+      const dashboard = dashboardRef.current;
+      const themeText = `${root.className} ${body.className} ${root.getAttribute("data-theme") || ""} ${body.getAttribute("data-theme") || ""}`.toLowerCase();
+      const explicitTheme = root.getAttribute("data-theme") || body.getAttribute("data-theme") || "";
+      const classSaysDark = /(^|\s)(dark|dark-mode)(\s|$)/.test(themeText) || themeText.includes("theme-dark");
+      const target = dashboard || document.querySelector("main");
+      let backgroundIsDark: boolean | null = null;
+      if (target) {
+        const bg = getComputedStyle(target).backgroundColor;
         const match = bg.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);
         if (match) {
           const [, r, g, b] = match.map(Number);
-          computedIsDark = (0.2126 * r + 0.7152 * g + 0.0722 * b) < 115;
+          backgroundIsDark = (0.2126 * r + 0.7152 * g + 0.0722 * b) < 115;
         }
       }
-      setIsDarkTheme(classSaysDark || computedIsDark);
+      const next = explicitTheme === "light" ? false : explicitTheme === "dark" ? true : (backgroundIsDark ?? classSaysDark);
+      setIsDarkTheme(next);
     };
     detectTheme();
     const observer = new MutationObserver(detectTheme);
-    let node: Element | null = document.querySelector("main");
+    let node: Element | null = dashboardRef.current;
     while (node) {
       observer.observe(node, { attributes: true, attributeFilter: ["class", "data-theme", "style"] });
       node = node.parentElement;
     }
     observer.observe(document.documentElement, { attributes: true, attributeFilter: ["class", "data-theme", "style"] });
+    observer.observe(document.body, { attributes: true, attributeFilter: ["class", "data-theme", "style"] });
     return () => observer.disconnect();
   }, []);
 
@@ -232,7 +238,7 @@ export default function JsyPaymentReviewDashboard() {
   const Card = ({ title, children }: { title: string; children: React.ReactNode }) => <section className="min-w-0 rounded-xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-700 dark:bg-slate-900"><h3 className="mb-3 text-xs font-bold uppercase tracking-wide text-slate-500 dark:text-slate-400">{title}</h3><div className="space-y-3">{children}</div></section>;
   const Metric = ({ label, value, rate, color }: { label: string; value: number; rate?: string; color: string }) => <div className="flex items-center justify-between gap-2"><div><div className="text-xs text-slate-600 dark:text-slate-300">{label}</div><div className="text-xl font-bold tabular-nums text-[#10243b] dark:text-slate-100">{fmt(value)}</div></div>{rate && <span className="text-sm font-bold" style={{color}}>{rate}</span>}</div>;
 
-  return <main className="min-h-screen space-y-5 bg-slate-50 p-4 text-slate-800 transition-colors duration-200 dark:bg-slate-950 dark:text-slate-100 md:p-6">
+  return <main ref={dashboardRef} className="min-h-screen space-y-5 bg-slate-50 p-4 text-slate-800 transition-colors duration-200 dark:bg-slate-950 dark:text-slate-100 md:p-6">
     <header className="flex flex-wrap items-start justify-between gap-3"><div><p className="text-xs font-bold uppercase tracking-widest text-blue-700">Ayodhya District Health Dashboard</p><h1 className="text-2xl font-bold text-[#10243b] dark:text-slate-100 md:text-3xl">JSY Delivery & Payment Review Dashboard</h1><p className="mt-1 text-sm text-slate-500 dark:text-slate-400">Aggregated month-wise and facility-wise review</p></div><button onClick={exportCsv} className="rounded-lg bg-[#10243b] px-4 py-2.5 text-sm font-semibold text-white">Export filtered table</button></header>
 
     <section className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-700 dark:bg-slate-900">
