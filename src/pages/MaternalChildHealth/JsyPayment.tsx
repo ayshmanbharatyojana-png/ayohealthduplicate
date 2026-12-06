@@ -291,21 +291,6 @@ export default function JsyPaymentReviewDashboard() {
       .sort((a, b) => b.records - a.records).slice(0, 10).reverse();
   }, [filteredRows]);
 
-  const deliveryStatusData = [
-    { name: "Completed", records: completed },
-    { name: "Incomplete", records: incomplete },
-  ];
-  const verificationData = [
-    { name: "Aadhaar", verified: aadhaarVerified, notVerified: aadhaarNotVerified, other: aadhaarOther },
-    { name: "PIN", verified: pinVerified, notVerified: pinNotVerified, other: pinOther },
-  ];
-  const paymentData = [
-    { name: "Paid", records: paid },
-    { name: "Not Paid", records: notPaid },
-    { name: "Proposal", records: proposal },
-    { name: "Blank / Other", records: paymentOther },
-  ];
-
   const monthlyData = useMemo(() => {
     const map = new Map<string, number>();
     filteredRows.forEach((r) => {
