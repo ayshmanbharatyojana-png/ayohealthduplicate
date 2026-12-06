@@ -108,7 +108,6 @@ export default function JsyPaymentReviewDashboard() {
   const [unit, setUnit] = useState("All Units");
   const [facility, setFacility] = useState("All Facilities");
   const [search, setSearch] = useState("");
-  const [facilityStart, setFacilityStart] = useState(0);
 
   useEffect(() => {
     let cancelled = false;
@@ -182,11 +181,7 @@ export default function JsyPaymentReviewDashboard() {
     });
     return [...map.values()].sort((a,b) => b.total-a.total);
   }, [filtered]);
-  const FACILITY_PAGE_SIZE = 12;
-  const facilityMaxStart = Math.max(0, facilityDataAll.length - FACILITY_PAGE_SIZE);
-  const facilityData = useMemo(() => facilityDataAll
-    .slice(facilityStart, facilityStart + FACILITY_PAGE_SIZE).reverse(), [facilityDataAll, facilityStart]);
-  useEffect(() => { setFacilityStart(0); }, [fromMonth, toMonth, status, unit, facility]);
+  const facilityChartHeight = Math.max(470, facilityDataAll.length * 36 + 70);
 
   const visibleRows = useMemo(() => filtered.filter(r =>
     TABLE_COLUMNS.map(c => String(r[c] ?? "")).join(" ").toLowerCase().includes(search.toLowerCase())
@@ -237,17 +232,14 @@ export default function JsyPaymentReviewDashboard() {
     <section className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
         <div><h2 className="font-semibold">All Health Facilities — JSY Payment Status</h2><p className="mt-1 text-xs text-slate-500">Stacked delivery counts by facility: Not Paid, Proposal Initiated and Payment Done</p></div>
-        <div className="text-xs font-semibold text-slate-600">{facilityDataAll.length} facilities · {facilityDataAll.length ? `Showing ${facilityStart + 1}–${Math.min(facilityStart + FACILITY_PAGE_SIZE, facilityDataAll.length)}` : "No facilities"}</div>
+        <div className="text-xs font-semibold text-slate-600">{facilityDataAll.length} facilities · Scroll to view all</div>
       </div>
-      <div className="flex items-stretch gap-3">
-        <div className="h-[470px] min-w-0 flex-1"><ResponsiveContainer width="100%" height="100%"><BarChart data={facilityData} layout="vertical" margin={{top:8,right:55,left:24,bottom:8}}><CartesianGrid strokeDasharray="3 3" horizontal={false}/><XAxis type="number"/><YAxis type="category" dataKey="name" width={170} tick={{fontSize:10}}/><Tooltip content={<Tip/>}/><Legend/><Bar dataKey="notPaid" name="Not Paid" stackId="payment" fill="#f59e0b"><LabelList dataKey="notPaid" position="center" formatter={(v:any)=>Number(v)>0?fmt(Number(v)):""} fill="#422006" fontSize={9}/></Bar><Bar dataKey="proposal" name="Proposal Initiated" stackId="payment" fill="#3b82f6"><LabelList dataKey="proposal" position="center" formatter={(v:any)=>Number(v)>0?fmt(Number(v)):""} fill="#ffffff" fontSize={9}/></Bar><Bar dataKey="paid" name="Payment Done" stackId="payment" fill="#159b78" radius={[0,4,4,0]}><LabelList dataKey="paid" position="center" formatter={(v:any)=>Number(v)>0?fmt(Number(v)):""} fill="#ffffff" fontSize={9}/></Bar></BarChart></ResponsiveContainer></div>
-        <div className="flex w-10 shrink-0 flex-col items-center justify-center gap-2 rounded-lg bg-slate-50 py-3">
-          <span className="text-[10px] font-semibold text-slate-600 [writing-mode:vertical-rl] rotate-180">Facility slider</span>
-          <input aria-label="Scroll through health facilities" type="range" min={0} max={facilityMaxStart} step={1} value={Math.min(facilityStart, facilityMaxStart)} onChange={e=>setFacilityStart(Number(e.target.value))} disabled={facilityMaxStart===0} className="h-[340px] w-5 cursor-pointer accent-blue-700 [writing-mode:vertical-lr] [direction:rtl]" />
-          <span className="text-[10px] tabular-nums text-slate-500 [writing-mode:vertical-rl]">{facilityDataAll.length ? `${facilityStart + 1}/${facilityDataAll.length}` : "0/0"}</span>
+      <div className="h-[470px] overflow-y-auto overflow-x-auto rounded-lg border border-slate-200 scrollbar-thin scrollbar-thumb-slate-400 scrollbar-track-slate-100">
+        <div style={{ height: facilityChartHeight, minWidth: 720 }}>
+          <ResponsiveContainer width="100%" height="100%"><BarChart data={[...facilityDataAll].reverse()} layout="vertical" margin={{top:8,right:55,left:24,bottom:8}}><CartesianGrid strokeDasharray="3 3" horizontal={false}/><XAxis type="number"/><YAxis type="category" dataKey="name" width={170} tick={{fontSize:10}}/><Tooltip content={<Tip/>}/><Legend/><Bar dataKey="notPaid" name="Not Paid" stackId="payment" fill="#f59e0b"><LabelList dataKey="notPaid" position="center" formatter={(v:any)=>Number(v)>0?fmt(Number(v)):""} fill="#422006" fontSize={9}/></Bar><Bar dataKey="proposal" name="Proposal Initiated" stackId="payment" fill="#3b82f6"><LabelList dataKey="proposal" position="center" formatter={(v:any)=>Number(v)>0?fmt(Number(v)):""} fill="#ffffff" fontSize={9}/></Bar><Bar dataKey="paid" name="Payment Done" stackId="payment" fill="#159b78" radius={[0,4,4,0]}><LabelList dataKey="paid" position="center" formatter={(v:any)=>Number(v)>0?fmt(Number(v)):""} fill="#ffffff" fontSize={9}/></Bar></BarChart></ResponsiveContainer>
         </div>
       </div>
-      <p className="mt-2 text-xs text-slate-500">Use the vertical slider on the right to move through every facility. The stacked bar segments show the absolute number in each payment category.</p>
+      <p className="mt-2 text-xs text-slate-500">Scroll vertically using the scrollbar on the right to view every facility. The stacked bar segments show the absolute number in each payment category.</p>
     </section>
 
     <section className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
