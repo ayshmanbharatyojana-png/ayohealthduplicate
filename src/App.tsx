@@ -15,6 +15,7 @@ import { IndentRecieveIssue } from "@/pages/DVDMS/IndentRecieveIssue"
 import { DvdmsDashboard } from "@/pages/DVDMS/DvdmsDashboard"
 import { FacilityEdl } from "@/pages/DVDMS/FacilityEdl"
 import { MedleaprDashboard} from "@/pages/Medleapr/MedleaprDashboard"
+import { BirthDose} from "@/pages/MaternalChildHealth/BirthDose"
 import GoldenCardDrive from "@/pages/AyushmanBharat/GoldenCardDrive"
 
 import { Invoices } from "@/pages/sales/Invoices"
@@ -147,6 +148,7 @@ function App() {
         <Route path="FacilityEdl" element={<FacilityEdl />} />
         <Route path="GoldenCardDrive" element={<GoldenCardDrive />} />
         <Route path="MedleaprDashboard" element={<MedleaprDashboard />} />
+        <Route path="BirthDose" element={<BirthDose />} />
         <Route path="/sales" element={<Invoices />} />
         <Route path="/sales/invoices" element={<Invoices />} />
         <Route path="/sales/invoices/:id" element={<InvoiceDetail />} />
