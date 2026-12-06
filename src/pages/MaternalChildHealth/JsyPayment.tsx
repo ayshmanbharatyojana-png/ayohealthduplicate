@@ -102,27 +102,41 @@ function parseCSV(text: string): RowData[] {
   });
 }
 
+// Source Date of Delivery is strictly DD-MM-YY.
+// Do not use new Date("DD-MM-YY"): JavaScript may interpret that as MM-DD-YY
+// or apply browser-dependent parsing. Convert day/month/year explicitly.
 function parseDeliveryMonth(value: string): string | null {
   const raw = value.trim();
   if (!raw || raw === "00-01-00") return null;
 
-  let date: Date | null = null;
-  const dmy = raw.match(/^(\d{1,2})[-/](\d{1,2})[-/](\d{2,4})$/);
-  if (dmy) {
-    const yearNum = Number(dmy[3]);
-    const year = yearNum < 100 ? (yearNum >= 50 ? 1900 + yearNum : 2000 + yearNum) : yearNum;
-    date = new Date(year, Number(dmy[2]) - 1, Number(dmy[1]));
-  } else {
-    const parsed = new Date(raw);
-    if (!Number.isNaN(parsed.getTime())) date = parsed;
-  }
-  if (!date || Number.isNaN(date.getTime())) return null;
-  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}`;
+  const match = raw.match(/^(\d{2})-(\d{2})-(\d{2})$/);
+  if (!match) return null;
+
+  const day = Number(match[1]);
+  const month = Number(match[2]);
+  const twoDigitYear = Number(match[3]);
+  const year = 2000 + twoDigitYear;
+
+  if (month < 1 || month > 12 || day < 1 || day > 31) return null;
+
+  // Validate the actual calendar date (e.g. reject 31-02-26).
+  const check = new Date(Date.UTC(year, month - 1, day));
+  if (
+    check.getUTCFullYear() !== year ||
+    check.getUTCMonth() !== month - 1 ||
+    check.getUTCDate() !== day
+  ) return null;
+
+  return `${year}-${String(month).padStart(2, "0")}`;
 }
 
 const monthLabel = (key: string) => {
   const [year, month] = key.split("-").map(Number);
-  return new Date(year, month - 1, 1).toLocaleDateString("en-IN", { month: "short", year: "2-digit" });
+  return new Date(Date.UTC(year, month - 1, 1)).toLocaleDateString("en-IN", {
+    month: "short",
+    year: "numeric",
+    timeZone: "UTC",
+  });
 };
 const fmt = (n: number) => new Intl.NumberFormat("en-IN", { maximumFractionDigits: 0 }).format(n);
 const pct = (n: number, denominator: number) => denominator ? `${(n / denominator * 100).toFixed(1)}%` : "0.0%";
