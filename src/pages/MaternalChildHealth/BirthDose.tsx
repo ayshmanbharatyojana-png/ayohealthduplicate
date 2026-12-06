@@ -62,7 +62,19 @@ function parseCSV(text: string): DataRow[] {
     records.push(currentRow);
   }
 
-  const headers = (records.shift() ?? []).map((h) => h.trim().replace(/^\uFEFF/, ""));
+  const canonicalHeaders = [
+    "Month", "Unit", "Health Facility Name",
+    "HMIS LiveBirth", "HMIS HepB", "HMIS OPV0", "HMIS BCG",
+    "MaNTrA LiveBirth", "MaNTrA HepB", "MaNTrA OPV0", "MaNTrA BCG",
+    "UWIN LiveBirth", "UWIN HepB", "UWIN OPV0", "UWIN BCG"
+  ];
+  const normalizeHeader = (header: string) =>
+    header.replace(/^\uFEFF/, "").trim().replace(/\s+/g, "").toLowerCase();
+  const headerLookup = new Map(canonicalHeaders.map((name) => [normalizeHeader(name), name]));
+  const headers = (records.shift() ?? []).map((h) =>
+    headerLookup.get(normalizeHeader(h)) ?? h.replace(/^\uFEFF/, "").trim()
+  );
+
   return records.map((values) => {
     const result: Record<string, string | number> = {};
     headers.forEach((header, index) => {
@@ -107,6 +119,24 @@ export function BirthDose() {
       .then((csv) => {
         if (cancelled) return;
         const parsed = parseCSV(csv);
+        const firstNumericValue = parsed[0]?.["HMIS LiveBirth"];
+        const numericColumns = [
+          "HMIS LiveBirth", "HMIS HepB", "HMIS OPV0", "HMIS BCG",
+          "MaNTrA LiveBirth", "MaNTrA HepB", "MaNTrA OPV0", "MaNTrA BCG",
+          "UWIN LiveBirth", "UWIN HepB", "UWIN OPV0", "UWIN BCG"
+        ];
+        const numericTotal = parsed.reduce(
+          (sum, row) => sum + numericColumns.reduce((rowSum, column) => rowSum + asNumber(row[column]), 0),
+          0
+        );
+        if (!parsed.length || !Number.isFinite(Number(firstNumericValue)) || numericTotal === 0) {
+          throw new Error("CSV was found, but its indicator columns could not be read. Check that the headings match the dashboard CSV template.");
+        }
+        console.info("BirthDose CSV loaded:", {
+          rows: parsed.length,
+          firstHMISLiveBirth: firstNumericValue,
+          totalAcrossIndicatorColumns: numericTotal
+        });
         setRows(parsed);
         const monthList = [...new Set(parsed.map((row) => String(row.Month)))];
         if (monthList.length) {
